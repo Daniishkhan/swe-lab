@@ -364,7 +364,7 @@ print(labels)                 # ["public"] — cleaned up automatically!</code><
 <div class="exercise">
   <div class="tier stretch">Fluency practice · optional</div>
   <h4>4. Write a call-counter decorator</h4>
-  <p>In a scratch file or the <a href="../../../practice.html">Practice hub</a>, write a decorator <code>count_calls(fn)</code> that wraps <code>fn</code> with <code>@wraps(fn)</code>, tracks how many times <code>fn</code> has been called on <code>wrapper.calls</code> (tip: Python functions can hold custom attributes — set <code>wrapper.calls = 0</code> right before <code>return wrapper</code>!), and returns <code>fn(*args, **kwargs)</code>. Decorate a small function, call it 3 times, and verify <code>my_fn.calls == 3</code>!</p>
+  <p>In a scratch Python file, write a decorator <code>count_calls(fn)</code> that wraps <code>fn</code> with <code>@wraps(fn)</code>, tracks how many times <code>fn</code> has been called on <code>wrapper.calls</code> (tip: Python functions can hold custom attributes — set <code>wrapper.calls = 0</code> right before <code>return wrapper</code>!), and returns <code>fn(*args, **kwargs)</code>. Decorate a small function, call it 3 times, and verify <code>my_fn.calls == 3</code>!</p>
 </div>
 
 <nav class="chapter-nav">

@@ -168,7 +168,8 @@ def main() -> None:
     results = run_tests() if "--run-tests" in sys.argv else (
         json.loads(RESULTS.read_text()) if RESULTS.exists() else {})
     data = json.loads((ROOT / "curriculum.json").read_text(encoding="utf-8"))
-    for sec in data["sections"]:
+    for idx, sec in enumerate(data["sections"], start=1):
+        sec["num"] = f"{idx:02d}"
         d = ROOT / "sections" / sec["slug"]
         sec["concepts"] = scan_concepts(d)
         sec["exercises"] = scan_exercises(d, results)

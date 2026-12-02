@@ -189,7 +189,7 @@ window.CURRICULUM = {
      "id": "m1",
      "title": "Mock 1: Bare-editor coding #1 (Hash / Window / Intervals)",
      "format": "15.01",
-     "bar": "45 minutes in practice.html bare editor: 1 Medium + 1 follow-up on hash maps, sliding window, or intervals. Hand-trace cleanly before running. Score 3+.",
+     "bar": "45 minutes in a bare text editor: 1 Medium + 1 follow-up on hash maps, sliding window, or intervals. Hand-trace cleanly before running. Score 3+.",
      "ask": "mock interview, coding (hash/sliding-window/intervals, Google L5 bare editor), 45 minutes"
     }
    },
@@ -563,7 +563,7 @@ window.CURRICULUM = {
      "id": "m8",
      "title": "Mock 8: 90-Min Practical Multi-Part LLD Screen",
      "format": "15.02",
-     "bar": "90 minutes in practice.html: progressive 4-level build extending requirements cleanly without rewriting Level 1. Score 3+.",
+     "bar": "90 minutes in a bare editor: progressive 4-level build extending requirements cleanly without rewriting Level 1. Score 3+.",
      "ask": "mock interview, practical 4-level coding (extensible Python LLD, senior SWE bar), 90 minutes"
     }
    },
@@ -620,7 +620,7 @@ window.CURRICULUM = {
     "title": "Full-loop Big Tech rehearsal & interview calibration",
     "goal": "Convert active recruiter screens into Senior/L5 relocation offers through realistic back-to-back rehearsals across bare-editor coding, system design, concurrency, and past-project defense.",
     "daily": "1 timed 45-min Medium-Hard bare-editor drill per day + review mock-log.md weak spots.",
-    "dayNote": "No new theory this week — purely execution under clock pressure and sharpening weak areas logged in practice.html.",
+    "dayNote": "No new theory this week — purely execution under clock pressure and sharpening weak areas logged in sections/15-interview-formats/mock-log.md.",
     "steps": [
      {
       "topic": "15.02",
@@ -661,7 +661,7 @@ window.CURRICULUM = {
     "steps": [
      {
       "topic": "14.02",
-      "do": "Write 2 Ownership / Ambiguity STAR stories in practice.html (clear 'I' actions + measurable impact)."
+      "do": "Write 2 Ownership / Ambiguity STAR stories in sections/14-behavioral-leadership/stories/ (clear 'I' actions + measurable impact)."
      },
      {
       "topic": "14.03",
@@ -768,10 +768,206 @@ window.CURRICULUM = {
  },
  "sections": [
   {
-   "num": 1,
+   "id": "10",
+   "slug": "10-code-quality-design-testing",
+   "title": "Python Fluency & Code Design",
+   "phase": "Foundations",
+   "summary": "Control flow, built-ins, memory model, idioms, stdlib, testing, and low-level design.",
+   "notes": [],
+   "topics": [
+    {
+     "id": "10.13",
+     "tag": "P0",
+     "short": "Python control flow, loops & functions",
+     "text": "Python control flow, loops, and functions: indentation blocks, if/elif/else, chained comparisons, short-circuit truthiness, half-open range (forward & reverse), while loops, break/continue/for...else, tuple returns, default arguments, and explicit ValueError guards",
+     "requires": []
+    },
+    {
+     "id": "10.14",
+     "tag": "P0",
+     "short": "Built-in structures (list, tuple, dict, set)",
+     "text": "Python's built-in data structures: list indexing/slicing and back vs front costs, immutable tuple records and str ''.join(), dict safe lookups (.get/.items/.pop), set O(1) membership and set algebra (& | - ^), and classic container traps",
+     "requires": [
+      "10.13"
+     ]
+    },
+    {
+     "id": "10.10",
+     "tag": "P0",
+     "short": "Python memory model, copies & closures",
+     "text": "How Python holds data in memory: names vs objects, mutable vs immutable, 2D grid aliasing, shallow vs deep copy, hidden slicing cost, mutable default arguments, late-binding closures, truthiness, and mutating while iterating",
+     "requires": [
+      "10.13",
+      "10.14"
+     ]
+    },
+    {
+     "id": "10.11",
+     "tag": "P0",
+     "short": "Comprehensions, itertools & lazy generators",
+     "text": "Transforming and streaming data in Python: list/dict/set comprehensions, multi-key lambda sorting, enumerate/zip/zip(*matrix), lazy generator expressions, itertools (accumulate, islice, chain, groupby), and pausing generators (yield / yield from)",
+     "requires": [
+      "10.10"
+     ]
+    },
+    {
+     "id": "10.12",
+     "tag": "P0",
+     "short": "Dataclasses, decorators & context managers",
+     "text": "Python decorators and clean building blocks: how @ wraps objects, @dataclass(frozen=True, order=True), custom @memoize with @wraps and falsy-value safety, and exception-safe @contextmanager with try/finally",
+     "requires": [
+      "10.10",
+      "10.11"
+     ]
+    },
+    {
+     "id": "10.01",
+     "tag": "P0",
+     "text": "Clean, idiomatic code in your primary language; deep knowledge of its standard library",
+     "short": "Python standard library toolkit",
+     "requires": [
+      "10.10",
+      "10.11",
+      "10.12"
+     ]
+    },
+    {
+     "id": "10.02",
+     "tag": "P0",
+     "text": "Object-oriented and functional design; composition over inheritance; SOLID as trade-offs, not rules",
+     "short": "Designing for change",
+     "requires": []
+    },
+    {
+     "id": "10.03",
+     "tag": "P0",
+     "text": "Testing strategy: unit, integration, end-to-end, contract; what to mock and what not to",
+     "short": "Testing for interviews",
+     "requires": []
+    },
+    {
+     "id": "10.04",
+     "tag": "P1",
+     "text": "Capstone 1 (Low-level design): In-memory transactional KV store with nested transactions & TTL (in_memory_kv_tx)",
+     "short": "4-level progressive builds",
+     "requires": [
+      "01.01",
+      "10.02",
+      "10.03"
+     ]
+    },
+    {
+     "id": "10.05",
+     "tag": "P1",
+     "text": "API and interface design: naming, error handling, extensibility, backward compatibility",
+     "requires": []
+    }
+   ],
+   "num": "01",
+   "concepts": [
+    {
+     "file": "python-building-blocks.html",
+     "topic": "10.12",
+     "title": "Classes, dataclasses, decorators, and with blocks",
+     "status": "complete"
+    },
+    {
+     "file": "python-control-flow.html",
+     "topic": "10.13",
+     "title": "Python control flow, loops, and functions",
+     "status": "complete"
+    },
+    {
+     "file": "python-data-structures.html",
+     "topic": "10.14",
+     "title": "Python's built-in data structures (list, tuple, str, dict & set)",
+     "status": "complete"
+    },
+    {
+     "file": "python-idioms.html",
+     "topic": "10.11",
+     "title": "Transforming and streaming data (comprehensions, itertools & generators)",
+     "status": "complete"
+    },
+    {
+     "file": "python-memory-model.html",
+     "topic": "10.10",
+     "title": "How Python holds data in memory (names, copies & closures)",
+     "status": "complete"
+    },
+    {
+     "file": "python-toolkit.html",
+     "topic": "10.01",
+     "title": "Python's everyday standard library toolkit",
+     "status": "complete"
+    }
+   ],
+   "exercises": [
+    {
+     "file": "in_memory_kv_tx.py",
+     "module": "in_memory_kv_tx",
+     "title": "Capstone 1: In-Memory Transactional Key-Value Store (nested transactions + TTL)",
+     "topics": [
+      "10.04"
+     ],
+     "result": null
+    },
+    {
+     "file": "py_foundations.py",
+     "module": "py_foundations",
+     "title": "Python foundations: control flow, loops, functions & built-in data structures",
+     "topics": [
+      "10.14",
+      "10.13"
+     ],
+     "result": null
+    },
+    {
+     "file": "py_idioms.py",
+     "module": "py_idioms",
+     "title": "Python idioms: comprehensions, lambdas, closures, generators and itertools",
+     "topics": [
+      "10.11"
+     ],
+     "result": null
+    },
+    {
+     "file": "py_internals.py",
+     "module": "py_internals",
+     "title": "Python in-depth: data model, classic gotchas, decorators and context managers",
+     "topics": [
+      "10.12"
+     ],
+     "result": null
+    },
+    {
+     "file": "py_toolkit.py",
+     "module": "py_toolkit",
+     "title": "Python toolkit drills: the standard library tools that turn O(n²) into O(n)",
+     "topics": [
+      "10.01"
+     ],
+     "result": null
+    },
+    {
+     "file": "py_traps.py",
+     "module": "py_traps",
+     "title": "Python interview traps for TypeScript engineers: diagnose & fix 6 classic bugs",
+     "topics": [
+      "10.10",
+      "10.11",
+      "10.14"
+     ],
+     "result": null
+    }
+   ]
+  },
+  {
    "id": "01",
    "slug": "01-data-structures",
    "title": "Data Structures",
+   "phase": "Foundations",
+   "summary": "Hash maps, linear & monotonic structures, trees, heaps, graphs, tries, Union-Find, caches, and intervals.",
    "notes": [],
    "topics": [
     {
@@ -1069,7 +1265,7 @@ window.CURRICULUM = {
      "short": "Intervals & sweep line"
     }
    ],
-   "intro": "Core interview data-structure patterns in idiomatic Python — no textbook-from-scratch hash maps or database engines.",
+   "num": "02",
    "concepts": [
     {
      "file": "hash-maps.html",
@@ -1241,10 +1437,11 @@ window.CURRICULUM = {
    ]
   },
   {
-   "num": 2,
    "id": "02",
    "slug": "02-algorithms",
    "title": "Algorithms",
+   "phase": "Foundations",
+   "summary": "Complexity, sorting, binary search, sliding window, graphs, DP, shortest paths, greedy, and consistent hashing.",
    "notes": [
     "Google L5 bar: clarify ambiguity first, state brute force and complexity, optimize, write clean bug-resistant code in a bare editor without executing, hand-trace edge cases, and expect 2 to 3 escalating follow-ups."
    ],
@@ -1588,6 +1785,7 @@ window.CURRICULUM = {
      "short": "Probability & capacity math"
     }
    ],
+   "num": "03",
    "concepts": [
     {
      "file": "binary-search.html",
@@ -1732,10 +1930,11 @@ window.CURRICULUM = {
    ]
   },
   {
-   "num": 3,
    "id": "03",
    "slug": "03-concurrency",
-   "title": "Concurrency and Parallelism",
+   "title": "Concurrency & Parallelism",
+   "phase": "Foundations",
+   "summary": "Threads, asyncio & Python GIL, locks, deadlocks, bounded queues, single-flight, and priority schedulers.",
    "notes": [
     "Core senior differentiator across Big Tech (Google, Meta, Stripe, Uber) in concurrency screens, coding follow-ups, and system design."
    ],
@@ -1827,6 +2026,7 @@ window.CURRICULUM = {
      ]
     }
    ],
+   "num": "04",
    "concepts": [
     {
      "file": "locks-and-races.html",
@@ -1879,10 +2079,11 @@ window.CURRICULUM = {
    ]
   },
   {
-   "num": 4,
    "id": "04",
    "slug": "04-system-design-fundamentals",
    "title": "System Design Fundamentals",
+   "phase": "Systems",
+   "summary": "Scoping, estimation, latency, load balancing, caching, databases, queues, APIs, and overload protection.",
    "notes": [
     "At Google L5, system design is often the make-or-break leveling round. Drive the room, quantify constraints, and be ready when the interviewer opens any black box."
    ],
@@ -2048,14 +2249,115 @@ window.CURRICULUM = {
      ]
     }
    ],
+   "num": "05",
    "concepts": [],
    "exercises": []
   },
   {
-   "num": 5,
+   "id": "06",
+   "slug": "06-data-intensive-design",
+   "title": "Data-Intensive Design",
+   "phase": "Systems",
+   "summary": "B-tree indexing, ACID & isolation, SQL & EXPLAIN, MVCC, partitioning, batch vs stream, and online migrations.",
+   "notes": [
+    "Core text: Designing Data-Intensive Applications (Kleppmann). Check for the second edition."
+   ],
+   "topics": [
+    {
+     "id": "06.01",
+     "tag": "P0",
+     "text": "Indexing: B-tree vs LSM, composite and covering indexes, when an index hurts",
+     "requires": [
+      "06.04",
+      "06.03"
+     ],
+     "short": "Database indexing (B-tree, composite, covering)"
+    },
+    {
+     "id": "06.02",
+     "tag": "P0",
+     "text": "Transactions and ACID; isolation levels and their anomalies (dirty read, non-repeatable read, phantom, write skew)",
+     "requires": [
+      "06.04",
+      "06.01"
+     ],
+     "short": "Transactions, ACID & isolation anomalies"
+    },
+    {
+     "id": "06.03",
+     "tag": "P0",
+     "text": "SQL fluency: joins, aggregation, window functions, reading an EXPLAIN plan",
+     "requires": [
+      "01.01",
+      "02.02"
+     ],
+     "short": "SQL fluency & EXPLAIN plans"
+    },
+    {
+     "id": "06.04",
+     "tag": "P0",
+     "text": "Data modeling: normalization vs denormalization, access-pattern-driven design",
+     "requires": [
+      "04.01",
+      "06.03"
+     ],
+     "short": "Data modeling & access patterns"
+    },
+    {
+     "id": "06.05",
+     "tag": "P1",
+     "text": "MVCC, optimistic vs pessimistic locking",
+     "requires": [
+      "06.02"
+     ],
+     "short": "MVCC & optimistic vs pessimistic locking"
+    },
+    {
+     "id": "06.06",
+     "tag": "P0",
+     "text": "Partitioning: hash vs range, hot keys, rebalancing, secondary indexes across shards",
+     "short": "Partitioning, hot keys & cross-shard indexes",
+     "requires": [
+      "04.07",
+      "06.01"
+     ]
+    },
+    {
+     "id": "06.07",
+     "tag": "P1",
+     "text": "Batch vs stream processing; Lambda vs Kappa architecture",
+     "short": "Batch vs stream processing",
+     "requires": [
+      "04.08"
+     ]
+    },
+    {
+     "id": "06.08",
+     "tag": "P1",
+     "text": "Stream concepts: windowing, watermarks, late data, exactly-once processing",
+     "short": "Streaming: windows, watermarks & late data",
+     "requires": [
+      "06.07",
+      "05.03"
+     ]
+    },
+    {
+     "id": "06.11",
+     "tag": "P2",
+     "text": "Online schema migrations and zero-downtime changes",
+     "requires": []
+    }
+   ],
+   "num": "06",
+   "concepts": [],
+   "exercises": []
+  },
+  {
    "id": "05",
    "slug": "05-distributed-systems",
-   "title": "Distributed Systems Theory",
+   "title": "Distributed Systems",
+   "phase": "Systems",
+   "summary": "CAP & PACELC, consistency models, Raft consensus, quorums, clocks, sagas, failure modes, and fencing tokens.",
    "notes": [],
    "topics": [
     {
@@ -2169,6 +2471,7 @@ window.CURRICULUM = {
      ]
     }
    ],
+   "num": "07",
    "concepts": [
     {
      "file": "raft-consensus.html",
@@ -2180,107 +2483,11 @@ window.CURRICULUM = {
    "exercises": []
   },
   {
-   "num": 6,
-   "id": "06",
-   "slug": "06-data-intensive-design",
-   "title": "Data-Intensive Design",
-   "notes": [
-    "Core text: Designing Data-Intensive Applications (Kleppmann). Check for the second edition."
-   ],
-   "topics": [
-    {
-     "id": "06.01",
-     "tag": "P0",
-     "text": "Indexing: B-tree vs LSM, composite and covering indexes, when an index hurts",
-     "requires": [
-      "06.04",
-      "06.03"
-     ],
-     "short": "Database indexing (B-tree, composite, covering)"
-    },
-    {
-     "id": "06.02",
-     "tag": "P0",
-     "text": "Transactions and ACID; isolation levels and their anomalies (dirty read, non-repeatable read, phantom, write skew)",
-     "requires": [
-      "06.04",
-      "06.01"
-     ],
-     "short": "Transactions, ACID & isolation anomalies"
-    },
-    {
-     "id": "06.03",
-     "tag": "P0",
-     "text": "SQL fluency: joins, aggregation, window functions, reading an EXPLAIN plan",
-     "requires": [
-      "01.01",
-      "02.02"
-     ],
-     "short": "SQL fluency & EXPLAIN plans"
-    },
-    {
-     "id": "06.04",
-     "tag": "P0",
-     "text": "Data modeling: normalization vs denormalization, access-pattern-driven design",
-     "requires": [
-      "04.01",
-      "06.03"
-     ],
-     "short": "Data modeling & access patterns"
-    },
-    {
-     "id": "06.05",
-     "tag": "P1",
-     "text": "MVCC, optimistic vs pessimistic locking",
-     "requires": [
-      "06.02"
-     ],
-     "short": "MVCC & optimistic vs pessimistic locking"
-    },
-    {
-     "id": "06.06",
-     "tag": "P0",
-     "text": "Partitioning: hash vs range, hot keys, rebalancing, secondary indexes across shards",
-     "short": "Partitioning, hot keys & cross-shard indexes",
-     "requires": [
-      "04.07",
-      "06.01"
-     ]
-    },
-    {
-     "id": "06.07",
-     "tag": "P1",
-     "text": "Batch vs stream processing; Lambda vs Kappa architecture",
-     "short": "Batch vs stream processing",
-     "requires": [
-      "04.08"
-     ]
-    },
-    {
-     "id": "06.08",
-     "tag": "P1",
-     "text": "Stream concepts: windowing, watermarks, late data, exactly-once processing",
-     "short": "Streaming: windows, watermarks & late data",
-     "requires": [
-      "06.07",
-      "05.03"
-     ]
-    },
-    {
-     "id": "06.11",
-     "tag": "P2",
-     "text": "Online schema migrations and zero-downtime changes",
-     "requires": []
-    }
-   ],
-   "concepts": [],
-   "exercises": []
-  },
-  {
-   "num": 7,
    "id": "07",
    "slug": "07-system-design-cases",
-   "title": "System Design Case Studies",
+   "title": "System Design Cases",
+   "phase": "Systems",
+   "summary": "18 end-to-end 45-minute architecture cases from URL shorteners and chat to Google Drive and payment ledgers.",
    "notes": [
     "Practice each as a 45-minute exercise: requirements, estimates, API, data model, high-level design, deep dive, bottlenecks, trade-offs, SLOs and rollout."
    ],
@@ -2494,207 +2701,16 @@ window.CURRICULUM = {
      "short": "Video streaming & CDN"
     }
    ],
+   "num": "08",
    "concepts": [],
    "exercises": []
   },
   {
-   "num": 10,
-   "id": "10",
-   "slug": "10-code-quality-design-testing",
-   "title": "Python Fluency, Code Quality & Low-Level Design",
-   "notes": [],
-   "topics": [
-    {
-     "id": "10.13",
-     "tag": "P0",
-     "short": "Python control flow, loops & functions",
-     "text": "Python control flow, loops, and functions: indentation blocks, if/elif/else, chained comparisons, short-circuit truthiness, half-open range (forward & reverse), while loops, break/continue/for...else, tuple returns, default arguments, and explicit ValueError guards",
-     "requires": []
-    },
-    {
-     "id": "10.14",
-     "tag": "P0",
-     "short": "Built-in structures (list, tuple, dict, set)",
-     "text": "Python's built-in data structures: list indexing/slicing and back vs front costs, immutable tuple records and str ''.join(), dict safe lookups (.get/.items/.pop), set O(1) membership and set algebra (& | - ^), and classic container traps",
-     "requires": [
-      "10.13"
-     ]
-    },
-    {
-     "id": "10.10",
-     "tag": "P0",
-     "short": "Python memory model, copies & closures",
-     "text": "How Python holds data in memory: names vs objects, mutable vs immutable, 2D grid aliasing, shallow vs deep copy, hidden slicing cost, mutable default arguments, late-binding closures, truthiness, and mutating while iterating",
-     "requires": [
-      "10.13",
-      "10.14"
-     ]
-    },
-    {
-     "id": "10.11",
-     "tag": "P0",
-     "short": "Comprehensions, itertools & lazy generators",
-     "text": "Transforming and streaming data in Python: list/dict/set comprehensions, multi-key lambda sorting, enumerate/zip/zip(*matrix), lazy generator expressions, itertools (accumulate, islice, chain, groupby), and pausing generators (yield / yield from)",
-     "requires": [
-      "10.10"
-     ]
-    },
-    {
-     "id": "10.12",
-     "tag": "P0",
-     "short": "Dataclasses, decorators & context managers",
-     "text": "Python decorators and clean building blocks: how @ wraps objects, @dataclass(frozen=True, order=True), custom @memoize with @wraps and falsy-value safety, and exception-safe @contextmanager with try/finally",
-     "requires": [
-      "10.10",
-      "10.11"
-     ]
-    },
-    {
-     "id": "10.01",
-     "tag": "P0",
-     "text": "Clean, idiomatic code in your primary language; deep knowledge of its standard library",
-     "short": "Python standard library toolkit",
-     "requires": [
-      "10.10",
-      "10.11",
-      "10.12"
-     ]
-    },
-    {
-     "id": "10.02",
-     "tag": "P0",
-     "text": "Object-oriented and functional design; composition over inheritance; SOLID as trade-offs, not rules",
-     "short": "Designing for change",
-     "requires": []
-    },
-    {
-     "id": "10.03",
-     "tag": "P0",
-     "text": "Testing strategy: unit, integration, end-to-end, contract; what to mock and what not to",
-     "short": "Testing for interviews",
-     "requires": []
-    },
-    {
-     "id": "10.04",
-     "tag": "P1",
-     "text": "Capstone 1 (Low-level design): In-memory transactional KV store with nested transactions & TTL (in_memory_kv_tx)",
-     "short": "4-level progressive builds",
-     "requires": [
-      "01.01",
-      "10.02",
-      "10.03"
-     ]
-    },
-    {
-     "id": "10.05",
-     "tag": "P1",
-     "text": "API and interface design: naming, error handling, extensibility, backward compatibility",
-     "requires": []
-    }
-   ],
-   "concepts": [
-    {
-     "file": "python-building-blocks.html",
-     "topic": "10.12",
-     "title": "Classes, dataclasses, decorators, and with blocks",
-     "status": "complete"
-    },
-    {
-     "file": "python-control-flow.html",
-     "topic": "10.13",
-     "title": "Python control flow, loops, and functions",
-     "status": "complete"
-    },
-    {
-     "file": "python-data-structures.html",
-     "topic": "10.14",
-     "title": "Python's built-in data structures (list, tuple, str, dict & set)",
-     "status": "complete"
-    },
-    {
-     "file": "python-idioms.html",
-     "topic": "10.11",
-     "title": "Transforming and streaming data (comprehensions, itertools & generators)",
-     "status": "complete"
-    },
-    {
-     "file": "python-memory-model.html",
-     "topic": "10.10",
-     "title": "How Python holds data in memory (names, copies & closures)",
-     "status": "complete"
-    },
-    {
-     "file": "python-toolkit.html",
-     "topic": "10.01",
-     "title": "Python's everyday standard library toolkit",
-     "status": "complete"
-    }
-   ],
-   "exercises": [
-    {
-     "file": "in_memory_kv_tx.py",
-     "module": "in_memory_kv_tx",
-     "title": "Capstone 1: In-Memory Transactional Key-Value Store (nested transactions + TTL)",
-     "topics": [
-      "10.04"
-     ],
-     "result": null
-    },
-    {
-     "file": "py_foundations.py",
-     "module": "py_foundations",
-     "title": "Python foundations: control flow, loops, functions & built-in data structures",
-     "topics": [
-      "10.14",
-      "10.13"
-     ],
-     "result": null
-    },
-    {
-     "file": "py_idioms.py",
-     "module": "py_idioms",
-     "title": "Python idioms: comprehensions, lambdas, closures, generators and itertools",
-     "topics": [
-      "10.11"
-     ],
-     "result": null
-    },
-    {
-     "file": "py_internals.py",
-     "module": "py_internals",
-     "title": "Python in-depth: data model, classic gotchas, decorators and context managers",
-     "topics": [
-      "10.12"
-     ],
-     "result": null
-    },
-    {
-     "file": "py_toolkit.py",
-     "module": "py_toolkit",
-     "title": "Python toolkit drills: the standard library tools that turn O(n²) into O(n)",
-     "topics": [
-      "10.01"
-     ],
-     "result": null
-    },
-    {
-     "file": "py_traps.py",
-     "module": "py_traps",
-     "title": "Python interview traps for TypeScript engineers: diagnose & fix 6 classic bugs",
-     "topics": [
-      "10.10",
-      "10.11",
-      "10.14"
-     ],
-     "result": null
-    }
-   ]
-  },
-  {
-   "num": 14,
    "id": "14",
    "slug": "14-behavioral-leadership",
-   "title": "Senior-Level Behavioral and Leadership",
+   "title": "Behavioral & Leadership",
+   "phase": "Interviews",
+   "summary": "Flagship project deep dive, 60-second intro, STAR story bank, design docs, and Google G&L calibration.",
    "notes": [
     "At Google L5 (G&L) and Big Tech senior loops, behavioral rounds carry as much weight as technical rounds and directly decide leveling. Build 6 to 8 strong STAR stories and rehearse leadership hypotheticals."
    ],
@@ -2770,7 +2786,7 @@ window.CURRICULUM = {
      "requires": []
     }
    ],
-   "intro": "At Google L5 (G&L) and Big Tech senior loops, behavioral rounds carry as much weight as technical rounds and directly decide leveling. Build 6 to 8 strong STAR stories and rehearse leadership hypotheticals.",
+   "num": "09",
    "concepts": [
     {
      "file": "project-deep-dive.html",
@@ -2782,10 +2798,11 @@ window.CURRICULUM = {
    "exercises": []
   },
   {
-   "num": 15,
    "id": "15",
    "slug": "15-interview-formats",
-   "title": "Interview Formats to Rehearse",
+   "title": "Interview Playbooks",
+   "phase": "Interviews",
+   "summary": "Bare-editor coding, practical builds, system design, OOD, concurrency, and hiring manager round formats.",
    "notes": [],
    "topics": [
     {
@@ -2848,6 +2865,7 @@ window.CURRICULUM = {
      "short": "Hiring manager round mock"
     }
    ],
+   "num": "10",
    "concepts": [
     {
      "file": "algorithmic-round.html",
@@ -2862,5 +2880,5 @@ window.CURRICULUM = {
  "reference": [
   "15"
  ],
- "generated": "2026-12-02 17:06"
+ "generated": "2026-12-02 14:28"
 };

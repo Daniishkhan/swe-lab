@@ -391,7 +391,7 @@ two_day = [hi - lo for lo, hi in zip(totals, islice(totals, k, None))]
 <div class="exercise">
   <div class="tier stretch">Fluency practice · optional</div>
   <h4>4. Build a lazy log-line filter</h4>
-  <p>In a scratch file or the <a href="../../../practice.html">Practice hub</a>, write a generator function <code>error_messages(lines)</code> that loops lazily over strings, skips lines that don't start with <code>"ERROR:"</code> (tip: <code>line.startswith("ERROR:")</code> checks prefixes!), strips whitespace, and <code>yield</code>s the cleaned message. Pull just the first 2 matches using <code>itertools.islice</code> and verify the rest of the input never runs!</p>
+  <p>In a scratch Python file, write a generator function <code>error_messages(lines)</code> that loops lazily over strings, skips lines that don't start with <code>"ERROR:"</code> (tip: <code>line.startswith("ERROR:")</code> checks prefixes!), strips whitespace, and <code>yield</code>s the cleaned message. Pull just the first 2 matches using <code>itertools.islice</code> and verify the rest of the input never runs!</p>
 </div>
 
 <nav class="chapter-nav">

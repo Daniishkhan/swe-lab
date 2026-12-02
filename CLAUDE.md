@@ -61,5 +61,5 @@ node tools/check_page.js <page.html> [--shots DIR]          # console errors, of
 - `sections/NN-slug/concepts/*.html`: chapters and outlines, each with `<meta name="topic" content="NN.MM">`.
 - `sections/NN-slug/exercises/name.py` + `test_name.py`: 33 stubs and work-measuring pytest suites. Every stub docstring has a `Topic: NN.MM` line.
 - `sections/15-interview-formats/mock-log.md`: one row per mock interview.
-- `assets/`: `style.css`, `shell.js`, `book.js`, `viz.js`, `app.js`, `practice.js`, `curriculum.js` (generated).
+- `assets/`: `style.css`, `shell.js`, `book.js`, `viz.js`, `app.js`, `curriculum.js` (generated).
 - `templates/`: page and exercise skeletons, worksheets, and the style guide.
