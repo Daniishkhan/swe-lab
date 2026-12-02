@@ -646,7 +646,7 @@ For exp = 100,000 → just 22–23 mults (≤ 33 worst case), instead of 99,999!
 
 <!-- ============================================================ -->
 <h2 id="exercises"><span class="sec-num">✎</span>Exercises</h2>
-<p>Do Warm-ups 1–3 on paper before peeking. Core exercises 4–7 live in <code>exercises/complexity_drills.py</code>, and their tests <b>count comparisons, copies, reads, additions, and multiplications</b> — so correct-but-slow solutions fail.</p>
+<p>Work through Warm-ups 1–3 on paper before peeking. This chapter is conceptual — apply these complexity habits directly in <a href="../../01-data-structures/concepts/hash-maps.html">Hash maps</a> (<code>hash_patterns.py</code>) and <a href="../../01-data-structures/concepts/linear-structures.html">Linear structures</a> (<code>linked_lists.py</code>, <code>monotonic.py</code>), whose tests count reads and comparisons to reject quadratic solutions.</p>
 
 <div class="exercise">
   <div class="tier warm">Warm-up · pen and paper</div>
@@ -693,37 +693,10 @@ for x in a:
 </div>
 
 <div class="exercise">
-  <div class="tier core">Core · code</div>
-  <h4>4. <code>has_duplicate(nums)</code></h4>
-  <p>In <code>exercises/complexity_drills.py</code>, return <code>True</code> if any value repeats in <code>O(n)</code> time. Tests count item comparisons so nested loops and sorting fail.</p>
+  <div class="tier stretch">Stretch · say it out loud</div>
+  <h4>4. 90-second interview explanation</h4>
+  <p>Close the page, set a 90-second timer, and explain why <code>list.append</code> is <code>O(1)</code> amortized while <code>list.pop(0)</code> is <code>O(n)</code>, and how reading max <code>n</code> backward lets you choose your target Big-O before coding.</p>
 </div>
-
-<div class="exercise">
-  <div class="tier core">Core · code</div>
-  <h4>5. <code>DynamicArray</code></h4>
-  <p>In <code>exercises/complexity_drills.py</code>, build a doubling array starting at capacity 1 and count every copied item in <code>self.copies</code>. Tests verify <code>copies &lt; 2n</code> on every append up to 100,000 items.</p>
-</div>
-
-<div class="exercise">
-  <div class="tier core">Core · code</div>
-  <h4>6. <code>count_pairs_with_sum(sorted_nums, target)</code></h4>
-  <p>In <code>exercises/complexity_drills.py</code>, use section 8's inward two-pointer shift to count pairs summing to <code>target</code> in <code>O(n)</code> time and <code>O(1)</code> extra space. Tests count reads, additions, and comparisons, ban slicing, and pass unhashable values.</p>
-</div>
-
-<div class="exercise">
-  <div class="tier core">Core · code</div>
-  <h4>7. <code>fast_power(base, exp)</code></h4>
-  <p>In <code>exercises/complexity_drills.py</code>, implement section 8's square-and-multiply without <code>**</code> or <code>pow()</code>, returning <code>(result, multiplications)</code> in at most <code>2 log₂(exp) + 2</code> multiplications.</p>
-</div>
-
-<div class="exercise">
-  <div class="tier stretch">Stretch · measure &amp; explain</div>
-  <h4>8. Break your own <code>DynamicArray</code> &amp; say it out loud</h4>
-  <p><b>Measure:</b> Temporarily change your resize from <code>* 2</code> to <code>+ 10</code>, run pytest, and watch how quickly the amortized check catches it (then revert). <b>Explain:</b> Close the page, set a 90-second timer, and explain why <code>list.append</code> is <code>O(1)</code> amortized while <code>list.pop(0)</code> is <code>O(n)</code>.</p>
-</div>
-
-<p>Run the coding exercises from the repo root:</p>
-<pre class="plain"><code>python3 -m pytest -k complexity_drills</code></pre>
 
 <nav class="chapter-nav">
   <a href="../index.html"><small>← Back to</small>Chapter 2 overview</a>

@@ -187,7 +187,7 @@
   // Tab 2: Mock & Drill Log
   // =========================================================================
   let logs = store.get("mockLogs", []);
-  const FORMATS = ["Google Coding", "Practical 4-Level", "Concurrency", "System Design", "AI-Infra Design", "Behavioral / G&L", "Past-Project Deep Dive", "Hiring Manager", "Full Loop"];
+  const FORMATS = ["Google Coding", "Practical 4-Level", "Concurrency", "System Design", "Low-Level Design", "Behavioral / G&L", "Past-Project Deep Dive", "Hiring Manager", "Full Loop"];
   const logDate = h("input", { type: "date", value: new Date().toISOString().slice(0, 10) });
   const logFmt = h("select", {}, FORMATS.map((f) => h("option", { value: f }, f)));
   const logPrompt = h("input", { type: "text", placeholder: "e.g. Concurrent web crawler w/ per-host cap" });
@@ -270,7 +270,7 @@
   // =========================================================================
   // Tab 3: STAR Story Bank Matrix (Parallel Behavioral Track)
   // =========================================================================
-  const DIMS = ["Ownership", "Conflict", "Failure", "Influence", "Mentoring", "Prioritization", "Deep dive", "Ambiguity", "Humility / Safety"];
+  const DIMS = ["Ownership", "Conflict", "Failure", "Influence", "Mentoring", "Prioritization", "Deep dive", "Ambiguity", "Tradeoffs / Scope"];
   let stories = store.get("starStories", []);
   const stTitle = h("input", { type: "text", placeholder: "e.g. Zero-downtime payments shard migration" });
   const stHook = h("input", { type: "text", placeholder: "10-sec hook + headline metric (e.g. cut p99 65%)" });
@@ -290,7 +290,7 @@
       return h("span", { class: "cov-pill " + (cnt ? "ok" : "miss") }, `${d}: ${cnt}`);
     }));
     if (!stories.length) {
-      storyHost.replaceChildren(h("div", { class: "callout" }, "Goal: 8 to 10 STAR stories covering every pill above (amber = gap to fill on Sunday's Parallel Behavioral hour)."));
+      storyHost.replaceChildren(h("div", { class: "callout" }, "Goal: 6 to 8 crisp STAR stories covering every pill above (amber = gap to fill on Sunday's Parallel Behavioral hour)."));
       return;
     }
     storyHost.replaceChildren(h("div", { class: "table-wrap" }, h("table", {},
@@ -328,7 +328,7 @@
       h("label", {}, "Story title", stTitle),
       h("label", {}, "One-line hook + metric", stHook),
       h("label", { class: "span-all" }, "STAR notes (Situation · Task · Action ('I') · Result · Reflection)", stNotes),
-      h("div", { class: "span-all" }, h("div", { class: "small muted" }, "Maps to Google G&L / Anthropic dimensions:"), dimWrap),
+      h("div", { class: "span-all" }, h("div", { class: "small muted" }, "Maps to Google G&L & Big Tech senior dimensions:"), dimWrap),
       h("div", { class: "span-all", style: "display:flex;gap:8px;flex-wrap:wrap" }, addStoryBtn, exportStoryBtn)),
     covHost,
     storyHost,

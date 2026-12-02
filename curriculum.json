@@ -1,144 +1,153 @@
 {
   "track": {
-    "rule": "Every step builds only on steps before it. tools/build.py fails the build if one doesn't.",
+    "rule": "Follow the 10-week track in order (~1.5–2h/day alongside your job). Zero AI/LLM/GPU fluff, zero textbook-from-scratch hash maps. Start sending relocation applications at the end of Week 5.",
     "stages": [
       {
         "id": "p0",
+        "code": "P0",
         "label": "Phase 0",
-        "title": "Python fluency warm-up, coding playbook & recruiter baseline",
-        "goal": "Build automatic Python muscle memory from core foundations (control flow, loops, functions, built-in list/tuple/str/dict/set) through memory model, streams, decorators, and stdlib, learn the bare-editor coding protocol, and lock down your 60-second intro and flagship project map before Week 1 begins.",
+        "title": "Front-loaded Python fluency warm-up & bare-editor baseline (7 days)",
+        "goal": "Shake off TypeScript reflexes and make Python loops, dicts, sets, slicing, generators, decorators, and stdlib automatic — plus diagnose 6 classic TS-to-Python interview traps — before starting DSA.",
+        "daily": "60 to 90 minutes/day without AI autocomplete. Run pytest after every function.",
+        "dayNote": "About 10 to 12 hours across 7 relaxed evenings (~1.5h/day). Zero heavy lifting — pure muscle memory.",
         "steps": [
           {
             "topic": "10.13",
-            "do": "Master Python control flow, loops, and functions from one picture (the railway switchyard): indentation blocks, if/elif/else, chained bounds, half-open range (forward & reverse), while, continue/break/for...else, tuple returns, and explicit ValueError guards."
+            "do": "Read python-control-flow.html (loops, half-open range, guard clauses, tuple returns)."
           },
           {
             "topic": "10.14",
-            "do": "Master Python's four built-in data structures and strings (list, tuple, str, dict, set): indexing/slicing costs, O(n) ''.join(), safe dict.get/items, O(1) set membership & set algebra (& | - ^), and classic container traps. Then solve py_foundations."
+            "do": "Read python-data-structures.html (list/str/dict/set costs), then solve py_foundations tonight."
           },
           {
             "topic": "10.10",
-            "do": "Master Python's object & reference model from one physical picture (sticky notes on boxes): mutable vs immutable, 2D grid aliasing, shallow vs deep copy, hidden slicing cost, mutable default args, and late-binding loop closures."
+            "do": "Read python-memory-model.html (aliasing, shallow vs deep copy, closures), then solve py_traps (6 TS-to-Python bug fixes)."
           },
           {
             "topic": "10.11",
-            "do": "Master transforming and streaming data cleanly: comprehensions, multi-key lambda sorting, enumerate/zip/zip(*matrix), generator expressions, itertools (accumulate/islice/chain/groupby), and lazy yield / yield from. Then solve py_idioms."
+            "do": "Read python-idioms.html (comprehensions, multi-key sort, generators, itertools), then solve py_idioms."
           },
           {
             "topic": "10.12",
-            "do": "Master Python's @ decorators and clean building blocks: how @ wraps objects, @dataclass(frozen=True, order=True), custom @memoize with @wraps and falsy-value safety, and exception-safe @contextmanager. Then solve py_internals."
+            "do": "Read python-building-blocks.html (decorators, dataclasses, context managers), then solve py_internals."
           },
           {
             "topic": "10.01",
-            "do": "Master the interview standard library (Counter, defaultdict, deque, heapq, bisect, itertools, functools.cache / cmp_to_key), write your one-page cheat sheet, and complete py_toolkit."
+            "do": "Read python-toolkit.html (Counter, defaultdict, deque, heapq, bisect, functools.cache), then solve py_toolkit."
           },
           {
             "topic": "15.01",
-            "do": "Learn the Google bare-editor protocol once and keep it as a reference card for every drill and mock: clarify, brute force + cost, optimize, hand-trace edge cases without running code, handle follow-ups."
+            "do": "Read algorithmic-round.html once: clarify → brute force → optimal → bare-editor code → hand-trace."
           },
           {
             "topic": "14.01",
-            "do": "Draft your 60-second 'tell me about yourself' and your flagship project deep-dive worksheet (python3 tools/new.py deepdive \"Project\") so early recruiter and hiring manager calls don't disrupt technical weeks."
+            "do": "Read project-deep-dive.html and draft your 60-second intro + 1 flagship system story for recruiter screens."
           }
         ],
-        "dayNote": "About 21 hours across 5 days (~4 to 4.5 hours/day) before Week 1. Building rock-solid Python foundations upfront pays off on every coding mock and drill.",
         "days": [
           {
-            "label": "Day 1 · Python foundations: loops, functions & built-in data structures",
+            "label": "Day 1 · Tonight",
             "plan": [
               {
-                "t": "1h",
+                "t": "45m",
                 "topic": "10.13",
-                "do": "Read Python control flow, loops, and functions: if/elif/else, chained bounds, half-open range, while, break/continue/for...else, helper returns, and ValueError guards"
+                "do": "Read python-control-flow.html"
               },
               {
-                "t": "1h 15m",
+                "t": "45m",
                 "topic": "10.14",
-                "do": "Read Python's built-in data structures: list ends & slicing, tuple/str immutability & ''.join(), dict patterns, set membership & set algebra"
-              },
-              {
-                "t": "1h 45m",
-                "topic": "10.14",
-                "do": "Complete py_foundations (all 5 functions, including O(n) work-capped set/dict tests)"
+                "do": "Read python-data-structures.html & start py_foundations"
               }
             ],
             "drills": []
           },
           {
-            "label": "Day 2 · Memory model, comprehensions, lambdas & lazy streams",
+            "label": "Day 2",
             "plan": [
               {
-                "t": "1h 15m",
+                "t": "1h",
+                "topic": "10.14",
+                "do": "Finish py_foundations (all tests green)"
+              },
+              {
+                "t": "30m",
                 "topic": "10.10",
-                "do": "Read How Python holds data in memory: sticky notes on boxes, mutability, 2D grid aliasing, shallow vs deep copy, slicing cost, mutable defaults, and loop closures"
+                "do": "Read python-memory-model.html"
+              }
+            ],
+            "drills": []
+          },
+          {
+            "label": "Day 3",
+            "plan": [
+              {
+                "t": "1h",
+                "topic": "10.10",
+                "do": "Solve py_traps (6 classic TS→Python interview bugs)"
               },
+              {
+                "t": "30m",
+                "topic": "10.11",
+                "do": "Read python-idioms.html"
+              }
+            ],
+            "drills": []
+          },
+          {
+            "label": "Day 4",
+            "plan": [
               {
                 "t": "1h 15m",
                 "topic": "10.11",
-                "do": "Read Transforming and streaming data: comprehensions, lambda sort keys, zip/enumerate, itertools, and lazy yield / yield from"
-              },
-              {
-                "t": "2h",
-                "topic": "10.11",
-                "do": "Complete py_idioms (all 5 functions) and explain the 'say it out loud' questions"
+                "do": "Solve py_idioms (all tests green)"
               }
             ],
             "drills": []
           },
           {
-            "label": "Day 3 · Decorators, dataclasses, memoization & context managers",
+            "label": "Day 5",
             "plan": [
               {
-                "t": "1h 30m",
+                "t": "45m",
                 "topic": "10.12",
-                "do": "Read Python decorators and clean building blocks: how @ works, @dataclass(frozen=True, order=True), @memoize/@wraps with falsy values, and @contextmanager try/finally"
-              },
-              {
-                "t": "2h 30m",
-                "topic": "10.12",
-                "do": "Complete py_internals (all 5 drills) and review every trap you hit"
-              }
-            ],
-            "drills": []
-          },
-          {
-            "label": "Day 4 · Standard library toolkit & bare-editor playbook",
-            "plan": [
-              {
-                "t": "1h 15m",
-                "topic": "10.01",
-                "do": "Build your one-page Python stdlib cheat sheet (Counter, defaultdict, deque, heapq, bisect, itertools, functools)"
-              },
-              {
-                "t": "2h",
-                "topic": "10.01",
-                "do": "Complete py_toolkit (work-capped O(n)/O(n log n) tests)"
-              },
-              {
-                "t": "1h",
-                "topic": "15.01",
-                "do": "Learn the Google bare-editor coding playbook and save your dry-run checklist"
-              }
-            ],
-            "drills": []
-          },
-          {
-            "label": "Day 5 · Flagship project baseline & Python speed check",
-            "plan": [
-              {
-                "t": "2h 30m",
-                "topic": "14.01",
-                "do": "Score 3 past projects, draft your 60-sec intro, and finish the flagship deep-dive map, metrics and rejected alternatives"
-              },
-              {
-                "t": "1h",
-                "topic": "14.01",
-                "do": "Rehearse your 60-sec intro and 5-minute project map out loud with a timer"
+                "do": "Read python-building-blocks.html"
               },
               {
                 "t": "45m",
                 "topic": "10.12",
-                "do": "Redo any shaky idiom from py_foundations / py_idioms / py_internals / py_toolkit from a blank editor"
+                "do": "Solve py_internals"
+              }
+            ],
+            "drills": []
+          },
+          {
+            "label": "Day 6",
+            "plan": [
+              {
+                "t": "45m",
+                "topic": "10.01",
+                "do": "Read python-toolkit.html & skim python-cheatsheet.html"
+              },
+              {
+                "t": "45m",
+                "topic": "10.01",
+                "do": "Solve py_toolkit"
+              }
+            ],
+            "drills": []
+          },
+          {
+            "label": "Day 7",
+            "plan": [
+              {
+                "t": "45m",
+                "topic": "15.01",
+                "do": "Read algorithmic-round.html bare-editor protocol"
+              },
+              {
+                "t": "45m",
+                "topic": "14.01",
+                "do": "Draft 60-sec intro + flagship architecture bullet sheet"
               }
             ],
             "drills": []
@@ -147,1278 +156,610 @@
       },
       {
         "id": "w1",
+        "code": "W1",
         "label": "Week 1",
-        "title": "Complexity and core data structures",
-        "goal": "Complexity reasoning, hash maps, stacks, queues, trees, heaps and sorting feel routine, and you dry-run every solution by hand in a plain editor before running it.",
-        "daily": "Two timed problems a day from the chapters you have read, 25 to 30 minutes each, in a plain editor using Phase 0's bare-editor protocol (hand-trace before executing). Log each one.",
+        "title": "Core DSA patterns I: complexity, hash, linear, sliding window & intervals",
+        "goal": "Build clean Python pattern speed on the highest-frequency Google and Big Tech screen topics — using dict, set, deque and sorting, zero from-scratch hash map classes.",
+        "daily": "1 exercise or 1 timed 30-min bare-editor LeetCode drill per evening (~1.5–2h/day). Hand-trace before running.",
+        "dayNote": "About 11–13 hours/week (~1.5–2h/day Mon–Sat + 1h Sunday behavioral). Sustainable while employed.",
         "steps": [
           {
-            "topic": "02.01"
+            "topic": "02.01",
+            "do": "Read complexity.html: time/space/amortized cost intuition (no drill file needed)."
           },
           {
             "topic": "01.01",
-            "do": "Read hash-maps.html and answer every quick check, then do hash_map and hash_patterns (all three functions). probing_map is a stretch."
+            "do": "Read hash-maps.html for conceptual intuition, then solve hash_patterns (dict/set patterns only)."
           },
           {
             "topic": "01.02",
-            "do": "Learn linear structures and monotonic stack/queue, then do linked_lists and monotonic. ring_deque is a stretch."
+            "do": "Read linear-structures.html, then solve linked_lists and monotonic (monotonic stack/queue)."
           },
           {
-            "topic": "01.03",
-            "do": "Learn trees, BST invariants, traversals and LCA, then do tree_traversals. bst (full delete) is a stretch."
+            "topic": "02.04",
+            "do": "Solve sliding_window (two pointers, variable window, prefix sums) + 2 timed LeetCode drills."
           },
           {
-            "topic": "01.04",
-            "do": "Learn heaps and priority queues, then do min_heap and heap_patterns."
-          },
-          {
-            "topic": "02.02",
-            "do": "Focus on stability, custom sort keys, merge/quickselect and when O(n) bucket/counting sort beats O(n log n). Code merge_sort and quickselect in sorts; the rest is a stretch."
-          }
-        ],
-        "dayNote": "About 27.5 hours of pure technical prep (~4 to 4.5 hours/day Mon–Sat + light Sunday mock, leaving ~1 hour on Sunday for your Parallel Behavioral track). Stretch exercises are optional.",
-        "days": [
-          {
-            "label": "Day 1 · Monday",
-            "plan": [
-              {
-                "t": "1h 30m",
-                "topic": "02.01",
-                "do": "Learn complexity, amortized analysis and when constants/memory matter"
-              },
-              {
-                "t": "1h 30m",
-                "topic": "02.01",
-                "do": "complexity_drills"
-              },
-              {
-                "t": "1h 15m",
-                "topic": "01.01",
-                "do": "Read hash-maps.html and answer every quick check"
-              }
-            ],
-            "drills": []
-          },
-          {
-            "label": "Day 2 · Tuesday",
-            "plan": [
-              {
-                "t": "2h",
-                "topic": "01.01",
-                "do": "Warm-ups, then hash_map and hash_patterns (probing_map is stretch)"
-              },
-              {
-                "t": "1h 15m",
-                "topic": "01.02",
-                "do": "Learn linked lists, stacks, queues, deques and monotonic stack/queue"
-              }
-            ],
-            "drills": [
-              "Group Anagrams",
-              "Longest Consecutive Sequence"
-            ]
-          },
-          {
-            "label": "Day 3 · Wednesday",
-            "plan": [
-              {
-                "t": "2h",
-                "topic": "01.02",
-                "do": "linked_lists and monotonic (ring_deque is stretch)"
-              },
-              {
-                "t": "1h 15m",
-                "topic": "01.03",
-                "do": "Learn BSTs, balanced trees (conceptual), traversals and LCA"
-              }
-            ],
-            "drills": [
-              "Daily Temperatures",
-              "Min Stack"
-            ]
-          },
-          {
-            "label": "Day 4 · Thursday",
-            "plan": [
-              {
-                "t": "2h",
-                "topic": "01.03",
-                "do": "tree_traversals and LCA practice (bst delete is stretch)"
-              },
-              {
-                "t": "1h 15m",
-                "topic": "01.04",
-                "do": "Learn binary heaps, top-k, k-way merge and two-heap medians"
-              }
-            ],
-            "drills": [
-              "Validate Binary Search Tree",
-              "Lowest Common Ancestor of a Binary Tree"
-            ]
-          },
-          {
-            "label": "Day 5 · Friday",
-            "plan": [
-              {
-                "t": "2h",
-                "topic": "01.04",
-                "do": "min_heap and heap_patterns"
-              },
-              {
-                "t": "1h 15m",
-                "topic": "02.02",
-                "do": "Learn sorting trade-offs, stability, Timsort and quickselect"
-              }
-            ],
-            "drills": [
-              "Kth Largest Element in an Array",
-              "Find Median from Data Stream"
-            ]
-          },
-          {
-            "label": "Day 6 · Saturday",
-            "plan": [
-              {
-                "t": "1h 30m",
-                "topic": "02.02",
-                "do": "sorts (merge sort and quickselect; remaining sorts are stretch)"
-              },
-              {
-                "t": "1h 30m",
-                "topic": "01.02",
-                "do": "Redo the two hardest drills from Days 2 to 5 from a blank editor"
-              }
-            ],
-            "drills": [
-              "Merge k Sorted Lists",
-              "Sliding Window Maximum"
-            ]
-          },
-          {
-            "label": "Day 7 · Sunday",
-            "plan": [
-              {
-                "t": "1h",
-                "topic": "m1",
-                "do": "45-minute bare-editor mock plus feedback and logging"
-              },
-              {
-                "t": "1h",
-                "topic": "01.01",
-                "do": "Targeted review of weakest topic from Week 1 (plus ~1h on your Parallel Behavioral track)"
-              }
-            ],
-            "drills": []
+            "topic": "01.09",
+            "do": "Solve interval_merge and interval_sweep (meeting rooms / calendar overlap — classic Google/Meta)."
           }
         ],
         "milestone": {
           "id": "m1",
+          "title": "Mock 1: Bare-editor coding #1 (Hash / Window / Intervals)",
           "format": "15.01",
-          "title": "Mock 1: Google-style algorithmic coding (bare editor)",
-          "bar": "One Medium solved in a plain editor with no execution until the end, hand-traced with edge cases, plus one constraint follow-up in 45 minutes. Score 3+ on problem solving and communication.",
-          "ask": "mock interview, coding (Google L5 bare-editor style, 1 medium + follow-up), 45 minutes"
+          "bar": "45 minutes in practice.html bare editor: 1 Medium + 1 follow-up on hash maps, sliding window, or intervals. Hand-trace cleanly before running. Score 3+.",
+          "ask": "mock interview, coding (hash/sliding-window/intervals, Google L5 bare editor), 45 minutes"
         }
       },
       {
         "id": "w2",
+        "code": "W2",
         "label": "Week 2",
-        "title": "The Google DSA core: search, graphs, Union-Find, tries, intervals and shortest paths",
-        "goal": "Google's highest-frequency algorithmic families—binary search on the answer, sliding windows, graphs, Union-Find, tries, intervals and Dijkstra—are routine even when constraints shift.",
-        "daily": "Two timed bare-editor problems a day (one from today's topic, one mixed from Week 1). After solving, spend 2 minutes asking: 'What if the input is 100x bigger, dynamic, or a stream?'",
+        "title": "Core DSA patterns II: sorting, binary search, trees & heaps",
+        "goal": "Master binary search on answer, recursive & iterative tree traversals, BST invariants, and top-k / k-way merge with Python's heapq.",
+        "daily": "1 exercise or 1 timed 30-min LeetCode problem per evening in bare-editor mode.",
+        "dayNote": "About 11–13 hours/week. Read sorting.html conceptually; spend coding time on binary search, trees, and heapq.",
         "steps": [
           {
+            "topic": "01.03",
+            "do": "Read trees.html, then solve tree_traversals and bst."
+          },
+          {
+            "topic": "01.04",
+            "do": "Read heaps.html, then solve heap_patterns (top-k, k-way merge, running median using heapq)."
+          },
+          {
+            "topic": "02.02",
+            "do": "Read sorting.html (stability, Timsort custom keys, Quickselect O(n) average) — conceptual only."
+          },
+          {
             "topic": "02.03",
-            "do": "Learn binary search invariants and 'search on the answer', then do binary_search and timed drills."
-          },
-          {
-            "topic": "02.04",
-            "do": "Learn two pointers, sliding window and prefix sums, then do sliding_window and timed drills."
-          },
-          {
-            "topic": "01.05",
-            "do": "Learn graph representations (adjacency list vs matrix, implicit grids, directed/weighted), then do graph_basics and clone_graph."
-          },
-          {
-            "topic": "02.05",
-            "do": "Learn BFS, DFS, multi-source BFS, topological sort and cycle detection, then do graphs and timed drills."
-          },
-          {
-            "topic": "01.07",
-            "do": "Google staple: learn Union-Find with path compression and union by rank, then do union_find and union_find_patterns."
-          },
-          {
-            "topic": "01.06",
-            "do": "Google staple: learn tries and prefix trees, then do trie and trie_patterns (skip max-XOR until Week 10). radix_tree is a stretch."
-          },
-          {
-            "topic": "01.09",
-            "do": "Google staple: learn interval merge, sweep line and sorted booking structures (bisect), then do interval_merge and interval_sweep. interval_tree is a stretch."
-          },
-          {
-            "topic": "02.08",
-            "do": "Google staple: learn Dijkstra and 0-1 BFS, then do dijkstra and timed drills. Bellman-Ford and A* are stretch."
+            "do": "Solve binary_search (exact match, bisect bounds, and binary search on the answer)."
           }
         ],
         "milestone": {
           "id": "m2",
+          "title": "Mock 2: Bare-editor coding #2 (Binary Search / Trees / Heaps)",
           "format": "15.01",
-          "title": "Mock 2: Google-style Medium-Hard (graphs, intervals or tries)",
-          "bar": "One unseen Medium-Hard graph, interval or trie problem in 45 minutes in a bare editor, with two escalating follow-ups and a clean hand trace. Score 3+ on all four coding signals.",
-          "ask": "mock interview, coding (Google L5 bare-editor style, 1 medium-hard graph/interval/trie + 2 follow-ups), 45 minutes"
-        },
-        "dayNote": "About 28 hours (~4 to 4.5 hours/day Mon–Sat + light Sunday mock, leaving ~1h on Sunday for your Parallel Behavioral track). Always hand-trace before running code.",
-        "days": [
-          {
-            "label": "Day 1 · Monday",
-            "plan": [
-              {
-                "t": "1h 15m",
-                "topic": "02.03",
-                "do": "Learn binary search invariants and 'search on the answer'"
-              },
-              {
-                "t": "2h",
-                "topic": "02.03",
-                "do": "Complete binary_search"
-              }
-            ],
-            "drills": [
-              "Search in Rotated Sorted Array",
-              "Koko Eating Bananas"
-            ]
-          },
-          {
-            "label": "Day 2 · Tuesday",
-            "plan": [
-              {
-                "t": "1h 15m",
-                "topic": "02.04",
-                "do": "Learn two pointers, sliding window and prefix sums"
-              },
-              {
-                "t": "2h",
-                "topic": "02.04",
-                "do": "Complete sliding_window"
-              }
-            ],
-            "drills": [
-              "Longest Substring Without Repeating Characters",
-              "Minimum Window Substring"
-            ]
-          },
-          {
-            "label": "Day 3 · Wednesday",
-            "plan": [
-              {
-                "t": "1h",
-                "topic": "01.05",
-                "do": "Graph representations: adjacency list vs matrix + graph_basics & clone_graph"
-              },
-              {
-                "t": "2h 15m",
-                "topic": "02.05",
-                "do": "Learn BFS, DFS, multi-source BFS & topological sort, then complete graphs"
-              }
-            ],
-            "drills": [
-              "Course Schedule II",
-              "Rotting Oranges"
-            ]
-          },
-          {
-            "label": "Day 4 · Thursday",
-            "plan": [
-              {
-                "t": "1h",
-                "topic": "01.07",
-                "do": "Learn Union-Find with path compression and union by rank"
-              },
-              {
-                "t": "2h",
-                "topic": "01.07",
-                "do": "Complete union_find and union_find_patterns"
-              }
-            ],
-            "drills": [
-              "Accounts Merge",
-              "Number of Islands II"
-            ]
-          },
-          {
-            "label": "Day 5 · Friday",
-            "plan": [
-              {
-                "t": "1h",
-                "topic": "01.06",
-                "do": "Learn tries and prefix trees"
-              },
-              {
-                "t": "2h",
-                "topic": "01.06",
-                "do": "Complete trie and trie_patterns (skip max-XOR for now)"
-              }
-            ],
-            "drills": [
-              "Implement Trie (Prefix Tree)",
-              "Word Search II"
-            ]
-          },
-          {
-            "label": "Day 6 · Saturday",
-            "plan": [
-              {
-                "t": "1h 45m",
-                "topic": "01.09",
-                "do": "Learn intervals & sweep line, then complete interval_merge and interval_sweep"
-              },
-              {
-                "t": "1h 45m",
-                "topic": "02.08",
-                "do": "Learn Dijkstra & 0-1 BFS, then complete dijkstra"
-              }
-            ],
-            "drills": [
-              "Merge Intervals",
-              "Path With Minimum Effort"
-            ]
-          },
-          {
-            "label": "Day 7 · Sunday",
-            "plan": [
-              {
-                "t": "1h",
-                "topic": "m2",
-                "do": "45-minute Google Medium-Hard bare-editor mock + feedback & log"
-              },
-              {
-                "t": "1h",
-                "topic": "02.08",
-                "do": "Redo weakest Week 2 drill from a blank editor (+ ~1h on Parallel Behavioral track)"
-              }
-            ],
-            "drills": [
-              "Swim in Rising Water"
-            ]
-          }
-        ]
+          "bar": "45 minutes: 1 Medium-Hard tree, heap, or search-on-answer problem + follow-up. Clean recursion/invariant explanation. Score 3+.",
+          "ask": "mock interview, coding (binary search / trees / heaps, Google L5 bare editor), 45 minutes"
+        }
       },
       {
         "id": "w3",
+        "code": "W3",
         "label": "Week 3",
-        "title": "DP, greedy and practical 4-level builds (Anthropic OA ready)",
-        "goal": "Dynamic programming and greedy proofs stop feeling like guesswork, and you can architect a clean, extensible component across 4 escalating requirements with tests first.",
-        "daily": "One timed bare-editor algorithmic problem (mixing Weeks 1 to 3) plus one practical build slice or timed DP/greedy drill.",
+        "title": "Core DSA patterns III: graphs, shortest paths, Union-Find & tries",
+        "goal": "Handle the exact graph and connectivity problems Google L5 and European Big Tech love: BFS/DFS, topological sort, Dijkstra, DSU, and prefix tries.",
+        "daily": "1 graph/tree exercise or 2 timed Medium drills in a plain editor. State V and E complexity upfront.",
+        "dayNote": "About 12–14 hours/week. Focus on recognizing graph modeling quickly when a problem isn't phrased as a graph.",
         "steps": [
           {
-            "topic": "02.06",
-            "do": "Learn recursion trees, backtracking and pruning, then do backtracking and timed drills."
+            "topic": "01.05",
+            "do": "Graph representation (adjacency list vs matrix) + solve clone_graph."
           },
           {
-            "topic": "02.07",
-            "do": "Learn state definition, transitions and memoization vs tabulation across 1D/2D, knapsack, LIS, LCS/edit distance and DAG DP, then do dp and timed drills."
+            "topic": "02.05",
+            "do": "Solve graphs (BFS shortest path, DFS, cycle detection, topological sort, connected components)."
           },
           {
-            "topic": "02.10",
-            "do": "Learn greedy choice and exchange arguments, then do greedy_intervals, gas_station and job_scheduling. huffman_code is a stretch."
+            "topic": "02.08",
+            "do": "Solve dijkstra (weighted shortest path with heapq + lazy deletion pattern)."
           },
           {
-            "topic": "01.08",
-            "do": "Learn LRU/TTL/LFU cache construction, then do lru_cache and ttl_cache. lfu_cache is a stretch (you'll make caches thread-safe next week)."
+            "topic": "01.07",
+            "do": "Solve union_find_patterns (path compression + union by rank for dynamic connectivity)."
           },
           {
-            "topic": "02.14",
-            "do": "Learn rate limiting algorithms, then do token_bucket and rate_window_counter. The other two exercises are a stretch."
-          },
-          {
-            "topic": "10.03",
-            "do": "Ask Claude: “teach me testing for interviews” (45 minutes): which cases to write first, edge cases, and when a fake beats a mock. Write three tests before running any practical build."
-          },
-          {
-            "topic": "10.02",
-            "do": "Ask Claude: “teach me designing for change” (45 minutes): small classes with one job, composition over inheritance, and adding requirements without a rewrite."
-          },
-          {
-            "topic": "10.04",
-            "do": "Anthropic CodeSignal prep — two 90-minute 4-level builds, tests first: (1) an in-memory key-value store with TTL, prefix scan and transactions; (2) an in-memory file system with quotas (or banking ledger). Skip parking lot and elevator."
+            "topic": "01.06",
+            "do": "Solve trie_patterns (prefix lookup & wildcard/word search)."
           }
         ],
         "milestone": {
           "id": "m3",
-          "format": "15.02",
-          "title": "Mock 3: practical 4-level screen (Anthropic CodeSignal style)",
-          "bar": "A 4-level progressive build in 90 minutes, tests first. Levels 1 to 3 pass cleanly without rewriting earlier code, Level 4 is cleanly scoped, and you score 3+ on code quality and testing.",
-          "ask": "mock interview, practical coding, 4 levels, 90 minutes"
-        },
-        "dayNote": "About 28 hours (~4.5 hours/day Mon–Sat + 90m practical mock on Sunday). Write 3 tests before running any practical build.",
-        "days": [
-          {
-            "label": "Day 1 · Monday",
-            "plan": [
-              {
-                "t": "1h 15m",
-                "topic": "02.06",
-                "do": "Learn recursion trees, backtracking and pruning"
-              },
-              {
-                "t": "2h",
-                "topic": "02.06",
-                "do": "Complete backtracking"
-              }
-            ],
-            "drills": [
-              "Combination Sum",
-              "Word Search"
-            ]
-          },
-          {
-            "label": "Day 2 · Tuesday",
-            "plan": [
-              {
-                "t": "1h 30m",
-                "topic": "02.07",
-                "do": "Learn DP state definition, 1D/2D, knapsack, LIS, LCS and DAG DP"
-              },
-              {
-                "t": "2h",
-                "topic": "02.07",
-                "do": "Start dp exercises"
-              }
-            ],
-            "drills": [
-              "Coin Change",
-              "Longest Increasing Subsequence"
-            ]
-          },
-          {
-            "label": "Day 3 · Wednesday",
-            "plan": [
-              {
-                "t": "1h 30m",
-                "topic": "02.07",
-                "do": "Finish dp exercises and trace transitions on paper"
-              },
-              {
-                "t": "1h 45m",
-                "topic": "02.10",
-                "do": "Learn greedy choice & exchange arguments, then greedy_intervals, gas_station & job_scheduling"
-              }
-            ],
-            "drills": [
-              "Edit Distance",
-              "Jump Game II"
-            ]
-          },
-          {
-            "label": "Day 4 · Thursday",
-            "plan": [
-              {
-                "t": "2h",
-                "topic": "01.08",
-                "do": "Learn LRU/TTL caches, then complete lru_cache and ttl_cache"
-              },
-              {
-                "t": "1h 30m",
-                "topic": "02.14",
-                "do": "Learn rate limiters, then complete token_bucket and rate_window_counter"
-              }
-            ],
-            "drills": [
-              "LRU Cache"
-            ]
-          },
-          {
-            "label": "Day 5 · Friday",
-            "plan": [
-              {
-                "t": "45m",
-                "topic": "10.03",
-                "do": "Teach session: testing for interviews (fakes vs mocks, edge cases)"
-              },
-              {
-                "t": "45m",
-                "topic": "10.02",
-                "do": "Teach session: designing for change (composition, clean seams)"
-              },
-              {
-                "t": "2h",
-                "topic": "10.04",
-                "do": "Timed 90-min Build #1 (4 levels, tests first): in-memory KV store with TTL, prefix scan & transactions + review"
-              }
-            ],
-            "drills": []
-          },
-          {
-            "label": "Day 6 · Saturday",
-            "plan": [
-              {
-                "t": "2h",
-                "topic": "10.04",
-                "do": "Timed 90-min Build #2 (4 levels, tests first): in-memory file system with quotas (or banking ledger) + review"
-              },
-              {
-                "t": "1h",
-                "topic": "02.07",
-                "do": "Blank-editor DP + greedy refresher"
-              }
-            ],
-            "drills": [
-              "Longest Increasing Path in a Matrix",
-              "Gas Station"
-            ]
-          },
-          {
-            "label": "Day 7 · Sunday",
-            "plan": [
-              {
-                "t": "1h 45m",
-                "topic": "m3",
-                "do": "90-minute Anthropic CodeSignal-style 4-level mock + feedback & log (+ ~1h Parallel Behavioral track)"
-              }
-            ],
-            "drills": []
-          }
-        ]
+          "title": "Mock 3: Bare-editor coding #3 (Graphs / Union-Find / Dijkstra)",
+          "format": "15.01",
+          "bar": "45 minutes: 1 Medium-Hard graph/connectivity problem + 2 escalating follow-ups. Score 3+.",
+          "ask": "mock interview, coding (graphs / Dijkstra / Union-Find, Google L5 bare editor), 45 minutes"
+        }
       },
       {
         "id": "w4",
+        "code": "W4",
         "label": "Week 4",
-        "title": "Concurrency, debugging and AI verification (technical-screen ready)",
-        "goal": "You can write thread-safe and asyncio Python code and prove why it is race- and deadlock-free, read unfamiliar code quickly, and systematically verify or debug AI-generated code.",
-        "daily": "One timed problem a day, alternating a Google bare-editor algorithmic drill and a concurrency coding drill.",
+        "title": "DP, backtracking, greedy & practical cache design",
+        "goal": "Demystify 1D/2D dynamic programming and backtracking (state → transition → memo/tabulate) and lock down LRU + TTL caches for practical senior coding screens.",
+        "daily": "Start every DP problem with recursive brute force + @cache before writing bottom-up tabulation.",
+        "dayNote": "About 12–14 hours/week. Plus 2 timed mixed LeetCode Mediums on Saturday.",
         "steps": [
           {
-            "topic": "09.01",
-            "do": "Ask Claude: “teach me processes, threads and scheduling” (30 minutes): context switch cost, shared vs private memory, kernel vs user space."
+            "topic": "02.06",
+            "do": "Solve backtracking (subsets, permutations, constraint search with clean undo)."
           },
           {
-            "topic": "03.01",
-            "do": "Ask Claude: “teach me threads, processes and asyncio in Python” (60 minutes): the GIL, I/O vs CPU-bound work, event loop, asyncio.gather and Semaphore."
+            "topic": "02.07",
+            "do": "Solve dp (1D/2D DP, knapsack, LIS, edit distance — top-down @cache then bottom-up)."
           },
           {
-            "topic": "03.02"
+            "topic": "02.10",
+            "do": "Solve greedy_intervals and job_scheduling (weighted interval scheduling — classic Google/Stripe)."
           },
           {
-            "topic": "03.03"
-          },
-          {
-            "topic": "03.04"
-          },
-          {
-            "topic": "03.05"
-          },
-          {
-            "topic": "03.06",
-            "do": "Ask Claude: “teach me async I/O, event loops and cancellation” (45 minutes): epoll/kqueue intuition, non-blocking sockets, structured concurrency, timeouts and avoiding blocking the loop."
-          },
-          {
-            "topic": "03.07",
-            "do": "Anthropic staple — implement bounded_queue, single_flight_cache (coalescing concurrent misses without holding a global lock), and concurrent_crawler (worker pool + per-host concurrency cap)."
-          },
-          {
-            "topic": "01.14",
-            "optional": true,
-            "do": "Practice lock granularity: implement striped_hash_map. The lock-free ring buffer and MPMC queue are a stretch."
-          },
-          {
-            "topic": "08.01",
-            "do": "Ask Claude: “teach me systematic debugging” (30 minutes): reproduce, shrink the input, test one hypothesis at a time, bisect, and prove the fix with a regression test."
-          },
-          {
-            "topic": "08.03",
-            "do": "Ask Claude: “teach me reading unfamiliar code quickly” (30 minutes): entry points, state & data flow, invariants. Practice for 30 minutes on an unfamiliar Python module."
-          },
-          {
-            "topic": "08.04",
-            "do": "Practice spotting subtle bugs in given code: races, off-by-ones, mutating during iteration, resource leaks and boundary conditions."
-          },
-          {
-            "topic": "13.06",
-            "do": "Modern engineering & Gemini-pilot prep: practice giving crisp invariants/context, reviewing diffs skeptically, catching subtle bugs, and writing differential tests (do differential; delta_debug and bisect_skip are stretch). Note: Anthropic and most Google L5 live loops are still no-AI."
+            "topic": "01.08",
+            "do": "Solve lru_cache (O(1) dict + doubly linked list) and ttl_cache (lazy expiration + heap/dict)."
           }
         ],
         "milestone": {
           "id": "m4",
-          "format": "15.07",
-          "title": "Mock 4: concurrency coding (Anthropic bar)",
-          "bar": "Build a concurrent web crawler with per-host rate limiting (or a thread-safe single-flight cache) in 45 to 60 minutes, with a race-catching test and a clear proof of thread safety and deadlock freedom. Pass M2, M3 and M4 and you are ready for technical screens.",
-          "ask": "mock interview, concurrency coding: a concurrent web crawler with per-host rate limiting, 60 minutes"
-        },
-        "dayNote": "About 28 hours (~4.5 hours/day Mon–Sat + 60m concurrency mock on Sunday). After passing M4, you are technical-screen ready!",
-        "days": [
-          {
-            "label": "Day 1 · Monday",
-            "plan": [
-              {
-                "t": "30m",
-                "topic": "09.01",
-                "do": "Teach session: processes, threads & context switches"
-              },
-              {
-                "t": "1h",
-                "topic": "03.01",
-                "do": "Teach session: Python threads, processes, GIL & asyncio"
-              },
-              {
-                "t": "1h 30m",
-                "topic": "03.02",
-                "do": "Learn race conditions, critical sections, atomicity & visibility"
-              }
-            ],
-            "drills": [
-              "Word Ladder"
-            ]
-          },
-          {
-            "label": "Day 2 · Tuesday",
-            "plan": [
-              {
-                "t": "1h 30m",
-                "topic": "03.03",
-                "do": "Learn mutexes, RW locks, semaphores & condition variables"
-              },
-              {
-                "t": "1h",
-                "topic": "03.04",
-                "do": "Learn deadlock conditions, lock ordering, livelock & starvation"
-              },
-              {
-                "t": "1h",
-                "topic": "03.05",
-                "do": "Learn thread pools, work queues & backpressure"
-              }
-            ],
-            "drills": [
-              "Alien Dictionary"
-            ]
-          },
-          {
-            "label": "Day 3 · Wednesday",
-            "plan": [
-              {
-                "t": "1h",
-                "topic": "03.06",
-                "do": "Teach session: async I/O, event loops, cancellation & timeouts"
-              },
-              {
-                "t": "2h 30m",
-                "topic": "03.07",
-                "do": "Implement bounded_queue (Condition + graceful shutdown) and pass all tests"
-              }
-            ],
-            "drills": []
-          },
-          {
-            "label": "Day 4 · Thursday",
-            "plan": [
-              {
-                "t": "2h 30m",
-                "topic": "03.07",
-                "do": "Implement single_flight_cache (coalescing concurrent misses without holding global lock)"
-              },
-              {
-                "t": "1h",
-                "topic": "01.14",
-                "do": "Optional: implement striped_hash_map"
-              }
-            ],
-            "drills": [
-              "Employee Free Time"
-            ]
-          },
-          {
-            "label": "Day 5 · Friday",
-            "plan": [
-              {
-                "t": "2h 30m",
-                "topic": "03.07",
-                "do": "Implement concurrent_crawler (worker pool + per-host concurrency cap + error safety)"
-              },
-              {
-                "t": "1h",
-                "topic": "08.01",
-                "do": "Teach sessions: systematic debugging & reading unfamiliar code quickly"
-              }
-            ],
-            "drills": []
-          },
-          {
-            "label": "Day 6 · Saturday",
-            "plan": [
-              {
-                "t": "45m",
-                "topic": "08.03",
-                "do": "Practice reading an unfamiliar Python module: entry points, data flow, invariants"
-              },
-              {
-                "t": "1h",
-                "topic": "08.04",
-                "do": "Practice spotting subtle & concurrency bugs in unfamiliar code"
-              },
-              {
-                "t": "1h 45m",
-                "topic": "13.06",
-                "do": "Coding with AI & verification: implement differential.py and practice skeptical diff review"
-              }
-            ],
-            "drills": [
-              "Range Module"
-            ]
-          },
-          {
-            "label": "Day 7 · Sunday",
-            "plan": [
-              {
-                "t": "1h 15m",
-                "topic": "m4",
-                "do": "60-minute Anthropic-bar concurrency coding mock + feedback & log (+ ~1h Parallel Behavioral track)"
-              }
-            ],
-            "drills": []
-          }
-        ]
+          "title": "Mock 4: Mixed DSA + Practical Cache Screen",
+          "format": "15.01",
+          "bar": "45 minutes: 1 DP/greedy or practical LRU/TTL problem with clean state modeling and complexity analysis. Score 3+.",
+          "ask": "mock interview, coding (DP or practical cache design, senior SWE bar), 45 minutes"
+        }
       },
       {
         "id": "w5",
+        "code": "W5",
         "label": "Week 5",
-        "title": "System design foundations: scoping, math, networking, APIs and caching",
-        "goal": "You can scope an ambiguous prompt, compute QPS/storage/p99 in under 5 minutes, trace a request hop by hop over TCP/HTTP/TLS/DNS, and put a load balancer, clean API, CDN and cache in front of a service.",
-        "daily": "One timed bare-editor algorithmic problem (staying sharp as phone screens start landing) plus one 5-minute back-of-envelope estimation drill.",
+        "title": "Concurrency, rate limiting & consistent hashing (Technical-Screen Ready)",
+        "goal": "Master Python threads, GIL, locks, condition variables, asyncio, rate limiters, and consistent hashing — and START APPLYING to Big Tech & relocation roles at the end of this week.",
+        "daily": "Write race-catching tests; never hold a lock during I/O or sleep. Update your CV and send your first 10 targeted relocation applications on Saturday.",
+        "dayNote": "Milestone week! At the end of Week 5 you are technical-screen ready — kick off recruiter pipelines now so loops overlap Weeks 6–10.",
         "steps": [
           {
-            "topic": "04.01",
-            "do": "Ask Claude: “teach me requirements gathering for L5 system design” (30 minutes): functional vs non-functional, scale constraints, explicit scope cuts and driving the room."
+            "topic": "03.01",
+            "do": "Processes vs threads vs Python GIL vs asyncio coroutines: when each is the right tool."
           },
           {
-            "topic": "02.16",
-            "do": "Learn capacity math and tail-latency fan-out, then do capacity_estimate and fanout_latency. birthday_bound is a stretch."
+            "topic": "03.02",
+            "do": "Read locks-and-races.html: race conditions, critical sections, atomicity & check-then-act bugs."
           },
           {
-            "topic": "04.03",
-            "do": "Ask Claude to quiz you on latency numbers (L1, RAM, SSD, cross-AZ, cross-continent) and explain p99 amplification under fan-out back."
+            "topic": "03.03",
+            "do": "Mutexes, RLock, Semaphores, Condition variables, and Event primitives in Python threading."
           },
           {
-            "topic": "04.02",
-            "do": "Ask Claude for three system prompts and size QPS, peak QPS, storage, bandwidth and hot-set memory out loud in under 5 minutes each."
+            "topic": "03.04",
+            "do": "Deadlock, livelock, starvation: four conditions and lock-ordering prevention."
           },
           {
-            "topic": "09.04",
-            "do": "Ask Claude: “teach me TCP, UDP, HTTP, TLS and DNS” (60 minutes covering TCP/UDP, HTTP, TLS and DNS): handshakes, RTT cost, keep-alive, connection pooling, HTTP/2 multiplexing, HTTP/3/QUIC, TLS termination."
+            "topic": "03.05",
+            "do": "Thread pools, bounded work queues, and backpressure."
           },
           {
-            "topic": "09.03",
-            "do": "Covered in the same networking session as TCP vs UDP. Explain back, hop by hop, what happens when a client calls an HTTPS API and where latency hides."
+            "topic": "03.06",
+            "do": "Async I/O & event loops (asyncio.gather, Semaphore, timeouts, structured cancellation)."
           },
           {
-            "topic": "04.11",
-            "do": "Ask Claude: “teach me stateless services and load balancing” (45 minutes covering stateless services and load balancing): session externalization, horizontal scaling, L4 vs L7, health checks and why sticky sessions hurt."
+            "topic": "03.07",
+            "do": "Solve all 3 concurrency exercises: bounded_queue, single_flight_cache, and concurrent_crawler."
           },
           {
-            "topic": "04.04",
-            "do": "Covered in the same session as stateless services. Explain back when you pick L4 vs L7 and how draining works during deploys."
+            "topic": "02.14",
+            "do": "Solve token_bucket (rate limiter algorithm bridging coding → system design)."
           },
           {
-            "topic": "04.09"
-          },
-          {
-            "topic": "04.05"
-          },
-          {
-            "topic": "04.10"
-          },
-          {
-            "topic": "11.01",
-            "do": "Ask Claude: “teach me SLIs, SLOs and error budgets” (45 minutes). From now on, end every system design with two concrete SLOs and the one symptom alert you'd page on."
+            "topic": "02.15",
+            "do": "Solve consistent_hash (virtual nodes, minimal key movement — core distributed systems building block)."
           }
         ],
         "milestone": {
           "id": "m5",
-          "format": "15.01",
-          "title": "Mock 5: Google-style Medium-Hard + scale follow-up",
-          "bar": "One unseen Medium-Hard in 45 minutes in a bare editor with zero hints, clean dry-run, and a crisp verbal answer to a 100x-scale or streaming follow-up. Keeps your coding sharp while screens roll in.",
-          "ask": "mock interview, coding (Google L5 bare-editor style, 1 medium-hard + scale follow-up), 45 minutes"
+          "title": "Mock 5: Concurrency Coding + Launch Relocation Applications",
+          "format": "15.07",
+          "bar": "60 minutes: thread-safe component (bounded queue / single-flight / rate limiter) with race-catching tests and zero locks held during I/O. Submit first 10 target relocation applications.",
+          "ask": "mock interview, concurrency coding (Python threading/locks, senior SWE bar), 60 minutes"
         }
       },
       {
         "id": "w6",
+        "code": "W6",
         "label": "Week 6",
-        "title": "Storage engines, databases, security basics and your first design",
-        "goal": "You can explain B-trees vs LSM trees, design schemas and composite indexes, reason about ACID anomalies and MVCC, defend a database choice with auth/tenant boundaries, and run a full 45-minute design under time.",
-        "daily": "One timed coding problem (alternating Google bare-editor DSA and concurrency/practical) plus one 15-minute data-modeling or schema-tradeoff drill.",
+        "title": "System design foundations, storage engines & databases",
+        "goal": "Build rock-solid Senior System Design vocabulary: scoping, capacity math, networking, caching, B-tree vs LSM tradeoffs, ACID/MVCC, and your first two timed whiteboard designs.",
+        "daily": "Keep 2 timed 30-min bare-editor coding drills per week so DSA stays sharp while shifting focus to System Design.",
+        "dayNote": "About 12–14 hours/week. Use Socratic teach sessions for conceptual topics and timed 45-min worksheets for case studies.",
         "steps": [
           {
-            "topic": "01.12",
-            "do": "Learn Bloom filters, Count-Min Sketch and HyperLogLog conceptually (where they save RAM/disk I/O). Skip the three Python builds until after onsites."
+            "topic": "04.01",
+            "do": "Requirements gathering: functional vs non-functional, explicit scope cuts, stating assumptions."
           },
           {
-            "topic": "01.13",
-            "do": "Learn B-tree/B+tree, LSM tree, SSTable, compaction and write-ahead log (WAL) conceptually: read vs write amplification and when each wins. Skip the three builds until after onsites."
+            "topic": "02.16",
+            "do": "Capacity reasoning & back-of-envelope numbers (QPS, storage, bandwidth, memory)."
+          },
+          {
+            "topic": "04.03",
+            "do": "Latency numbers every senior engineer knows; p50 vs p95 vs p99 tail-latency thinking."
+          },
+          {
+            "topic": "04.02",
+            "do": "Practice 5-minute back-of-envelope math drills before every design case."
+          },
+          {
+            "topic": "04.11",
+            "do": "Stateless horizontal scaling, SLIs/SLOs, canary deploys & error budgets."
+          },
+          {
+            "topic": "04.04",
+            "do": "TCP/HTTP/TLS/DNS essentials + L4 vs L7 load balancers and health checks."
+          },
+          {
+            "topic": "04.09",
+            "do": "API design (REST/gRPC, cursor pagination, idempotency keys) + AuthN/AuthZ (JWT/OAuth2)."
+          },
+          {
+            "topic": "04.05",
+            "do": "Caching strategies (cache-aside, write-through/behind, TTL, stampede protection)."
+          },
+          {
+            "topic": "04.10",
+            "do": "CDNs, edge caching, and object storage (S3 presigned URLs, multipart uploads)."
           },
           {
             "topic": "06.03",
-            "do": "Ask Claude: “teach me SQL and EXPLAIN plans for senior interviews” (45 minutes): joins, GROUP BY/HAVING, window functions, seq scan vs index scan."
+            "do": "SQL fluency & reading EXPLAIN plans (joins, composite indexes, N+1 fixes)."
           },
           {
             "topic": "06.04",
-            "do": "Ask Claude: “teach me data modeling and indexing” (60 minutes covering data modeling and indexing): normalize first, denormalize only for a named query, composite index column order, covering indexes and write overhead."
+            "do": "Data modeling: normalization vs denormalization driven by read/write access patterns."
           },
           {
             "topic": "06.01",
-            "do": "Covered in the same session as data modeling. Explain back left-prefix rules for composite indexes and when an index hurts write throughput."
+            "do": "Indexing conceptually: B-tree vs LSM tree, read vs write amplification, covering indexes."
           },
           {
-            "topic": "06.02"
+            "topic": "06.02",
+            "do": "Transactions, ACID, and isolation anomalies (dirty read, phantom, write skew)."
           },
           {
             "topic": "06.05",
-            "do": "Ask Claude: “teach me MVCC, optimistic and pessimistic locking” (45 minutes): snapshot reads, SELECT FOR UPDATE, version columns/CAS and hot-row contention."
+            "do": "MVCC, optimistic vs pessimistic locking, and contention hotspots."
           },
           {
             "topic": "04.06",
-            "do": "Ask Claude: “teach me choosing a database” (30 minutes). Build a one-page table: relational, document, key-value, wide-column, time-series and search — the access pattern each fits and when to reject it."
-          },
-          {
-            "topic": "12.01",
-            "do": "Ask Claude: “teach me AuthN/AuthZ and multi-tenant isolation for system design” (45 minutes covering AuthN/AuthZ and multi-tenant isolation): OAuth 2.0/OIDC, JWT vs opaque sessions, RBAC/ABAC, tenant boundaries and noisy-neighbor isolation."
-          },
-          {
-            "topic": "12.05",
-            "do": "Covered in the same session as AuthN/AuthZ. Explain back how you prevent cross-tenant data leaks and noisy-neighbor exhaustion in a shared service."
+            "do": "Database selection rubric: Postgres vs DynamoDB/Cassandra vs Redis vs Elasticsearch."
           },
           {
             "topic": "07.01",
-            "do": "Warm-up design (30 to 45 min, timed, out loud): URL shortener / pastebin, including custom aliases, analytics, cache stampede and key generation."
+            "do": "Timed 45m Design Case #1: URL Shortener / Pastebin (warm-up for scoping & math)."
+          },
+          {
+            "topic": "07.02",
+            "do": "Timed 45m Design Case #2: Distributed Rate Limiter (Redis Lua / sliding window / race conditions)."
           }
         ],
         "milestone": {
           "id": "m6",
+          "title": "Mock 6: System Design #1 (Foundations & Storage)",
           "format": "15.05",
-          "title": "Mock 6: System Design #1 (storage & foundations)",
-          "bar": "45-minute timed design (e.g., multi-tenant blob/pastebin service or URL shortener with analytics). Score 3+ on scoping, data modeling and storage trade-offs, and 2+ on scale, failure modes and SLOs.",
-          "ask": "mock interview, system design (foundations & storage), 45 minutes"
+          "bar": "45 minutes: end-to-end design (URL shortener or distributed rate limiter) covering scoping, math, schema, caching, and failure modes. Score 3+.",
+          "ask": "mock interview, system design (foundations & storage, Google L5 bar), 45 minutes"
         }
       },
       {
         "id": "w7",
+        "code": "W7",
         "label": "Week 7",
-        "title": "Distributed systems deep dive (the Google L5 leveling bar)",
-        "goal": "When an interviewer opens any black box—sharding, hot keys, cross-shard indexes, replication, consistency, Raft/Paxos consensus, clocks, distributed locks, sagas or failure cascades—you reason from first principles.",
-        "daily": "One timed bare-editor coding problem a day, plus one 45-minute timed design run every other day.",
+        "title": "Distributed systems core (the Google L5 leveling bar)",
+        "goal": "Master the distributed systems tradeoffs that separate Senior/L5 offers from Mid-level downlevels: replication, sharding, hot keys, consistency, queues, sagas, and failure modes.",
+        "daily": "Keep 2 timed bare-editor coding drills/week + continue 5–10 targeted job applications/week.",
+        "dayNote": "Learn consensus (Raft) conceptually — focus heavily on replication, sharding, delivery semantics, and failure modes.",
         "steps": [
           {
-            "topic": "02.15",
-            "do": "Learn consistent and rendezvous hashing, then do consistent_hash (virtual nodes and replicas). Jump and rendezvous hashing are a stretch."
-          },
-          {
-            "topic": "04.07"
+            "topic": "04.07",
+            "do": "Replication (leader-follower, multi-leader, leaderless) and sharding strategies."
           },
           {
             "topic": "06.06",
-            "do": "Google L5 essential — ask Claude: “teach me partitioning, hot keys and secondary indexes across shards” (45 minutes): hash vs range sharding, key salting, local vs global secondary indexes and scatter-gather cost."
+            "do": "Partitioning, hot-key mitigation (salting/caching), rebalancing & cross-shard secondary indexes."
           },
           {
             "topic": "05.02",
-            "do": "Ask Claude: “teach me consistency models and CAP/PACELC” (60 minutes covering consistency models and CAP/PACELC): linearizable, sequential, causal, read-your-writes and eventual consistency with real examples."
+            "do": "Consistency models: linearizable, read-your-writes, causal, and eventual consistency."
           },
           {
             "topic": "05.01",
-            "do": "Covered in the same session as consistency models. Explain back what PACELC adds to CAP and place Spanner, DynamoDB, Cassandra and Postgres on it."
+            "do": "CAP and PACELC: what they actually mean during network partitions."
           },
           {
             "topic": "05.04",
-            "do": "Google L5 essential — ask Claude: “teach me Raft consensus and leader election” (60 minutes): terms, quorum votes, log replication, safety under partitions, and how Paxos relates conceptually."
+            "do": "Read raft-consensus.html: leader election, log replication & split-brain conceptually."
           },
           {
-            "topic": "05.06"
+            "topic": "05.06",
+            "do": "Time & ordering: clock skew, NTP drift, monotonic clocks, Lamport/HLC intuition."
           },
           {
-            "topic": "05.05"
-          },
-          {
-            "topic": "05.09",
-            "do": "Ask Claude: “teach me distributed locks, leases and fencing tokens” (45 minutes): why TTL locks alone fail under GC pauses, and how monotonic fencing tokens protect storage."
+            "topic": "05.05",
+            "do": "Quorums (W + R > N), sloppy quorums, hinted handoff & read repair."
           },
           {
             "topic": "04.08",
-            "do": "Ask Claude: “teach me message queues, event logs and delivery guarantees” (60 minutes covering queues, event streams and delivery guarantees): Kafka partitions/consumer groups vs SQS, ordering, DLQs and idempotency keys."
+            "do": "Message queues & event streams (Kafka partitions/consumer groups vs SQS, DLQs)."
           },
           {
             "topic": "05.03",
-            "do": "Covered in the same session as message queues. Explain back how an idempotency key turns at-least-once delivery into effectively-once."
+            "do": "Delivery semantics: at-least-once + idempotency keys to achieve effectively-once."
           },
           {
             "topic": "05.07",
-            "do": "Ask Claude: “teach me distributed transactions: 2PC, sagas, outbox and CDC” (45 minutes): why 2PC blocks, transactional outbox for DB+queue atomicity, and compensating actions in sagas."
+            "do": "Distributed transactions: outbox pattern, CDC, sagas (choreography vs orchestration) vs 2PC."
           },
           {
             "topic": "05.08",
-            "do": "Ask Claude: “teach me distributed failure modes and overload protection” (60 minutes covering failure modes and overload protection): split brain, gray failure, thundering herd, retry storms, timeouts, jitter, circuit breakers, load shedding and bulkheads."
+            "do": "Failure modes: thundering herd, retry storms, cascading failures, gray failures."
+          },
+          {
+            "topic": "05.09",
+            "do": "Distributed locks, leases, and why fencing tokens matter."
           },
           {
             "topic": "04.12",
-            "do": "Covered in the same session as failure modes. Explain back how retries amplify outages and how token buckets + jitter + load shedding stop a cascade."
+            "do": "Load shedding, circuit breakers, exponential backoff with jitter, timeouts & bulkheads."
           },
           {
-            "topic": "07.02"
+            "topic": "07.03",
+            "do": "Timed 45m Design Case #3: News Feed / Timeline (fan-out on write vs read + celebrity hybrid)."
           },
           {
-            "topic": "07.08"
+            "topic": "07.08",
+            "do": "Timed 45m Design Case #4: Distributed Key-Value Store (consistent hashing, quorums, anti-entropy)."
           }
         ],
         "milestone": {
           "id": "m7",
+          "title": "Mock 7: System Design #2 (Google L5 Distributed Systems)",
           "format": "15.05",
-          "title": "Mock 7: System Design #2 (Google L5 hard distributed system)",
-          "bar": "45-minute timed design (e.g., distributed key-value store or global rate limiter) with deep black-box grilling on sharding, consensus/quorums and failure modes, plus a requirement change at minute 25. Score 3+ on all four design signals.",
-          "ask": "mock interview, system design (Google L5 bar, deep distributed systems grilling + minute-25 change), 45 minutes"
+          "bar": "45 minutes: hard distributed system (Distributed KV Store or News Feed) with deep black-box grilling on hot keys, partitions, and failure recovery. Score 3+.",
+          "ask": "mock interview, system design (distributed systems deep dive, Google L5 bar), 45 minutes"
         }
       },
       {
         "id": "w8",
+        "code": "W8",
         "label": "Week 8",
-        "title": "Real-time delivery, search, stream processing and production rollouts",
-        "goal": "You can architect real-time push systems, distributed search/typeahead, high-throughput streaming pipelines, multi-region failovers and zero-downtime migrations—the full Google L5 system design breadth.",
-        "daily": "One timed coding problem a day (alternating Google bare-editor Medium-Hard and concurrency) plus one 45-minute design run every other day.",
+        "title": "Capstone 1 (Transactional KV Store LLD) + real-time & storage designs",
+        "goal": "Build a clean, extensible 4-level Senior LLD capstone from scratch in Python and rehearse real-time delivery (Chat, Notifications) and file-sync (Google Drive) system designs.",
+        "daily": "Keep 2 timed bare-editor DSA drills/week.",
+        "dayNote": "Capstone 1 (in_memory_kv_tx) is one of the highest-frequency practical Senior SWE rounds across Stripe, Databricks, Google, and EU scale-ups.",
         "steps": [
           {
+            "topic": "10.02",
+            "do": "Clean Python OOP & composition over inheritance; designing extensible state machines."
+          },
+          {
+            "topic": "10.03",
+            "do": "Testing strategy: injectable clocks, deterministic edge-case tests, avoiding brittle mocks."
+          },
+          {
+            "topic": "10.04",
+            "do": "CAPSTONE 1: Solve in_memory_kv_tx (4-level transactional KV store: CRUD, count_value, TTL, nested begin/commit/rollback with tombstones)."
+          },
+          {
             "topic": "04.13",
-            "do": "Ask Claude: “teach me multi-region architecture” (45 minutes): active-active vs active-passive, RPO/RTO, cross-region replication latency, failover and data residency."
+            "do": "Multi-region architectures: active-active vs active-passive, failover, data residency."
           },
           {
-            "topic": "11.02",
-            "do": "Ask Claude: “teach me deployment safety and zero-downtime migrations” (45 minutes covering deployment safety and zero-downtime migrations): canary rollouts, feature flags, automated rollback, expand-contract, dual writes, backfills and shadow traffic."
+            "topic": "04.14",
+            "do": "Real-time delivery: WebSockets, SSE, long polling, connection gateway fan-out."
           },
           {
-            "topic": "04.17",
-            "do": "Covered in the same session as deployment safety. Explain back how to migrate a live high-QPS table to a new schema or database with zero downtime."
+            "topic": "07.04",
+            "do": "Timed 45m Design Case #5: Chat & Messaging (1:1, group, presence, offline delivery receipts)."
           },
           {
-            "topic": "04.14"
+            "topic": "07.05",
+            "do": "Timed 45m Design Case #6: Multi-Channel Notification System (priorities, dedup, rate caps, retries)."
           },
           {
-            "topic": "04.15",
-            "do": "Google essential — ask Claude: “teach me search engines and inverted indexes” (45 minutes): tokenization, posting lists, document vs term sharding, scatter-gather and ranking basics."
-          },
-          {
-            "topic": "06.07",
-            "do": "Ask Claude: “teach me batch and stream processing” (60 minutes covering batch and stream processing): event time vs processing time, tumbling/sliding windows, watermarks, late data and checkpointing."
-          },
-          {
-            "topic": "06.08",
-            "do": "Covered in the same session as batch vs stream processing. Explain back why event time differs from processing time and how watermarks bound state."
-          },
-          {
-            "topic": "07.10"
-          },
-          {
-            "topic": "07.14"
-          },
-          {
-            "topic": "07.04"
-          },
-          {
-            "topic": "07.06"
-          },
-          {
-            "topic": "07.07",
-            "do": "Design the distributed web crawler on a worksheet (45 min), connecting frontier sharding, politeness, Bloom dedup and failure recovery back to your Week 4 concurrent crawler."
-          },
-          {
-            "topic": "07.17",
-            "optional": true
-          },
-          {
-            "topic": "07.19",
-            "optional": true
+            "topic": "07.12",
+            "do": "Timed 45m Design Case #7: File Sync & Storage (Google Drive/Dropbox: chunking, dedup, delta sync)."
           }
         ],
         "milestone": {
           "id": "m8",
-          "format": "15.05",
-          "title": "Mock 8: System Design #3 (real-time, search or streaming — Google L5)",
-          "bar": "45-minute timed design (e.g., global chat, distributed job scheduler, payment ledger or metrics pipeline) with a minute-25 requirement change. Score 3+ on all four signals, closing with SLOs and rollout plan.",
-          "ask": "mock interview, system design (Google L5 bar: real-time, search, or streaming + minute-25 shift), 45 minutes"
+          "title": "Mock 8: 90-Min Practical Multi-Part LLD Screen",
+          "format": "15.02",
+          "bar": "90 minutes in practice.html: progressive 4-level build extending requirements cleanly without rewriting Level 1. Score 3+.",
+          "ask": "mock interview, practical 4-level coding (extensible Python LLD, senior SWE bar), 90 minutes"
         }
       },
       {
         "id": "w9",
+        "code": "W9",
         "label": "Week 9",
-        "title": "AI systems and inference infrastructure (Anthropic & 2026 Google core)",
-        "goal": "You understand transformers and LLM inference from a systems perspective—prefill vs decode, continuous batching, KV cache memory, token quotas, evals and LLM security—and can design production AI infrastructure.",
-        "daily": "One timed coding problem a day (alternating Google bare-editor Hard and Anthropic practical/concurrency) plus one AI-infra design every other day.",
+        "title": "Capstone 2 (Rate-Limited Priority Scheduler) + payments & search designs",
+        "goal": "Synthesize heaps, locks, rate limiting, retries, and idempotency in Capstone 2 — and nail the three classic Senior backend designs: Job Scheduler, Payments Ledger, and Typeahead.",
+        "daily": "Keep 2 timed bare-editor DSA drills/week + active recruiter screens.",
+        "dayNote": "Capstone 2 (mini_scheduler) directly bridges hands-on Python concurrency with distributed backend architecture.",
         "steps": [
           {
-            "topic": "13.01",
-            "do": "Ask Claude: “teach me transformers at a systems level” (45 minutes): tokenization, context window, quadratic attention cost, compute-bound prefill vs memory-bandwidth-bound decode."
+            "topic": "03.14",
+            "do": "CAPSTONE 2: Solve mini_scheduler (thread-safe priority task scheduler with per-tenant token bucket, idempotency keys, retries with backoff, and graceful shutdown)."
           },
           {
-            "topic": "13.02",
-            "do": "Ask Claude: “teach me LLM inference serving” (60 minutes): static vs dynamic vs continuous batching, KV cache sizing and PagedAttention, SSE token streaming, TTFT vs inter-token latency vs throughput."
+            "topic": "04.15",
+            "do": "Search & indexing basics: inverted index, sharding, scatter-gather & ranking."
           },
           {
-            "topic": "13.03",
-            "do": "Ask Claude: “teach me building reliable systems on LLM APIs” (45 minutes): tool calling loops, structured outputs, fallback routing, latency/cost budgets and prompt versioning."
+            "topic": "06.07",
+            "do": "Batch vs stream processing tradeoffs; outbox/Kafka pipelines."
           },
           {
-            "topic": "13.05",
-            "do": "Ask Claude: “teach me LLM evaluation systems” (45 minutes): golden datasets, deterministic vs model-based graders, regression gating and offline vs online metrics."
+            "topic": "06.08",
+            "do": "Stream processing essentials: windowing, watermarks, late events & idempotent sinks."
           },
           {
-            "topic": "12.08",
-            "do": "Ask Claude: “teach me LLM security” (30 minutes): prompt injection, indirect injection via tool outputs, data exfiltration, least-privilege tools and execution sandboxing."
+            "topic": "07.10",
+            "do": "Timed 45m Design Case #8: Distributed Job Scheduler / Delayed Task Queue."
           },
           {
-            "topic": "07.25"
+            "topic": "07.14",
+            "do": "Timed 45m Design Case #9: Payment System & Double-Entry Ledger (idempotency, reconciliation, exactly-once)."
           },
           {
-            "topic": "07.26"
-          },
-          {
-            "topic": "07.27",
-            "optional": true
+            "topic": "07.06",
+            "do": "Timed 45m Design Case #10: Typeahead / Autocomplete (prefix trees, aggregation, caching)."
           }
         ],
         "milestone": {
           "id": "m9",
+          "title": "Mock 9: System Design #3 (Senior Leveling + Minute-25 Pivot)",
           "format": "15.05",
-          "title": "Mock 9: System Design #4 (AI infrastructure — Anthropic bar)",
-          "bar": "45-minute timed design of a multi-tenant LLM inference gateway with streaming, continuous batching, token-based rate limiting and graceful degradation under GPU failure. Score 3+ on all four design signals.",
-          "ask": "mock interview, system design (Anthropic bar: multi-tenant LLM inference gateway with token quotas and streaming), 45 minutes"
+          "bar": "45 minutes: Payments Ledger or Distributed Job Scheduler with an unannounced scale/consistency pivot at minute 25. Score 3+.",
+          "ask": "mock interview, system design (payments ledger or job scheduler with minute-25 shift, Google L5 bar), 45 minutes"
         }
       },
       {
         "id": "w10",
+        "code": "W10",
         "label": "Week 10",
-        "title": "Advanced DSA and Google L5 scale follow-ups",
-        "goal": "Close the remaining high-ceiling algorithmic follow-up patterns—streaming and 100TB external data, dynamic prefix sums, bit tricks and rolling hashes—so Google L5 constraint shifts never rattle you.",
-        "daily": "Two timed bare-editor Google Medium-Hard problems a day, explicitly practicing streaming, bounded-RAM and dynamic-update follow-ups.",
+        "title": "Full-loop Big Tech rehearsal & interview calibration",
+        "goal": "Convert active recruiter screens into Senior/L5 relocation offers through realistic back-to-back rehearsals across bare-editor coding, system design, concurrency, and past-project defense.",
+        "daily": "1 timed 45-min Medium-Hard bare-editor drill per day + review mock-log.md weak spots.",
+        "dayNote": "No new theory this week — purely execution under clock pressure and sharpening weak areas logged in practice.html.",
         "steps": [
           {
-            "topic": "02.13",
-            "do": "Google L5 follow-up weapon: learn reservoir sampling, external k-way merge sort and streaming heavy hitters, then do reservoir_sample and external_sort. misra_gries is a stretch."
+            "topic": "15.02",
+            "do": "Rehearse multi-part practical coding pacing (clean tests, refactoring without panic)."
           },
           {
-            "topic": "01.10",
-            "do": "Learn Fenwick tree (BIT — 15 lines, great for dynamic prefix sums) and conceptual segment trees; do fenwick_tree. segment_tree and range_query_patterns are stretch."
+            "topic": "15.05",
+            "do": "Rehearse 45-min System Design pacing (5m scope, 5m math, 15m HLD, 15m deep dive, 5m failures)."
           },
           {
-            "topic": "02.11",
-            "do": "Light pass on bit tricks, masks and XOR cancellation: do bit_tricks. bitset and bitmask_subsets are stretch."
+            "topic": "15.06",
+            "do": "Rehearse clean Python LLD class interfaces & edge cases."
           },
           {
-            "topic": "02.12",
-            "do": "Learn rolling hash (Rabin-Karp) and conceptual KMP: do rabin_karp. kmp_search and longest_dup_substring are stretch."
+            "topic": "15.07",
+            "do": "Rehearse concurrency whiteboarding: deadlock proof, lock granularity, backpressure."
+          },
+          {
+            "topic": "15.10",
+            "do": "Rehearse 30-min Past-Project Deep Dive with hostile follow-ups on tradeoffs you rejected."
           }
         ],
         "milestone": {
           "id": "m10",
+          "title": "Mock 10: Full Back-to-Back Big Tech Onsite Rehearsal",
           "format": "15.01",
-          "title": "Mock 10: Google L5 Hard + streaming/100TB follow-up",
-          "bar": "One unseen Hard or multi-part Medium-Hard in 45 minutes in a bare editor, with clean hand-tracing and a strong follow-up pivot to streaming or external-memory constraints. Score 3+ on all four coding signals.",
-          "ask": "mock interview, coding (Google L5 bare-editor Hard + streaming/external-memory follow-up), 45 minutes"
+          "bar": "Half-day simulation: 2× 45m bare-editor coding + 1× 45m Senior System Design + 1× 45m Senior Behavioral/G&L. Score 3+ on every round.",
+          "ask": "mock interview, full back-to-back Google L5 onsite rehearsal, 45 minutes per round"
         }
       },
       {
         "id": "behavioral",
-        "label": "Behavioral",
-        "title": "Behavioral, leadership and career narrative",
+        "code": "BEH",
+        "label": "Parallel · Sundays",
         "parallel": true,
-        "goal": "Run ~1 hour every Sunday in parallel with Weeks 1 to 10. Build 8 to 10 L5-scope STAR stories, rehearse Google G&L hypotheticals and Anthropic Values, and clear your project deep dive and hiring manager mocks without breaking technical focus.",
-        "daily": "One Sunday hour: write or refine one STAR story, map it to multiple prompts in story-bank.md, and say the 2-minute version out loud with a timer.",
+        "title": "Senior behavioral, leadership & career narrative",
+        "goal": "Run ~45–60 minutes every Sunday alongside technical weeks so 6–8 crisp, quantified STAR stories and your flagship system story are ready long before onsites.",
         "steps": [
           {
-            "topic": "14.02"
+            "topic": "14.02",
+            "do": "Write 2 Ownership / Ambiguity STAR stories in practice.html (clear 'I' actions + measurable impact)."
           },
           {
-            "topic": "14.03"
+            "topic": "14.03",
+            "do": "Write 1–2 Conflict / Disagree-and-Commit stories backed by data and engineering tradeoffs."
           },
           {
-            "topic": "15.10",
-            "do": "Run around Week 3 (before HM calls land): ask Claude “mock interview, past-project deep dive, 45 minutes” with your Phase 0 worksheet closed. Expect follow-ups on every trade-off, failure and metric."
+            "topic": "14.04",
+            "do": "Write 1 real Failure / Outage story: root cause, ownership, and permanent systemic fix."
           },
           {
-            "topic": "14.04"
+            "topic": "14.05",
+            "do": "Write 1 Technical Influence Without Authority story (aligning across teams or RFC buy-in)."
           },
           {
-            "topic": "14.05"
+            "topic": "14.06",
+            "do": "Write 1 Mentoring / Raising-the-Bar story (code review standards, unblocking teammates)."
           },
           {
-            "topic": "14.06"
-          },
-          {
-            "topic": "14.07"
+            "topic": "14.07",
+            "do": "Write 1 Prioritization / Saying-No story (cutting scope smartly under deadline pressure)."
           },
           {
             "topic": "14.09",
-            "do": "Calibrate for your top targets: (1) Google G&L — map your 8 to 10 STAR stories to L5 scope PLUS practice 4 hypothetical leadership scenarios ('PM pushes to ship with tech debt', 'two senior engineers deadlocked'); (2) Anthropic Values — study Anthropic's mission, Core Views on AI Safety and Responsible Scaling Policy, and prepare honest stories on epistemic humility and safety trade-offs. For any other company, run a 30-minute values & round-format check before screens."
+            "do": "Calibrate for Google G&L hypotheticals, Amazon LPs, and EU/Big Tech senior ownership signals."
+          },
+          {
+            "topic": "15.11",
+            "do": "Rehearse 2-minute crisp STAR delivery with zero rambling."
           },
           {
             "topic": "15.12",
-            "do": "Run before your first HM call (or around Week 6 to 8): ask Claude “mock interview, hiring manager round, 45 minutes”. Bring your flagship project deep dive, an ownership-under-ambiguity story, and three sharp questions about the team's hardest technical problems."
+            "do": "Prepare 5 sharp Hiring Manager questions (team charter, leveling bar, relocation/visa support)."
           }
         ],
         "milestone": {
-          "id": "mb",
+          "id": "m_beh",
+          "title": "Mock: Senior Behavioral & Google G&L Round",
           "format": "15.11",
-          "title": "Mock: Senior behavioral (Google G&L + Anthropic Values)",
-          "bar": "45 minutes: three L5-scope STAR stories (ambiguity/ownership, cross-team influence/conflict, owned failure), two Google-style leadership hypotheticals, and an Anthropic mission/epistemic-humility probe. Score 3+ on all four behavioral signals.",
-          "ask": "mock interview, behavioral (Google L5 G&L with hypotheticals + Anthropic values), 45 minutes"
-        }
-      },
-      {
-        "id": "onsite",
-        "label": "Onsite",
-        "title": "Any-company onsite calibration and full-loop rehearsal",
-        "pick": true,
-        "goal": "Start the day ANY onsite is booked, wherever you are on the track. Ask the recruiter for the exact round list, rehearse only the extra formats on your list, and run a full back-to-back loop 3 to 4 days before.",
-        "daily": "One timed coding problem a day matching your target company's format, and one mock every other day in your weakest round.",
-        "steps": [
-          {
-            "topic": "08.02"
-          },
-          {
-            "topic": "08.09",
-            "optional": true,
-            "do": "Only if your loop includes an operational or production triage round. Ask Claude: “teach me production incident triage” (30 minutes)."
-          },
-          {
-            "topic": "15.03",
-            "optional": true,
-            "do": "Only if your round list has a debugging round. Ask Claude: “mock interview, debugging round, 45 minutes”."
-          },
-          {
-            "topic": "08.13",
-            "optional": true,
-            "do": "Only if your round list has a code review round. Ask Claude: “teach me reviewing a pull request live” (30 minutes)."
-          },
-          {
-            "topic": "15.04",
-            "optional": true,
-            "do": "Only if your round list has a code review round. Ask Claude: “mock interview, code review round, 45 minutes”."
-          },
-          {
-            "topic": "15.06",
-            "optional": true,
-            "do": "Only if your round list has a dedicated low-level / OOP design round. Ask Claude: “mock interview, object-oriented design, 45 minutes”."
-          },
-          {
-            "topic": "15.09",
-            "optional": true,
-            "do": "Only if your recruiter confirms an AI-assisted coding round (e.g., Google Gemini-assisted pilot or Meta/Stripe AI round). Ask Claude: “mock interview, AI-assisted coding round, 60 minutes”."
-          },
-          {
-            "topic": "02.09",
-            "optional": true
-          }
-        ],
-        "milestone": {
-          "id": "m11",
-          "format": null,
-          "title": "Full-loop rehearsal",
-          "bar": "Back-to-back afternoon matching your target onsite (Google L5: 2x bare-editor coding + 1x L5 system design + 1x G&L; Anthropic: 1x practical/concurrency + 1x AI-infra design + 1x values/deep dive). Each round 3+. Run 3 to 4 days before the onsite.",
-          "ask": "mock interview, full loop (tell Claude Google L5, Anthropic, or custom round list)"
+          "bar": "45 minutes: 3 L5-scope STAR stories + 2 Google-style leadership hypotheticals. Score 3+ on ownership, ambiguity, and clarity.",
+          "ask": "mock interview, senior behavioral & Google G&L with hypotheticals, 45 minutes"
         }
       },
       {
         "id": "google",
-        "label": "Google",
-        "title": "Google L5 onsite pack (gold standard)",
+        "code": "GOOG",
+        "label": "Pack · Google L5",
         "pick": true,
-        "goal": "Start once a Google onsite is booked (or in Weeks 11 to 12 as your gold-standard stretch): planetary-scale storage, real-time collaboration, geospatial indexing and landmark distributed systems papers.",
+        "title": "Google L5 onsite stretch pack",
+        "goal": "Open once a Google onsite is booked: geospatial indexing, real-time collaboration (CRDTs/OT), distributed log search, and landmark Google systems papers.",
         "steps": [
           {
-            "topic": "07.12"
-          },
-          {
             "topic": "05.10",
-            "do": "Ask Claude: “teach me OT vs CRDTs for collaborative editing” (45 minutes): state-based vs op-based CRDTs, convergence and trade-offs vs central OT."
+            "do": "CRDTs & conflict resolution conceptually (LWW, state vs op-based, OT vs CRDT)."
           },
           {
-            "topic": "07.16"
+            "topic": "07.16",
+            "do": "Timed 45m Design: Collaborative Editor (Google Docs — OT vs CRDT, cursor sync)."
           },
           {
-            "topic": "07.13"
+            "topic": "07.13",
+            "do": "Timed 45m Design: Geospatial Proximity & Ride Matching (S2 cells, quadtree, geohash)."
           },
           {
             "topic": "07.18",
-            "optional": true
+            "do": "Timed 45m Design: Log Aggregation & Distributed Search."
           },
           {
             "topic": "05.12",
-            "optional": true,
-            "do": "Ask Claude to walk through the core design takeaways of Bigtable, Spanner (TrueTime + Paxos), GFS and MapReduce in 60 minutes—huge credibility when Google interviewers probe storage/consistency."
-          }
-        ]
-      },
-      {
-        "id": "anthropic",
-        "label": "Anthropic",
-        "title": "Anthropic deep-dive onsite pack",
-        "pick": true,
-        "goal": "Start once an Anthropic onsite is booked (core LLM serving, token rate limiting, evals and LLM security are already in Week 9). Covers RAG, sandboxed agent execution, containers, safety filtering and training infrastructure.",
-        "steps": [
-          {
-            "topic": "13.04"
-          },
-          {
-            "topic": "07.28"
-          },
-          {
-            "topic": "09.08",
-            "do": "Ask Claude: “teach me Linux containers, namespaces, cgroups and microVM sandboxing” (45 minutes): how untrusted code/tool execution is isolated safely."
-          },
-          {
-            "topic": "13.09"
-          },
-          {
-            "topic": "07.29"
-          },
-          {
-            "topic": "07.30",
-            "optional": true
-          },
-          {
-            "topic": "07.32",
-            "optional": true
-          },
-          {
-            "topic": "13.08",
-            "optional": true
-          },
-          {
-            "topic": "07.31",
-            "optional": true
+            "do": "Landmark papers refresher: Bigtable, Spanner (TrueTime), GFS, Dynamo, Kafka."
           }
         ]
       },
       {
         "id": "consumer",
-        "label": "Consumer",
-        "title": "Consumer scale pack (Meta, Netflix, Uber, Stripe)",
+        "code": "SCALE",
+        "label": "Pack · Consumer Scale",
         "pick": true,
-        "goal": "Start if you book an onsite at a high-scale consumer, social, streaming or commerce company (Meta, Netflix, Uber, Airbnb, DoorDash). Builds directly on Weeks 5 to 8.",
+        "title": "Consumer scale pack (Meta, Uber, Stripe, Booking, Airbnb)",
+        "goal": "Open once an onsite is booked at a high-throughput consumer or marketplace company: contention/inventory, metrics pipelines, real-time top-k, web crawlers, and video streaming.",
         "steps": [
           {
-            "topic": "07.03"
+            "topic": "07.07",
+            "do": "Timed 45m Design: Distributed Web Crawler (politeness, frontier queues, dedup)."
           },
           {
-            "topic": "07.05"
+            "topic": "07.15",
+            "do": "Timed 45m Design: Flash-Sale Ticketing & High-Contention Inventory."
           },
           {
-            "topic": "07.15"
+            "topic": "07.17",
+            "do": "Timed 45m Design: Metrics, Monitoring & Alerting Pipeline."
           },
           {
-            "topic": "07.20"
+            "topic": "07.19",
+            "do": "Timed 45m Design: Ad Click Aggregation & Real-Time Top-K Leaderboard."
           },
           {
-            "topic": "07.24"
-          },
-          {
-            "topic": "07.21",
-            "optional": true
-          },
-          {
-            "topic": "07.22",
-            "optional": true
+            "topic": "07.20",
+            "do": "Timed 45m Design: Video Streaming & Adaptive Bitrate CDN Pipeline."
           }
         ]
       }
@@ -1435,7 +776,7 @@
         {
           "id": "01.01",
           "tag": "P0",
-          "text": "Arrays, strings, hash maps/sets: collision handling, load factor, resizing cost",
+          "text": "Arrays, strings, hash maps & sets: idiomatic Python dict/set patterns, collision & load-factor intuition",
           "requires": [
             "02.01"
           ],
@@ -1636,7 +977,6 @@
           "requires": [
             "01.05",
             "02.05",
-            "01.03",
             "02.01"
           ],
           "drills": [
@@ -1666,11 +1006,10 @@
         {
           "id": "01.08",
           "tag": "P1",
-          "text": "LRU/LFU cache construction (hash map + doubly linked list)",
+          "text": "LRU & TTL cache design (hash map + doubly linked list / OrderedDict + lazy expiration)",
           "requires": [
             "01.01",
-            "01.02",
-            "01.04"
+            "01.02"
           ],
           "drills": [
             [
@@ -1689,11 +1028,8 @@
           "tag": "P0",
           "text": "Interval structures: merge, sweep line, interval tree basics",
           "requires": [
-            "02.02",
-            "02.03",
-            "02.04",
-            "01.04",
-            "01.03"
+            "01.01",
+            "02.04"
           ],
           "drills": [
             [
@@ -1730,69 +1066,9 @@
             ]
           ],
           "short": "Intervals & sweep line"
-        },
-        {
-          "id": "01.10",
-          "tag": "P1",
-          "text": "Segment trees, Fenwick trees (BIT)",
-          "requires": [
-            "01.03",
-            "01.04"
-          ],
-          "drills": [
-            [
-              "Range Sum Query - Mutable",
-              "M"
-            ],
-            [
-              "Count of Smaller Numbers After Self",
-              "H"
-            ]
-          ],
-          "short": "Fenwick (BIT) & segment trees"
-        },
-        {
-          "id": "01.11",
-          "tag": "P2",
-          "text": "Skip lists (and why Redis uses them)",
-          "requires": [
-            "01.02",
-            "01.03"
-          ]
-        },
-        {
-          "id": "01.12",
-          "tag": "P1",
-          "text": "Probabilistic structures: Bloom filter, Count-Min Sketch, HyperLogLog",
-          "requires": [
-            "01.01",
-            "01.04"
-          ],
-          "short": "Bloom filters & probabilistic structures"
-        },
-        {
-          "id": "01.13",
-          "tag": "P1",
-          "text": "Storage structures: B-tree, B+tree, LSM tree, SSTable, write-ahead log",
-          "requires": [
-            "01.03",
-            "01.04",
-            "01.12"
-          ],
-          "short": "Storage engines: B-trees, LSM trees & WAL"
-        },
-        {
-          "id": "01.14",
-          "tag": "P2",
-          "text": "Concurrent structures: lock-free queue, ring buffer, concurrent hash map",
-          "requires": [
-            "01.02",
-            "01.01",
-            "03.03"
-          ],
-          "short": "Concurrent data structures"
         }
-      ]
+      ],
+      "intro": "Core interview data-structure patterns in idiomatic Python — no textbook-from-scratch hash maps or database engines."
     },
     {
       "num": 2,
@@ -1844,8 +1120,7 @@
           "text": "Binary search, including \"search on the answer\" variants",
           "requires": [
             "02.01",
-            "02.02",
-            "01.02"
+            "02.02"
           ],
           "drills": [
             [
@@ -1885,8 +1160,8 @@
           "text": "Two pointers, sliding window, prefix sums",
           "requires": [
             "02.01",
-            "02.02",
-            "01.01"
+            "01.01",
+            "01.02"
           ],
           "drills": [
             [
@@ -2080,23 +1355,6 @@
           "short": "Shortest paths (Dijkstra & 0-1 BFS)"
         },
         {
-          "id": "02.09",
-          "tag": "P1",
-          "text": "Minimum spanning tree (Kruskal, Prim)",
-          "requires": [
-            "01.07",
-            "01.04",
-            "02.08"
-          ],
-          "drills": [
-            [
-              "Min Cost to Connect All Points",
-              "M"
-            ]
-          ],
-          "short": "Minimum spanning trees"
-        },
-        {
           "id": "02.10",
           "tag": "P1",
           "text": "Greedy algorithms and how to argue correctness",
@@ -2130,78 +1388,10 @@
           "short": "Greedy & exchange arguments"
         },
         {
-          "id": "02.11",
-          "tag": "P1",
-          "text": "Bit manipulation",
-          "requires": [
-            "02.01",
-            "02.06"
-          ],
-          "drills": [
-            [
-              "Single Number",
-              "E"
-            ],
-            [
-              "Number of 1 Bits",
-              "E"
-            ],
-            [
-              "Counting Bits",
-              "E"
-            ],
-            [
-              "Missing Number",
-              "E"
-            ],
-            [
-              "Sum of Two Integers",
-              "M"
-            ]
-          ],
-          "short": "Bit manipulation"
-        },
-        {
-          "id": "02.12",
-          "tag": "P1",
-          "text": "String algorithms: rolling hash, KMP at a conceptual level",
-          "requires": [
-            "02.01",
-            "01.01",
-            "02.03"
-          ],
-          "drills": [
-            [
-              "Find the Index of the First Occurrence in a String",
-              "E"
-            ],
-            [
-              "Repeated DNA Sequences",
-              "M"
-            ],
-            [
-              "Longest Duplicate Substring",
-              "H"
-            ]
-          ],
-          "short": "Rolling hash & string matching"
-        },
-        {
-          "id": "02.13",
-          "tag": "P1",
-          "text": "Streaming and external algorithms: reservoir sampling, external merge sort, heavy hitters",
-          "requires": [
-            "02.02",
-            "01.04"
-          ],
-          "short": "Streaming & external-memory algorithms"
-        },
-        {
           "id": "02.14",
           "tag": "P1",
           "text": "Rate limiting algorithms: token bucket, leaky bucket, sliding window log/counter",
           "requires": [
-            "02.04",
             "01.01",
             "01.02"
           ],
@@ -2235,16 +1425,14 @@
       "slug": "03-concurrency",
       "title": "Concurrency and Parallelism",
       "notes": [
-        "Core pillar for Anthropic (can appear as early as technical screens) and a strong senior differentiator in Google coding follow-ups and system design."
+        "Core senior differentiator across Big Tech (Google, Meta, Stripe, Uber) in concurrency screens, coding follow-ups, and system design."
       ],
       "topics": [
         {
           "id": "03.01",
           "tag": "P0",
-          "text": "Threads vs processes vs coroutines; when each is the right tool",
-          "requires": [
-            "09.01"
-          ],
+          "text": "Processes, threads, context switches, Python GIL & coroutines: when each is the right tool",
+          "requires": [],
           "short": "Threads, processes & asyncio (Python GIL)"
         },
         {
@@ -2305,39 +1493,26 @@
           ]
         },
         {
-          "id": "03.08",
-          "tag": "P1",
-          "text": "Memory model basics: happens-before, volatile/atomic, false sharing"
-        },
-        {
-          "id": "03.09",
-          "tag": "P1",
-          "text": "Compare-and-swap, lock-free vs wait-free, the ABA problem"
-        },
-        {
           "id": "03.10",
           "tag": "P1",
-          "text": "Futures/promises, structured concurrency, cancellation and timeouts"
+          "text": "Futures/promises, structured concurrency, cancellation and timeouts",
+          "requires": []
         },
         {
           "id": "03.11",
           "tag": "P1",
-          "text": "Language specifics: Python GIL and multiprocessing, Go channels, C++ std::thread/std::atomic, Swift actors"
-        },
-        {
-          "id": "03.12",
-          "tag": "P2",
-          "text": "Actor model and CSP"
-        },
-        {
-          "id": "03.13",
-          "tag": "P2",
-          "text": "Parallelism limits: Amdahl's law, contention, cache effects"
+          "text": "Language specifics: Python GIL and multiprocessing, Go channels, C++ std::thread/std::atomic, Swift actors",
+          "requires": []
         },
         {
           "id": "03.14",
           "tag": "P2",
-          "text": "Implement from scratch: thread-safe queue, rate limiter, connection pool, scheduler, read-through cache with single-flight"
+          "text": "Capstone 2: Thread-safe priority task scheduler with per-tenant rate limiting, idempotency keys & retries (mini_scheduler)",
+          "requires": [
+            "03.05",
+            "03.07",
+            "02.14"
+          ]
         }
       ]
     },
@@ -2381,10 +1556,8 @@
         {
           "id": "04.04",
           "tag": "P0",
-          "text": "Load balancing: L4 vs L7, algorithms, health checks",
+          "text": "Networking & Load Balancing: TCP/HTTP/TLS/DNS essentials, L4 vs L7 load balancers, health checks",
           "requires": [
-            "09.04",
-            "09.03",
             "01.01",
             "04.11"
           ],
@@ -2406,9 +1579,9 @@
           "tag": "P0",
           "text": "Database choice: relational vs document vs key-value vs wide-column vs graph vs search",
           "requires": [
-            "06.04",
             "06.01",
-            "06.02"
+            "06.02",
+            "06.04"
           ],
           "short": "Choosing a database"
         },
@@ -2435,10 +1608,9 @@
         {
           "id": "04.09",
           "tag": "P0",
-          "text": "API design: REST, gRPC, GraphQL; pagination, versioning, idempotency keys",
+          "text": "API design & security basics: REST, gRPC, pagination, idempotency keys, AuthN/AuthZ (JWT/OAuth2)",
           "requires": [
-            "04.01",
-            "09.03"
+            "04.01"
           ],
           "short": "API design (REST, gRPC, idempotency)"
         },
@@ -2448,18 +1620,15 @@
           "text": "CDNs, edge caching, object storage",
           "short": "CDNs & object storage",
           "requires": [
-            "04.05",
-            "09.03"
+            "04.05"
           ]
         },
         {
           "id": "04.11",
           "tag": "P1",
-          "text": "Stateless services, session handling, horizontal scaling",
+          "text": "Stateless services, horizontal scaling, SLIs/SLOs, canary rollouts & error budgets",
           "short": "Stateless services & horizontal scaling",
-          "requires": [
-            "09.03"
-          ]
+          "requires": []
         },
         {
           "id": "04.12",
@@ -2470,7 +1639,6 @@
             "02.14",
             "04.04",
             "04.03",
-            "02.16",
             "03.05",
             "05.08"
           ]
@@ -2493,8 +1661,6 @@
           "text": "Real-time delivery: WebSockets, SSE, long polling, pub/sub fan-out",
           "short": "Real-time delivery (WebSockets, SSE, pub/sub)",
           "requires": [
-            "09.03",
-            "09.04",
             "04.04",
             "04.08"
           ]
@@ -2511,18 +1677,12 @@
           ]
         },
         {
-          "id": "04.16",
-          "tag": "P2",
-          "text": "Cost as a design constraint; build vs buy"
-        },
-        {
           "id": "04.17",
           "tag": "P1",
           "text": "Migration strategy: dual writes, backfills, shadow traffic, strangler pattern",
           "short": "Zero-downtime migrations",
           "requires": [
-            "04.07",
-            "11.02"
+            "04.07"
           ]
         }
       ]
@@ -2635,17 +1795,11 @@
           "short": "CRDTs & conflict resolution"
         },
         {
-          "id": "05.11",
-          "tag": "P2",
-          "text": "Gossip protocols, membership, failure detection"
-        },
-        {
           "id": "05.12",
           "tag": "P2",
           "text": "Landmark papers: Bigtable, Spanner, GFS, MapReduce, Dynamo, Kafka, Raft",
           "short": "Landmark distributed systems papers",
           "requires": [
-            "01.13",
             "05.04",
             "05.05"
           ]
@@ -2666,7 +1820,6 @@
           "tag": "P0",
           "text": "Indexing: B-tree vs LSM, composite and covering indexes, when an index hurts",
           "requires": [
-            "01.13",
             "06.04",
             "06.03"
           ],
@@ -2678,7 +1831,6 @@
           "text": "Transactions and ACID; isolation levels and their anomalies (dirty read, non-repeatable read, phantom, write skew)",
           "requires": [
             "06.04",
-            "01.13",
             "06.01"
           ],
           "short": "Transactions, ACID & isolation anomalies"
@@ -2742,29 +1894,10 @@
           ]
         },
         {
-          "id": "06.09",
-          "tag": "P1",
-          "text": "Schema evolution and serialization (Protobuf, Avro, backward/forward compatibility)"
-        },
-        {
-          "id": "06.10",
-          "tag": "P1",
-          "text": "OLTP vs OLAP, columnar storage, Parquet, data warehouse vs lakehouse"
-        },
-        {
           "id": "06.11",
           "tag": "P2",
-          "text": "Online schema migrations and zero-downtime changes"
-        },
-        {
-          "id": "06.12",
-          "tag": "P2",
-          "text": "Data quality, lineage, backfills, reprocessing"
-        },
-        {
-          "id": "06.13",
-          "tag": "P2",
-          "text": "Vector databases and approximate nearest neighbor search (HNSW, IVF)"
+          "text": "Online schema migrations and zero-downtime changes",
+          "requires": []
         }
       ]
     },
@@ -2798,7 +1931,7 @@
           "requires": [
             "02.14",
             "04.05",
-            "04.12"
+            "04.04"
           ],
           "short": "Distributed rate limiter"
         },
@@ -2853,7 +1986,6 @@
           "text": "Web crawler",
           "requires": [
             "02.05",
-            "01.12",
             "02.14",
             "04.08",
             "03.05"
@@ -2870,15 +2002,9 @@
             "05.02",
             "05.05",
             "02.15",
-            "01.13",
             "05.06"
           ],
           "short": "Distributed key-value store"
-        },
-        {
-          "id": "07.09",
-          "tag": "Classic",
-          "text": "Distributed cache"
         },
         {
           "id": "07.10",
@@ -2893,11 +2019,6 @@
             "03.05",
             "05.09"
           ]
-        },
-        {
-          "id": "07.11",
-          "tag": "Classic",
-          "text": "Unique ID generator (Snowflake-style)"
         },
         {
           "id": "07.12",
@@ -2962,8 +2083,7 @@
           "requires": [
             "04.08",
             "06.07",
-            "06.08",
-            "11.01"
+            "06.08"
           ]
         },
         {
@@ -2985,7 +2105,7 @@
           "requires": [
             "04.08",
             "06.08",
-            "01.12"
+            "01.04"
           ]
         },
         {
@@ -2997,304 +2117,6 @@
             "04.08"
           ],
           "short": "Video streaming & CDN"
-        },
-        {
-          "id": "07.21",
-          "tag": "Consumer",
-          "text": "Recommendation system serving and feature pipelines",
-          "short": "Recommendation serving",
-          "requires": [
-            "04.08",
-            "04.05"
-          ]
-        },
-        {
-          "id": "07.22",
-          "tag": "Consumer",
-          "text": "A/B testing and experimentation platform",
-          "short": "A/B testing platform",
-          "requires": [
-            "04.08",
-            "02.16",
-            "01.01"
-          ]
-        },
-        {
-          "id": "07.23",
-          "tag": "Consumer",
-          "text": "Playback and client telemetry at scale"
-        },
-        {
-          "id": "07.24",
-          "tag": "Consumer",
-          "text": "Resilience design: chaos engineering, regional evacuation, graceful degradation",
-          "requires": [
-            "04.12",
-            "04.13",
-            "05.08"
-          ],
-          "short": "Resilience & regional evacuation"
-        },
-        {
-          "id": "07.25",
-          "tag": "Anthropic",
-          "text": "LLM inference API: request routing, continuous batching, streaming tokens, GPU scheduling",
-          "requires": [
-            "13.02",
-            "04.04",
-            "04.12",
-            "04.14"
-          ],
-          "short": "LLM inference API & batching"
-        },
-        {
-          "id": "07.26",
-          "tag": "Anthropic",
-          "text": "Multi-tenant rate limiting and quota by tokens rather than requests",
-          "short": "Multi-tenant token rate limiter",
-          "requires": [
-            "02.14",
-            "07.02",
-            "13.01",
-            "13.02"
-          ]
-        },
-        {
-          "id": "07.27",
-          "tag": "Anthropic",
-          "text": "Prompt/response caching (prefix caching, KV cache reuse)",
-          "short": "Prompt & KV cache reuse",
-          "requires": [
-            "13.02",
-            "04.05"
-          ]
-        },
-        {
-          "id": "07.28",
-          "tag": "Anthropic",
-          "text": "RAG system: ingestion, chunking, embedding, retrieval, reranking, freshness",
-          "short": "RAG system end-to-end",
-          "requires": [
-            "13.04",
-            "04.08"
-          ]
-        },
-        {
-          "id": "07.29",
-          "tag": "Anthropic",
-          "text": "Agent execution platform: sandboxing, tool calls, long-running tasks, checkpointing",
-          "requires": [
-            "13.03",
-            "13.09",
-            "04.08",
-            "07.10",
-            "09.08",
-            "12.08"
-          ],
-          "short": "Agent execution & sandboxing platform"
-        },
-        {
-          "id": "07.30",
-          "tag": "Anthropic",
-          "text": "Evaluation platform: datasets, graders, regression tracking",
-          "short": "LLM evaluation platform",
-          "requires": [
-            "13.05",
-            "04.08"
-          ]
-        },
-        {
-          "id": "07.31",
-          "tag": "Anthropic",
-          "text": "Training data pipeline and distributed job orchestration",
-          "short": "Training data & job orchestration",
-          "requires": [
-            "06.07",
-            "07.10",
-            "13.08"
-          ]
-        },
-        {
-          "id": "07.32",
-          "tag": "Anthropic",
-          "text": "Abuse detection and safety filtering in the request path",
-          "short": "Abuse detection & safety filtering",
-          "requires": [
-            "13.02",
-            "12.08",
-            "04.12"
-          ]
-        }
-      ]
-    },
-    {
-      "num": 8,
-      "id": "08",
-      "slug": "08-debugging-code-reading",
-      "title": "Debugging, Code Reading, and Trace Analysis",
-      "notes": [],
-      "topics": [
-        {
-          "id": "08.01",
-          "tag": "P0",
-          "text": "Systematic debugging: reproduce, isolate, hypothesize, bisect, verify the fix",
-          "requires": [],
-          "short": "Systematic debugging"
-        },
-        {
-          "id": "08.02",
-          "tag": "P0",
-          "text": "Reading stack traces across languages; following a failure through async boundaries",
-          "requires": [
-            "08.01"
-          ],
-          "short": "Stack traces & async failures"
-        },
-        {
-          "id": "08.03",
-          "tag": "P0",
-          "text": "Reading unfamiliar code quickly: entry points, data flow, invariants",
-          "requires": [],
-          "short": "Reading unfamiliar code quickly"
-        },
-        {
-          "id": "08.04",
-          "tag": "P0",
-          "text": "Finding bugs in provided code: off-by-one, null handling, races, resource leaks, wrong boundary conditions",
-          "short": "Finding bugs in given code",
-          "requires": [
-            "03.02"
-          ]
-        },
-        {
-          "id": "08.05",
-          "tag": "P1",
-          "text": "Logs, metrics, traces: structured logging, correlation IDs, distributed tracing (OpenTelemetry), reading a flame graph"
-        },
-        {
-          "id": "08.06",
-          "tag": "P1",
-          "text": "Profiling CPU and memory; identifying hot paths, allocation pressure, GC pauses"
-        },
-        {
-          "id": "08.07",
-          "tag": "P1",
-          "text": "Memory issues: leaks, use-after-free, heap dumps, sanitizers (ASan, TSan)"
-        },
-        {
-          "id": "08.08",
-          "tag": "P1",
-          "text": "Debugging concurrency: nondeterministic failures, deadlock dumps, thread dumps"
-        },
-        {
-          "id": "08.09",
-          "tag": "P1",
-          "text": "Production triage: is it the deploy, the dependency, the data, or the load?",
-          "short": "Production incident triage",
-          "requires": []
-        },
-        {
-          "id": "08.10",
-          "tag": "P1",
-          "text": "Linux tooling: top/htop, strace, lsof, ss/netstat, tcpdump, perf, dmesg, /proc"
-        },
-        {
-          "id": "08.11",
-          "tag": "P2",
-          "text": "Core dumps and debuggers (gdb, lldb)"
-        },
-        {
-          "id": "08.12",
-          "tag": "P2",
-          "text": "Tail latency investigation: queueing, head-of-line blocking, noisy neighbors"
-        },
-        {
-          "id": "08.13",
-          "tag": "P2",
-          "text": "Reviewing a pull request live: correctness, readability, tests, failure modes",
-          "requires": [
-            "08.03",
-            "08.04",
-            "10.03"
-          ],
-          "short": "Reviewing a pull request live"
-        }
-      ]
-    },
-    {
-      "num": 9,
-      "id": "09",
-      "slug": "09-os-networking-runtime",
-      "title": "Operating Systems, Networking, and Runtime Internals",
-      "notes": [],
-      "topics": [
-        {
-          "id": "09.01",
-          "tag": "P0",
-          "text": "Processes, threads, context switches, scheduling",
-          "short": "Processes, threads & scheduling"
-        },
-        {
-          "id": "09.02",
-          "tag": "P0",
-          "text": "Virtual memory, paging, stack vs heap, page cache"
-        },
-        {
-          "id": "09.03",
-          "tag": "P0",
-          "text": "HTTP/1.1 vs HTTP/2 vs HTTP/3; TLS handshake; DNS resolution",
-          "short": "HTTP versions, TLS & DNS",
-          "requires": [
-            "09.04"
-          ]
-        },
-        {
-          "id": "09.04",
-          "tag": "P0",
-          "text": "TCP vs UDP: handshake, flow control, congestion control, connection reuse",
-          "short": "TCP vs UDP",
-          "requires": [
-            "04.03"
-          ]
-        },
-        {
-          "id": "09.05",
-          "tag": "P1",
-          "text": "File systems, file descriptors, blocking vs non-blocking I/O, fsync and durability"
-        },
-        {
-          "id": "09.06",
-          "tag": "P1",
-          "text": "What happens when you type a URL and press enter, at depth"
-        },
-        {
-          "id": "09.07",
-          "tag": "P1",
-          "text": "Garbage collection strategies vs manual memory vs ownership/RAII"
-        },
-        {
-          "id": "09.08",
-          "tag": "P1",
-          "text": "Containers: namespaces, cgroups, images; Kubernetes scheduling basics",
-          "short": "Containers, sandboxing & Kubernetes basics",
-          "requires": [
-            "09.01"
-          ]
-        },
-        {
-          "id": "09.09",
-          "tag": "P2",
-          "text": "CPU caches, cache locality, branch prediction, SIMD awareness"
-        },
-        {
-          "id": "09.10",
-          "tag": "P2",
-          "text": "NUMA, zero-copy I/O, mmap, io_uring"
-        },
-        {
-          "id": "09.11",
-          "tag": "P2",
-          "text": "Proxies, service mesh, NAT, connection pooling pitfalls"
         }
       ]
     },
@@ -3302,7 +2124,7 @@
       "num": 10,
       "id": "10",
       "slug": "10-code-quality-design-testing",
-      "title": "Code Quality, Design, and Testing",
+      "title": "Python Fluency, Code Quality & Low-Level Design",
       "notes": [],
       "topics": [
         {
@@ -3365,22 +2187,23 @@
           "id": "10.02",
           "tag": "P0",
           "text": "Object-oriented and functional design; composition over inheritance; SOLID as trade-offs, not rules",
-          "short": "Designing for change"
+          "short": "Designing for change",
+          "requires": []
         },
         {
           "id": "10.03",
           "tag": "P0",
           "text": "Testing strategy: unit, integration, end-to-end, contract; what to mock and what not to",
-          "short": "Testing for interviews"
+          "short": "Testing for interviews",
+          "requires": []
         },
         {
           "id": "10.04",
           "tag": "P1",
-          "text": "Low-level design exercises: in-memory KV store with transactions, in-memory file system, banking ledger, LRU cache, spreadsheet engine",
+          "text": "Capstone 1 (Low-level design): In-memory transactional KV store with nested transactions & TTL (in_memory_kv_tx)",
           "short": "4-level progressive builds",
           "requires": [
             "01.01",
-            "01.04",
             "10.02",
             "10.03"
           ]
@@ -3388,254 +2211,8 @@
         {
           "id": "10.05",
           "tag": "P1",
-          "text": "API and interface design: naming, error handling, extensibility, backward compatibility"
-        },
-        {
-          "id": "10.06",
-          "tag": "P1",
-          "text": "Common design patterns and when they are overkill"
-        },
-        {
-          "id": "10.07",
-          "tag": "P1",
-          "text": "Refactoring legacy code safely; characterization tests"
-        },
-        {
-          "id": "10.08",
-          "tag": "P2",
-          "text": "Property-based testing, fuzzing, load testing, chaos testing"
-        },
-        {
-          "id": "10.09",
-          "tag": "P2",
-          "text": "Dependency management, build systems, monorepo trade-offs"
-        }
-      ]
-    },
-    {
-      "num": 11,
-      "id": "11",
-      "slug": "11-reliability-operations",
-      "title": "Reliability, Observability, and Operations",
-      "notes": [],
-      "topics": [
-        {
-          "id": "11.01",
-          "tag": "P0",
-          "text": "SLIs, SLOs, error budgets",
-          "requires": [
-            "04.03"
-          ],
-          "short": "SLIs, SLOs & error budgets"
-        },
-        {
-          "id": "11.02",
-          "tag": "P0",
-          "text": "Deployment safety: canary, blue-green, feature flags, automated rollback",
-          "requires": [
-            "11.01"
-          ],
-          "short": "Deployment safety & rollbacks"
-        },
-        {
-          "id": "11.03",
-          "tag": "P1",
-          "text": "Incident response: mitigation before root cause, communication, blameless postmortems"
-        },
-        {
-          "id": "11.04",
-          "tag": "P1",
-          "text": "Capacity planning, autoscaling, load testing"
-        },
-        {
-          "id": "11.05",
-          "tag": "P1",
-          "text": "Alert design: symptom-based alerts, avoiding alert fatigue"
-        },
-        {
-          "id": "11.06",
-          "tag": "P1",
-          "text": "CI/CD pipelines and infrastructure as code"
-        },
-        {
-          "id": "11.07",
-          "tag": "P2",
-          "text": "Disaster recovery: RPO/RTO, backups, restore drills"
-        },
-        {
-          "id": "11.08",
-          "tag": "P2",
-          "text": "Dependency failure planning: degrade gracefully, static fallbacks"
-        }
-      ]
-    },
-    {
-      "num": 12,
-      "id": "12",
-      "slug": "12-security",
-      "title": "Security",
-      "notes": [],
-      "topics": [
-        {
-          "id": "12.01",
-          "tag": "P0",
-          "text": "Authentication vs authorization; sessions, JWT, OAuth 2.0, OIDC",
-          "short": "AuthN, AuthZ, OAuth 2.0 & JWT",
-          "requires": [
-            "09.03"
-          ]
-        },
-        {
-          "id": "12.02",
-          "tag": "P0",
-          "text": "OWASP Top 10: injection, XSS, CSRF, SSRF, broken access control"
-        },
-        {
-          "id": "12.03",
-          "tag": "P1",
-          "text": "Encryption in transit and at rest; hashing vs encryption; password storage"
-        },
-        {
-          "id": "12.04",
-          "tag": "P1",
-          "text": "Secrets management, least privilege, key rotation"
-        },
-        {
-          "id": "12.05",
-          "tag": "P1",
-          "text": "Multi-tenant isolation and data access boundaries",
-          "requires": [
-            "12.01",
-            "04.06"
-          ],
-          "short": "Multi-tenant isolation"
-        },
-        {
-          "id": "12.06",
-          "tag": "P2",
-          "text": "Threat modeling a design"
-        },
-        {
-          "id": "12.07",
-          "tag": "P2",
-          "text": "Supply chain security and dependency risk"
-        },
-        {
-          "id": "12.08",
-          "tag": "P1",
-          "text": "LLM-specific risks: prompt injection, data exfiltration through tools, sandbox escape",
-          "short": "LLM security & tool sandboxing",
-          "requires": [
-            "13.03",
-            "12.05"
-          ]
-        }
-      ]
-    },
-    {
-      "num": 13,
-      "id": "13",
-      "slug": "13-ai-ml-systems",
-      "title": "AI and ML Systems",
-      "notes": [
-        "Core for Anthropic and increasingly expected in 2026 Google and senior SWE loops."
-      ],
-      "topics": [
-        {
-          "id": "13.01",
-          "tag": "P0",
-          "text": "How transformers work at a systems level: tokens, context window, attention cost, prefill vs decode",
-          "short": "Transformers at a systems level",
+          "text": "API and interface design: naming, error handling, extensibility, backward compatibility",
           "requires": []
-        },
-        {
-          "id": "13.02",
-          "tag": "P0",
-          "text": "Inference serving: batching (static, dynamic, continuous), KV cache, streaming, time-to-first-token vs throughput",
-          "short": "LLM inference serving & KV cache",
-          "requires": [
-            "13.01",
-            "04.14",
-            "04.03",
-            "02.16"
-          ]
-        },
-        {
-          "id": "13.03",
-          "tag": "P1",
-          "text": "Building on LLM APIs: tool use, structured output, retries, cost and latency budgets",
-          "requires": [
-            "13.01",
-            "04.12"
-          ],
-          "short": "Building reliably on LLM APIs"
-        },
-        {
-          "id": "13.04",
-          "tag": "P1",
-          "text": "RAG design and its failure modes",
-          "requires": [
-            "13.01",
-            "13.03",
-            "04.15"
-          ],
-          "short": "RAG design & failure modes"
-        },
-        {
-          "id": "13.05",
-          "tag": "P1",
-          "text": "Evaluation: building eval sets, graders, regression detection, offline vs online metrics",
-          "requires": [
-            "13.03"
-          ],
-          "short": "LLM evaluation & graders"
-        },
-        {
-          "id": "13.06",
-          "tag": "P1",
-          "text": "Coding with AI and verification: give invariants/context, split into checkable steps, write tests first, review diffs and verify with differential testing; know when not to use it",
-          "short": "Coding with AI: verify, debug & review",
-          "requires": [
-            "08.01",
-            "08.03",
-            "08.04",
-            "10.03"
-          ]
-        },
-        {
-          "id": "13.07",
-          "tag": "P2",
-          "text": "Quantization, distillation, speculative decoding"
-        },
-        {
-          "id": "13.08",
-          "tag": "P2",
-          "text": "GPU fundamentals: memory hierarchy, utilization, multi-GPU and multi-node serving",
-          "requires": [
-            "13.02"
-          ],
-          "short": "GPU fundamentals & multi-GPU serving"
-        },
-        {
-          "id": "13.09",
-          "tag": "P1",
-          "text": "Agent architecture: planning loops, memory, tool permissions, sandboxing",
-          "requires": [
-            "13.03",
-            "09.08",
-            "12.08"
-          ],
-          "short": "Agent architecture & tool sandboxing"
-        },
-        {
-          "id": "13.10",
-          "tag": "P2",
-          "text": "Fine-tuning approaches (full, LoRA) and when not to fine-tune"
-        },
-        {
-          "id": "13.11",
-          "tag": "P2",
-          "text": "Training infrastructure basics: data loaders, checkpointing, distributed training"
         }
       ]
     },
@@ -3645,61 +2222,69 @@
       "slug": "14-behavioral-leadership",
       "title": "Senior-Level Behavioral and Leadership",
       "notes": [
-        "At Google L5 (G&L) and Anthropic (Values), behavioral rounds carry as much weight as technical rounds and directly decide leveling. Build 8 to 10 STAR stories and rehearse Google-style hypotheticals."
+        "At Google L5 (G&L) and Big Tech senior loops, behavioral rounds carry as much weight as technical rounds and directly decide leveling. Build 6 to 8 strong STAR stories and rehearse leadership hypotheticals."
       ],
       "topics": [
         {
           "id": "14.01",
           "tag": "P0",
           "text": "Project deep dive: explain a system you built, the alternatives you rejected, what you would change",
-          "short": "Flagship project & 60-sec intro"
+          "short": "Flagship project & 60-sec intro",
+          "requires": []
         },
         {
           "id": "14.02",
           "tag": "P0",
           "text": "Ownership stories: driving ambiguous work from problem to shipped result",
-          "short": "Ownership & ambiguity stories"
+          "short": "Ownership & ambiguity stories",
+          "requires": []
         },
         {
           "id": "14.03",
           "tag": "P0",
           "text": "Conflict and disagreement: disagree-and-commit, pushing back with data",
-          "short": "Conflict & disagreement stories"
+          "short": "Conflict & disagreement stories",
+          "requires": []
         },
         {
           "id": "14.04",
           "tag": "P0",
           "text": "Failure stories: a real mistake, its impact, what changed afterward",
-          "short": "Failure & learning stories"
+          "short": "Failure & learning stories",
+          "requires": []
         },
         {
           "id": "14.05",
           "tag": "P0",
           "text": "Technical influence without authority; aligning multiple teams",
-          "short": "Influence without authority stories"
+          "short": "Influence without authority stories",
+          "requires": []
         },
         {
           "id": "14.06",
           "tag": "P1",
           "text": "Mentoring and raising the bar for others",
-          "short": "Mentoring & raising the bar stories"
+          "short": "Mentoring & raising the bar stories",
+          "requires": []
         },
         {
           "id": "14.07",
           "tag": "P1",
           "text": "Prioritization and saying no; trading scope, quality, and time",
-          "short": "Prioritization & saying no stories"
+          "short": "Prioritization & saying no stories",
+          "requires": []
         },
         {
           "id": "14.08",
           "tag": "P1",
-          "text": "Writing: design docs, RFCs, postmortems"
+          "text": "Writing: design docs, RFCs, postmortems",
+          "requires": []
         },
         {
           "id": "14.09",
           "tag": "P0",
-          "text": "Company calibration: Google Googleyness & Leadership (ambiguity, leadership without authority, hypotheticals); Anthropic mission, AI safety, RSP and epistemic humility",
-          "short": "Google G&L & Anthropic Values calibration",
+          "text": "Big Tech calibration: Google Googleyness & Leadership (ambiguity, influence without authority, hypotheticals), Amazon LPs & Meta senior ownership",
+          "short": "Google G&L & Big Tech senior calibration",
           "requires": [
             "14.01"
           ]
@@ -3707,9 +2292,11 @@
         {
           "id": "14.10",
           "tag": "P2",
-          "text": "Product sense: why are we building this, how would we measure it?"
+          "text": "Product sense: why are we building this, how would we measure it?",
+          "requires": []
         }
-      ]
+      ],
+      "intro": "At Google L5 (G&L) and Big Tech senior loops, behavioral rounds carry as much weight as technical rounds and directly decide leveling. Build 6 to 8 strong STAR stories and rehearse leadership hypotheticals."
     },
     {
       "num": 15,
@@ -3728,34 +2315,14 @@
         {
           "id": "15.02",
           "tag": "Format",
-          "text": "Practical coding: build a small working component with tests, often multi-part with growing requirements"
-        },
-        {
-          "id": "15.03",
-          "tag": "Format",
-          "text": "Debugging round: broken code or failing tests in an unfamiliar repo",
-          "requires": [
-            "08.01",
-            "08.02",
-            "08.03"
-          ],
-          "short": "Debugging round mock"
-        },
-        {
-          "id": "15.04",
-          "tag": "Format",
-          "text": "Code review round: critique a pull request",
-          "requires": [
-            "08.03",
-            "08.04",
-            "08.13"
-          ],
-          "short": "Code review round mock"
+          "text": "Practical coding: build a small working component with tests, often multi-part with growing requirements",
+          "requires": []
         },
         {
           "id": "15.05",
           "tag": "Format",
-          "text": "System design (high-level architecture + black-box deep dives)"
+          "text": "System design (high-level architecture + black-box deep dives)",
+          "requires": []
         },
         {
           "id": "15.06",
@@ -3769,21 +2336,8 @@
         {
           "id": "15.07",
           "tag": "Format",
-          "text": "Concurrency-focused coding"
-        },
-        {
-          "id": "15.08",
-          "tag": "Format",
-          "text": "Take-home or pair-programming project"
-        },
-        {
-          "id": "15.09",
-          "tag": "Format",
-          "text": "AI-assisted coding round (where permitted): graded on direction, verification, and judgment",
-          "requires": [
-            "13.06"
-          ],
-          "short": "AI-assisted coding mock"
+          "text": "Concurrency-focused coding",
+          "requires": []
         },
         {
           "id": "15.10",
@@ -3797,7 +2351,8 @@
         {
           "id": "15.11",
           "tag": "Format",
-          "text": "Behavioral, Googleyness & Leadership, and values round"
+          "text": "Behavioral, Googleyness & Leadership, and senior ownership rounds",
+          "requires": []
         },
         {
           "id": "15.12",

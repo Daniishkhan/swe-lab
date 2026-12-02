@@ -8,7 +8,7 @@ PY ?= $(if $(wildcard $(BIN)/python),$(BIN)/python,python3)
 help:
 	@echo "make setup      create .venv and install pytest"
 	@echo "make test       run every exercise's tests"
-	@echo "make one K=lru  run tests whose name matches K (e.g. K=hash_map)"
+	@echo "make one K=lru  run tests whose name matches K (e.g. K=py_foundations)"
 	@echo "make progress   run tests and show pass counts on the chapter pages"
 	@echo "make build      refresh assets/curriculum.js after adding pages or exercises"
 	@echo "make serve      serve the site at http://localhost:8000 (file:// works too)"

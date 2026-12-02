@@ -2,7 +2,7 @@
 Concurrent web crawler with worker pool and per-host concurrency cap
 Topic: 03.05 03.07  |  Priority: P0
 
-Directly rehearses Mock 4 (Anthropic / Google concurrency coding): crawl a web
+Directly rehearses Mock 5 (Big Tech senior concurrency coding): crawl a web
 graph concurrently with a global worker limit AND a per-host concurrency cap,
 visiting every reachable URL at most once.
 

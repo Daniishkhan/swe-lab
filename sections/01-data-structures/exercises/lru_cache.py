@@ -61,7 +61,7 @@ Before you code (say it out loud)
 4. Draw the list before and after get() on a key in the middle. Which
    pointers change, and how many writes is that?
 
-Follow-ups to think about: LFU (lfu_cache.py), expiry (ttl_cache.py), and
+Follow-ups to think about: LFU eviction, expiry (ttl_cache.py), and
 what a second thread calling get() would break.
 
 Run:  pytest -k lru_cache

@@ -135,7 +135,7 @@
     const total = (d) => d.plan.reduce((a, p) => a + mins(p.t), 0) + 30 * (d.drills || []).length;
     const fmt = (m) => `${Math.floor(m / 60)}h${m % 60 ? " " + (m % 60) + "m" : ""}`;
     return h("details", { class: "days", id: "days-" + st.id },
-      h("summary", {}, "Day by day", h("span", { class: "aside-note" }, " · " + st.days.length + " days, ~4 to 5 hours each")),
+      h("summary", {}, "Day by day", h("span", { class: "aside-note" }, " · " + st.days.length + " days, ~1.5 hours each")),
       st.dayNote ? h("p", { class: "day-note" }, st.dayNote) : null,
       h("ol", { class: "day-list" }, st.days.map((d, di) => {
         const keys = d.plan.map((_, pi) => `${st.id}:${di}:${pi}`);
@@ -173,7 +173,7 @@
 
   function laneOf(st) {
     if (st.id === "p0") return "p0";
-    if (["w1", "w2", "w3", "w4"].includes(st.id)) return "coding";
+    if (["w1", "w2", "w3", "w4", "w5"].includes(st.id)) return "coding";
     if (st.parallel) return "behavioral";
     if (st.pick) return "packs";
     return "systems";
@@ -228,10 +228,10 @@
 
     // 4-lane readiness overview cards
     const LANE_CARDS = [
-      { key: "p0", eyebrow: "Phase 0 · 5 days", title: "Python warm-up & setup", sub: "Foundations, idioms, stdlib, bare-editor playbook & project map", ids: ["p0"], cls: "lane-p0" },
-      { key: "coding", eyebrow: "Weeks 1–4 · Screen Ready", title: "Coding & concurrency", sub: "Google bare-editor DSA, 4-level builds & threads/asyncio", ids: ["w1", "w2", "w3", "w4"], cls: "lane-coding" },
-      { key: "systems", eyebrow: "Weeks 5–10 · Onsite Mastery", title: "System design & AI infra", sub: "L5 distributed systems, storage, LLM serving & scale follow-ups", ids: ["w5", "w6", "w7", "w8", "w9", "w10"], cls: "lane-systems" },
-      { key: "behavioral", eyebrow: "Parallel · 1h / Sunday", title: "Behavioral & leadership", sub: "STAR bank, Google G&L hypotheticals & Anthropic Values", ids: ["behavioral"], cls: "lane-beh" },
+      { key: "p0", eyebrow: "Phase 0 · 7 days", title: "Python warm-up & traps", sub: "Foundations, TS→Py traps, idioms, stdlib & bare-editor baseline", ids: ["p0"], cls: "lane-p0" },
+      { key: "coding", eyebrow: "Weeks 1–5 · Screen Ready", title: "DSA patterns & concurrency", sub: "Core Big Tech Python patterns, caches, threads/asyncio & rate limiters", ids: ["w1", "w2", "w3", "w4", "w5"], cls: "lane-coding" },
+      { key: "systems", eyebrow: "Weeks 6–10 · Onsite Mastery", title: "System design & capstones", sub: "Distributed systems, storage, top 10 cases & 2 senior Python capstones", ids: ["w6", "w7", "w8", "w9", "w10"], cls: "lane-systems" },
+      { key: "behavioral", eyebrow: "Parallel · 1h / Sunday", title: "Behavioral & leadership", sub: "STAR story bank, Google G&L hypotheticals & flagship deep dive", ids: ["behavioral"], cls: "lane-beh" },
     ];
     const lanePainters = [];
     let activeLane = store.get("laneFilter", "all");
@@ -270,8 +270,8 @@
     const LANE_TABS = [
       ["all", "All"],
       ["p0", "Phase 0"],
-      ["coding", "Coding W1–4"],
-      ["systems", "Systems & AI W5–10"],
+      ["coding", "Coding W1–5"],
+      ["systems", "Systems W6–10"],
       ["behavioral", "Behavioral"],
       ["packs", "Packs"],
     ];
@@ -387,7 +387,7 @@
     root.append(
       h("div", { class: "section-head" },
         h("div", {}, h("h2", { id: "track" }, "Your track"),
-          h("div", { class: "aside-note", style: "margin-top:4px" }, `Phase 0 warm-up + ${weekCount} pure technical weeks (~5h/day), parallel behavioral track, and onsite packs.`)),
+          h("div", { class: "aside-note", style: "margin-top:4px" }, `Phase 0 warm-up + ${weekCount} focused technical weeks (~1.5–2h/day alongside your job), parallel behavioral track, and onsite packs.`)),
         laneFilters),
       list);
 

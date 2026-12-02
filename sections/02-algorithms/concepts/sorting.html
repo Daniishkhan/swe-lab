@@ -34,7 +34,7 @@
   </ol>
 </div>
 
-<p class="muted small">How to read this: top to bottom. Answer every quick check before moving on — a wrong answer explains the idea a second way. Skip collapsed "Go deeper" boxes on a first pass (open section 4's box for the Lomuto failure proof and worst-case selection follow-up before coding <code>sorts.py</code>). Builds on <a href="complexity.html">How fast is your code?</a> and <a href="../../01-data-structures/concepts/heaps.html">Always grab the smallest next</a>.</p>
+<p class="muted small">How to read this: top to bottom. Answer every quick check before moving on — a wrong answer explains the idea a second way. Read this chapter conceptually for stability, Timsort custom keys, and Quickselect intuition, then practice sorting patterns directly in timed bare-editor drills. Builds on <a href="complexity.html">How fast is your code?</a> and <a href="../../01-data-structures/concepts/heaps.html">Always grab the smallest next</a>.</p>
 
 <!-- ============================================================ -->
 <h2 id="s1"><span class="sec-num">1</span>Why does sorting unlock so many problems?</h2>
@@ -119,7 +119,7 @@
 
 <p><b>The stability rule in one character:</b> when <code>left[i]</code> and <code>right[j]</code> are <b>equal</b>, take from <b><code>left</code></b> (<code>if left[i] &lt;= right[j]</code>, NOT strict <code>&lt;</code>!). Because everything in <code>left</code> appeared earlier in the original input, picking <code>left</code> on ties guarantees stability.</p>
 
-<p><b>Piggybacking inversion count (Exercise 5 in <code>sorts.py</code>):</b> an <b>inversion</b> is an out-of-order pair <code>i &lt; j</code> with <code>a[i] &gt; a[j]</code> (equal items are <em>not</em> an inversion). It measures how unsorted a list is — insertion sort from Section 1 does roughly <code>n + inversions</code> work! Inside merge sort, whenever <code>right[j] &lt; left[i]</code> (strictly smaller), <code>right[j]</code> just jumped ahead of <code>left[i]</code> <em>and every remaining paper in the left pile</em> — adding <b><code>len(left) - i</code></b> inversions in <code>O(1)</code>!</p>
+<p><b>Piggybacking inversion count:</b> an <b>inversion</b> is an out-of-order pair <code>i &lt; j</code> with <code>a[i] &gt; a[j]</code> (equal items are <em>not</em> an inversion). It measures how unsorted a list is — insertion sort from Section 1 does roughly <code>n + inversions</code> work! Inside merge sort, whenever <code>right[j] &lt; left[i]</code> (strictly smaller), <code>right[j]</code> just jumped ahead of <code>left[i]</code> <em>and every remaining paper in the left pile</em> — adding <b><code>len(left) - i</code></b> inversions in <code>O(1)</code>!</p>
 
 <div class="figure">
   <div id="viz-merge"></div>
@@ -346,7 +346,7 @@ def largest_number(nums):                       # non-negative integers
     return "0" if strs[0] == "0" else "".join(strs)</code></pre>
 
 <ul>
-  <li><b>2. Merge Intervals (Exercise 8 in <code>sorts.py</code>):</b> checking every pair for overlap takes <code>O(n²)</code>; sorting by start time lets one linear sweep merge all touching/overlapping spans in <code>O(n log n)</code>. Watch the nested-interval trap — keep <code>max(out[-1][1], e)</code>!</li>
+  <li><b>2. Merge Intervals (see <code>interval_merge.py</code> in §01):</b> checking every pair for overlap takes <code>O(n²)</code>; sorting by start time lets one linear sweep merge all touching/overlapping spans in <code>O(n log n)</code>. Watch the nested-interval trap — keep <code>max(out[-1][1], e)</code>!</li>
 </ul>
 
 <div class="figure">
@@ -448,7 +448,7 @@ def largest_number(nums):                       # non-negative integers
 
 <!-- ============================================================ -->
 <h2 id="exercises"><span class="sec-num">✎</span>Exercises</h2>
-<p>Do warm-ups 1–3 on paper first. Exercises 4–9 match the exact numbered functions in <a href="../exercises/sorts.py">sorts.py</a> (Week 1 core: <b>#4 <code>merge_sort</code></b> and <b>#9 <code>kth_smallest</code></b>; #5–#8 are stretch). Tests count comparisons and reject <code>sorted()</code>/<code>.sort()</code>/<code>heapq</code>/<code>bisect</code>.</p>
+<p>Do warm-ups 1–3 on paper first. In Big Tech Python interviews you use Timsort (<code>sorted</code> / <code>.sort</code>) with custom keys rather than writing textbook sorts from scratch — practice sorting-based patterns directly in <code>interval_merge.py</code> and the timed bare-editor drills below.</p>
 
 <div class="exercise">
   <div class="tier warm">Warm-up · pen and paper</div>
@@ -477,26 +477,7 @@ def largest_number(nums):                       # non-negative integers
   </details>
 </div>
 
-<div class="exercise">
-  <div class="tier core">Core · code (sorts.py #4)</div>
-  <h4>4. Stable <code>merge_sort(items)</code></h4>
-  <p>Implement <code>merge_sort</code> in <a href="../exercises/sorts.py">sorts.py</a> returning a new sorted list (even for 0 or 1 items), preserving tie order (<code>&lt;=</code>), with at most <code>n log₂ n</code> comparisons and no <code>pop(0)</code>.</p>
-</div>
-
-<div class="exercise">
-  <div class="tier stretch">Stretch · code (sorts.py #5–#8)</div>
-  <h4>5–8. <code>count_inversions</code>, <code>quicksort</code>, <code>counting_sort</code> &amp; <code>merge_intervals</code></h4>
-  <p>Implement exercises 5, 6 (random 3-way in-place quicksort — passes sorted and all-equal inputs), 7 (comparison-free stable counting sort calling <code>key()</code> at most twice per item), and 8 (merge intervals handling nested spans) in <a href="../exercises/sorts.py">sorts.py</a>.</p>
-</div>
-
-<div class="exercise">
-  <div class="tier core">Core · code (sorts.py #9)</div>
-  <h4>9. <code>kth_smallest(items, k)</code> via 3-way Quickselect</h4>
-  <p>Implement 1-indexed <code>kth_smallest</code> in <a href="../exercises/sorts.py">sorts.py</a> without mutating the caller's list, using one-pass 3-way partitioning on a copy so average comparisons stay well under <code>10n</code> on random, sorted, reversed, and all-equal inputs.</p>
-</div>
-
-<p>Also try two timed bare-editor drills from <code>02.02</code>: <em>Sort Colors</em>, <em>Merge Sorted Array</em>, <em>Sort an Array</em>, or <em>Largest Number</em>. Run the tests from the repo root:</p>
-<pre class="plain"><code>python3 -m pytest -k sorts</code></pre>
+<p>Try two timed bare-editor drills from <code>02.02</code>: <em>Sort Colors</em> (3-way Dutch National Flag partition), <em>Merge Sorted Array</em>, <em>Sort an Array</em>, or <em>Largest Number</em> (custom comparator).</p>
 
 <nav class="chapter-nav">
   <a href="complexity.html"><small>← Previous</small>How fast is your code?</a>

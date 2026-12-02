@@ -9,3 +9,4 @@ venv/
 .vscode/
 node_modules/
 .pytest-report.xml
+.test-results.json

@@ -18,7 +18,7 @@
 <header class="chapter-head">
   <div class="eyebrow">Chapter 1 · Part 4</div>
   <h1>Always grab the smallest next</h1>
-  <div class="meta"><span><span class="badge P0">P0</span> core Google &amp; Anthropic round</span><span>about 18 minutes</span><span>6 quick checks · 6 exercises</span></div>
+  <div class="meta"><span><span class="badge P0">P0</span> core Big Tech round</span><span>about 18 minutes</span><span>6 quick checks · 5 exercises</span></div>
 </header>
 
 <p>Many programs never need every item kept in full sorted order — they only ever ask for the <b>next most urgent</b> item while new work keeps arriving. Giving up full sorting lets us pack a branching priority board flat inside a plain list with zero pointer objects, peek at the winner instantly, and update fast even at a million entries.</p>
@@ -34,7 +34,7 @@
   </ol>
 </div>
 
-<p class="muted small">How to read this: top to bottom. Answer every quick check before moving on — a wrong answer explains the idea a second way. Skip collapsed "Go deeper" boxes on a first pass (sections 3–5 prepare <code>min_heap.py</code>; sections 7–8 prepare <code>heap_patterns.py</code>). Builds on <a href="linear-structures.html">Lines, chains, and waiting lists</a> and <a href="trees.html">Split the search in half at every branch</a>.</p>
+<p class="muted small">How to read this: top to bottom. Answer every quick check before moving on — a wrong answer explains the idea a second way. Skip collapsed "Go deeper" boxes on a first pass (sections 3–5 explain heap mechanics conceptually; sections 7–8 prepare <code>heap_patterns.py</code>). Builds on <a href="linear-structures.html">Lines, chains, and waiting lists</a> and <a href="trees.html">Split the search in half at every branch</a>.</p>
 
 <!-- ============================================================ -->
 <h2 id="s1"><span class="sec-num">1</span>Why is full sorting overkill for "who is next?"</h2>
@@ -475,7 +475,7 @@ def _sift_down(a, i):
 
 <!-- ============================================================ -->
 <h2 id="exercises"><span class="sec-num">✎</span>Exercises</h2>
-<p>Sketch the flat list on paper first, then implement both core exercise modules without peeking.</p>
+<p>Sketch the flat list on paper first, then implement <code>heap_patterns.py</code> cleanly using Python's <code>heapq</code>.</p>
 
 <div class="exercise">
   <div class="tier warm">Warm-up · pen and paper</div>
@@ -488,36 +488,30 @@ def _sift_down(a, i):
 
 <div class="exercise">
   <div class="tier core">Core · code</div>
-  <h4>2. Build a binary min-heap from scratch</h4>
-  <p>Implement <code>MinHeap</code> (Sections 3–5: <code>push</code>, <code>pop</code>, <code>peek</code>, <code>__len__</code>, and <code>O(n)</code> bottom-up <code>from_list</code>) in <a href="../exercises/min_heap.py">min_heap.py</a> without <code>heapq</code> or sorting. Tests count every comparison, enforce 0-comparison <code>peek()</code>, and test <code>&lt;</code>-only objects.</p>
-</div>
-
-<div class="exercise">
-  <div class="tier core">Core · code</div>
-  <h4>3. Three heap patterns in practice</h4>
+  <h4>2. Three heap patterns in practice</h4>
   <p>Implement <code>top_k</code> (gate on <code>h[0] &lt; x</code>!), lazy <code>merge_sorted</code>, and <code>assign_jobs</code> (Sections 7–8) in <a href="../exercises/heap_patterns.py">heap_patterns.py</a>. Tests count comparisons, memory, and lazy pulls on infinite streams.</p>
 </div>
 
 <div class="exercise">
   <div class="tier core">Core · timed bare-editor drills</div>
-  <h4>4. Week 1 Day 5 interview drills</h4>
+  <h4>3. Timed bare-editor interview drills</h4>
   <p>Pick two from <em>Kth Largest Element in an Array</em>, <em>Find Median from Data Stream</em>, <em>Merge k Sorted Lists</em>, <em>K Closest Points to Origin</em>, or <em>Task Scheduler</em>. Hand-trace empty stream, <code>k = 0</code>, <code>k &gt; len</code>, equal priorities, and <code>k = 1</code> before running.</p>
 </div>
 
 <div class="exercise">
   <div class="tier stretch">Stretch · trade-off drill</div>
-  <h4>5. Shifting constraints: static → stream → ranges</h4>
+  <h4>4. Shifting constraints: static → stream → ranges</h4>
   <p>An interviewer starts with static <em>Kth Largest Element</em> in RAM, switches to a 10M-item live stream, then asks for dynamic range queries <code>[lo, hi)</code>. Explain aloud when you pick full sort (<code>O(n log n)</code>), <code>heapify + k pops</code> (<code>O(n + k log n)</code>), a size-<code>k</code> min-heap (<code>O(n log k)</code>), and a balanced BST.</p>
 </div>
 
 <div class="exercise">
   <div class="tier stretch">Stretch · say it out loud</div>
-  <h4>6. 2-minute interview explanation</h4>
+  <h4>5. 2-minute interview explanation</h4>
   <p>Explain without notes: (a) why top-<code>k</code> <em>largest</em> uses a <em>min</em>-heap, (b) why <code>pop()</code> puts the last item at index <code>0</code> instead of pulling a child up, and (c) why bottom-up <code>heapify</code> is <code>O(n)</code> worst case.</p>
 </div>
 
 <p>Run the coding exercises from the repo root:</p>
-<pre class="plain"><code>pytest -k "min_heap or heap_patterns"</code></pre>
+<pre class="plain"><code>python3 -m pytest -k heap_patterns</code></pre>
 
 <nav class="chapter-nav">
   <a href="trees.html"><small>← Previous</small>Split the search in half at every branch</a>

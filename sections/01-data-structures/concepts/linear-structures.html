@@ -34,7 +34,7 @@
   </ol>
 </div>
 
-<p class="muted small">How to read this: top to bottom. Answer every quick check before moving on — a wrong answer explains the idea a second way. Skip collapsed "Go deeper" boxes on a first pass (section 5 prepares <code>linked_lists.py</code>; section 6 prepares stretch <code>ring_deque.py</code>; section 7 prepares <code>monotonic.py</code>). Builds on <a href="../../02-algorithms/concepts/complexity.html">How fast is your code?</a> and <a href="hash-maps.html">Find anything in one step</a>.</p>
+<p class="muted small">How to read this: top to bottom. Answer every quick check before moving on — a wrong answer explains the idea a second way. Skip collapsed "Go deeper" boxes on a first pass (section 5 prepares <code>linked_lists.py</code>; section 7 prepares <code>monotonic.py</code>). Builds on <a href="../../02-algorithms/concepts/complexity.html">How fast is your code?</a> and <a href="hash-maps.html">Find anything in one step</a>.</p>
 
 <!-- ============================================================ -->
 <h2 id="s1"><span class="sec-num">1</span>Why do plain lists hurt when the front moves?</h2>
@@ -630,25 +630,19 @@ def sliding_window_max(nums, k):
 </div>
 
 <div class="exercise">
-  <div class="tier stretch">Stretch · code</div>
-  <h4>4. Build a ring buffer deque from scratch</h4>
-  <p>Implement <code>RingDeque</code> (Section 6) in <a href="../exercises/ring_deque.py">ring_deque.py</a> using <code>self.buf</code>, <code>self.head</code>, modulo wrap-around, and doubling growth in logical order (<code>&lt; 2</code> copies per append).</p>
-</div>
-
-<div class="exercise">
   <div class="tier core">Core · timed bare-editor drills</div>
-  <h4>5. Week 1 Day 3 interview drills</h4>
+  <h4>4. Timed bare-editor interview drills</h4>
   <p>Pick two from <em>Daily Temperatures</em>, <em>Min Stack</em>, <em>Valid Parentheses</em>, <em>Reverse Linked List</em>, <em>Linked List Cycle</em>, <em>Sliding Window Maximum</em>, or <em>Largest Rectangle in Histogram</em>. Solve in a plain editor and hand-trace empty, 1-item, all-equal, rising, and falling inputs before running.</p>
 </div>
 
 <div class="exercise">
   <div class="tier stretch">Stretch · say it out loud</div>
-  <h4>6. 2-minute interview explanation</h4>
+  <h4>5. 2-minute interview explanation</h4>
   <p>Set a 2-minute timer and answer without notes: (a) why <code>fast</code> (+2) cannot hop over <code>slow</code> (+1) in a loop, and (b) why a <code>while</code> loop inside a <code>for</code> loop in <code>next_greater</code> is still <code>O(n)</code>.</p>
 </div>
 
 <p>Run the coding exercises from the repo root:</p>
-<pre class="plain"><code>pytest -k "linked_lists or monotonic or ring_deque"</code></pre>
+<pre class="plain"><code>python3 -m pytest -k "linked_lists or monotonic"</code></pre>
 
 <nav class="chapter-nav">
   <a href="hash-maps.html"><small>← Previous</small>Find anything in one step</a>

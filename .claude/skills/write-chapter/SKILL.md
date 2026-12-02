@@ -106,7 +106,7 @@ five items below:
   Stubs raise `NotImplementedError`. The docstring lists each function, its
   target complexity, a "say it out loud" prompt, and `Topic: NN.MM`.
 - Tests check correctness **and measure work**: count comparisons, reads or
-  copies through wrapper objects (see `test_sorts.py`), or use a size where
+  copies through wrapper objects (see `test_heap_patterns.py`), or use a size where
   the slow approach is far over a generous budget. Wall-clock timing only for
   gaps of 100× or more. Seed all randomness.
 - **Stretch (1–2):** a design question, a measurement experiment, or a timed

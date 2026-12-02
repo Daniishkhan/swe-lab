@@ -14,7 +14,6 @@ Open `index.html` in this folder for the interactive chapter view (status tracki
 - [ ] `05.08` **[P1]** Failure modes: partitions, split brain, gray failure, thundering herd, cascading failure, retry storms
 - [ ] `05.09` **[P1]** Distributed locks, fencing tokens, leases
 - [ ] `05.10` **[P2]** CRDTs and conflict resolution
-- [ ] `05.11` **[P2]** Gossip protocols, membership, failure detection
 - [ ] `05.12` **[P2]** Landmark papers: Bigtable, Spanner, GFS, MapReduce, Dynamo, Kafka, Raft
 
 ## Layout
@@ -22,8 +21,6 @@ Open `index.html` in this folder for the interactive chapter view (status tracki
 ```
 05-distributed-systems/
 ├── index.html     chapter page (rendered from assets/curriculum.js)
-├── concepts/      one HTML page per concept (python tools/new.py concept <topic-id> <slug> "Title")
+├── concepts/      1 HTML concept page(s) (python3 tools/new.py concept <topic-id> <slug> "Title")
 └── notes.md       your own scratch notes
 ```
-
-Status: scaffold only. Concept pages and exercises come after chapters 1 and 2.

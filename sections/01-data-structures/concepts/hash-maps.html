@@ -474,8 +474,8 @@ simple_hash("tac") % 8 = 6   ← collision!</code></pre>
 <details class="aside deeper">
   <summary>Go deeper: at scale — 100 machines, streams, and concurrency</summary>
   <p><b>100 machines (sharding):</b> Splitting keys with <code>hash(key) % N</code> has the exact same problem as resizing: adding one server (<code>N → N+1</code>) remaps almost every key across the network. <a href="../../02-algorithms/concepts/consistent-hashing.html">Consistent hashing</a> moves only ~<code>1/N</code> of keys.</p>
-  <p><b>Too big for RAM / streams:</b> Partition keys into <code>k</code> files on disk by hash so identical keys land in the same file, or trade exactness for tiny memory with a <a href="probabilistic-structures.html">Bloom filter</a> (membership) or Count-Min Sketch (counts). For bounded memory, pair a hash map with a doubly linked list (<a href="lru-lfu-cache.html">LRU cache</a>).</p>
-  <p><b>Concurrency:</b> Concurrent writes and resizes corrupt a plain map. Lock the whole map (simple, serializes traffic), shard locks by bucket stripe (Java's <code>ConcurrentHashMap</code> — see <a href="concurrent-structures.html">concurrent structures</a>), or run single-threaded (Redis).</p>
+  <p><b>Too big for RAM / streams:</b> Partition keys into <code>k</code> files on disk by hash so identical keys land in the same file, or trade exactness for tiny memory with a Bloom filter (membership) or Count-Min Sketch (counts). For bounded memory, pair a hash map with a doubly linked list (<a href="lru-lfu-cache.html">LRU cache</a>).</p>
+  <p><b>Concurrency:</b> Concurrent writes and resizes corrupt a plain map. Lock the whole map (simple, serializes traffic), shard locks by bucket stripe (Java's <code>ConcurrentHashMap</code>), or run single-threaded (Redis).</p>
 </details>
 
 <div class="check" id="check-mutate">
@@ -614,7 +614,7 @@ for x in nums:
   <h4>2. Pick the structure</h4>
   <p>Choose an array, a hash map/set, or a sorted structure and give a 1-sentence reason: (a) count bytes 0–255 in a file; (b) check if a URL is among 50M crawled URLs; (c) show 10 leaderboard players above/below you; (d) cache an expensive function of two ints.</p>
   <details class="aside another"><summary>Answer</summary>
-    <p>(a) 256-slot array (small dense keys → direct addressing). (b) Hash set (pure membership; mention a <a href="probabilistic-structures.html">Bloom filter</a> if RAM is tight). (c) Sorted structure (order/neighbors). (d) Hash map keyed by immutable tuple <code>(a, b)</code>.</p>
+    <p>(a) 256-slot array (small dense keys → direct addressing). (b) Hash set (pure membership; mention a Bloom filter if RAM is tight). (c) Sorted structure (order/neighbors). (d) Hash map keyed by immutable tuple <code>(a, b)</code>.</p>
   </details>
 </div>
 
@@ -643,30 +643,18 @@ for x in nums:
 
 <div class="exercise">
   <div class="tier core">Core · code</div>
-  <h4>5. <code>HashMap</code> with separate chaining</h4>
-  <p>Build sections 4–6 in <code>exercises/hash_map.py</code> (no <code>dict</code>/<code>set</code> inside): <code>put</code>, <code>get</code>, <code>remove</code>, <code>in</code>, <code>len</code>, <code>capacity</code>, <code>bucket_sizes()</code>, and multiplicative growth + rehashing. Tests count every <code>==</code> and <code>hash()</code> call.</p>
-</div>
-
-<div class="exercise">
-  <div class="tier core">Core · code</div>
-  <h4>6. <code>ProbingMap</code> with linear probing &amp; tombstones</h4>
-  <p>After reading section 5's open-addressing aside, build <code>exercises/probing_map.py</code> counting slot checks in <code>self.probes</code>. Tests verify deletes don't hide keys and 10,000 insert/delete rounds neither clog with tombstones nor bloat capacity.</p>
-</div>
-
-<div class="exercise">
-  <div class="tier core">Core · code</div>
-  <h4>7. Hash map patterns in O(n)</h4>
-  <p>Implement <code>two_sum</code>, <code>group_anagrams</code>, and <code>subarray_sum_count</code> (section 8) in <code>exercises/hash_patterns.py</code>. Tests wrap the input list to count reads and reject O(n²) loops.</p>
+  <h4>5. Hash map patterns in O(n)</h4>
+  <p>Implement <code>two_sum</code>, <code>group_anagrams</code>, and <code>subarray_sum_count</code> (section 8) in <a href="../exercises/hash_patterns.py">hash_patterns.py</a>. Tests wrap the input list to count reads and reject O(n²) loops.</p>
 </div>
 
 <div class="exercise">
   <div class="tier stretch">Stretch · measure &amp; explain</div>
-  <h4>8. Flood a <code>dict</code> &amp; say it out loud</h4>
+  <h4>6. Flood a <code>dict</code> &amp; say it out loud</h4>
   <p><b>Measure:</b> Using section 7's integer family (<code>k × (2⁶¹ − 1) + 1</code>, all hash <code>1</code>), time building dicts of 1k, 2k, 4k, 8k colliding ints vs. ordinary ints — verify ~4× vs. ~2× doubling ratios. <b>Explain:</b> Set a 2-minute timer and answer section 9's prompt out loud without notes.</p>
 </div>
 
 <p>Run the coding exercises from the repo root:</p>
-<pre class="plain"><code>python3 -m pytest -k "hash_map or probing_map or hash_patterns"</code></pre>
+<pre class="plain"><code>python3 -m pytest -k hash_patterns</code></pre>
 
 <nav class="chapter-nav">
   <a href="../index.html"><small>← Back to</small>Chapter 1 overview</a>

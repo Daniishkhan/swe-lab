@@ -2,7 +2,7 @@
 Thread-safe LRU cache with single-flight (cache stampede coalescing)
 Topic: 03.07  |  Priority: P0
 
-A signature senior concurrency problem (Anthropic & Google): when 100 threads
+A signature senior concurrency problem (Google, Meta, Stripe): when 100 threads
 miss the same cold key at once, only ONE thread should call the expensive
 downstream loader while the other 99 wait for its result—WITHOUT blocking
 requests for other keys.
