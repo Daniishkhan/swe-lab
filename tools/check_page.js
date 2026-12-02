@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /*
- * Load chapter pages in a headless browser and report what a reader would hit.
+ * Load episode pages in a headless browser and report what a reader would hit.
  *
- *   node tools/check_page.js sections/02-algorithms/concepts/sorting.html [more.html] [--shots DIR]
+ *   node tools/check_page.js episodes/s1e01.html [more.html] [--shots DIR]
  *
  * For each page, at desktop (1280x900) and phone (390x844) width:
  *   - console errors and uncaught exceptions
@@ -11,7 +11,10 @@
  *   - every V.player stepped to its last frame, then re-checked
  * Book pages also get a markup lint: each .check has a check-* id, one
  * data-correct option and both feedback blocks; each .figure has a .cap;
- * every h2 has an id; no duplicate ids.
+ * every h2 has an id; no duplicate ids; each .predict has a predict-* id, a
+ * data-answer and both feedback blocks; an episode page has one "your move"
+ * block and one status tile per checkpoint, a stamp under every scene heading,
+ * a debrief and a story-free round.
  * --shots DIR saves full-page screenshots: desktop in all four themes, phone in dark.
  *
  * Needs Playwright (pre-installed in Claude's cloud sessions; locally: npm i -g playwright).
@@ -73,6 +76,27 @@ const lint = () => {
     if (right !== 1) out.push(`${name}: ${right} options marked data-correct (want 1)`);
     if (!c.querySelector(".fb.right") || !c.querySelector(".fb.wrong")) out.push(`${name}: needs both .fb.right and .fb.wrong`);
   });
+  document.querySelectorAll(".predict").forEach((c, i) => {
+    const name = c.id || `predict #${i + 1}`;
+    if (!c.id.startsWith("predict-")) out.push(`${name}: id should start with "predict-"`);
+    if (!(c.dataset.answer || "").trim()) out.push(`${name}: needs a data-answer`);
+    if (!c.querySelector(".fb.right") || !c.querySelector(".fb.wrong")) out.push(`${name}: needs both .fb.right and .fb.wrong`);
+  });
+  const ep = ((window.STORY || {}).episodes || []).find((e) => e.id === document.body.dataset.episode);
+  if (document.body.dataset.page === "episode") {
+    if (!ep) out.push(`episode "${document.body.dataset.episode}" is not in assets/story.js (run tools/build.py)`);
+    else {
+      const blocks = [...document.querySelectorAll(".checkpoint[data-cp]")].map((b) => Number(b.dataset.cp)).sort((a, b) => a - b).join(",");
+      const tiles = [...document.querySelectorAll("[data-cp-light]")].map((b) => Number(b.dataset.cpLight)).sort((a, b) => a - b).join(",");
+      const want = ep.checkpoints.map((_, i) => i + 1).join(",");
+      if (blocks !== want) out.push(`"your move" blocks are ${blocks || "missing"}, the episode has checkpoints ${want}`);
+      if (tiles !== want) out.push(`status board tiles are ${tiles || "missing"}, the episode has checkpoints ${want}`);
+      ep.checkpoints.forEach((cp, i) => { if (cp.anchor && !document.querySelector(cp.anchor)) out.push(`checkpoint ${i + 1} points at ${cp.anchor}, which is not on the page`); });
+    }
+    if (!document.getElementById("summary")) out.push("no debrief (h2#summary)");
+    if (!document.getElementById("boss")) out.push("no story-free round (h2#boss)");
+    document.querySelectorAll("main h2[id^='s']").forEach((hd) => { if (/^s\d+$/.test(hd.id) && !(hd.nextElementSibling && hd.nextElementSibling.classList.contains("stamp"))) out.push(`scene ${hd.id} has no time-and-place stamp under its heading`); });
+  }
   document.querySelectorAll(".figure").forEach((f, i) => { if (!f.querySelector(".cap")) out.push(`figure #${i + 1} has no .cap`); });
   return out;
 };

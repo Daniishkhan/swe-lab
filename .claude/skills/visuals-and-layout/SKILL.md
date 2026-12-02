@@ -1,88 +1,74 @@
 ---
 name: visuals-and-layout
-description: Decide where a swe-lab chapter needs a visualization, build it with assets/viz.js, then check how the page reads on desktop and phone. Use after a chapter is drafted, or when a section is hard to follow in words.
+description: Decide where an episode needs a visual, build it with assets/viz.js, then check how the page reads on desktop and phone. Use after an episode is drafted, or when a scene is hard to follow in words.
 ---
 
 # Visuals, then layout
 
-Two passes over a drafted chapter: first what to show, then how it reads.
+Two passes over a drafted episode: first what to show, then how it reads.
 
 ## 1. Find the spots for a visual
 
-Danish learns visually first — never leave a chapter as a wall of text with
-widgets tacked on halfway down.
+Danish learns visually first. Every scene has a visual, or at worst every
+second scene. Tables and code blocks do not count.
 
-- **Early visual rule:** Every chapter MUST have its first visual (inline SVG,
-  `.diagram`, or interactive `.figure`) in **Section 1 or Section 2** — never
-  make the reader wade through 1,500+ words before seeing a picture.
-- **No visual deserts:** Allow **at most 2 consecutive sections** without a
-  visual (`.figure`, inline SVG diagram, or `pre.diagram`). Plain tables and
-  code blocks do *not* count as visuals for this rule.
+In an episode the visual usually *is* the scene's data: the gauges, the dome,
+the log, the map. A visual earns its place when it shows data changing step by
+step, a before and after, a broken state, two things pulling apart, or a
+shape that is hard to hold in the head. If a sentence says it as clearly,
+don't force one.
 
-A visual earns its place whenever it shows **pain vs. superpower**, **how data
-transforms**, **something changing step by step**, **a before/after state**, or
-**a shape you can't hold in your head**: a pointer moving, a structure growing
-or rehashing, a broken invariant, work splitting into levels, two curves
-pulling apart. If a sentence says it just as clearly, don't force one.
+Pick the lightest kind that works:
 
-For each candidate, write down the idea it teaches, why words struggle there,
-and the kind (mix lightweight static diagrams with interactive widgets):
+- **Static diagram** (inline SVG, `pre.diagram`, or `.cols` side by side): the
+  scene's data, a pipeline, a before and after.
+- **Stepper** (`V.player` with frames): a mechanism the reader will then have
+  to write, shown on the story's own numbers. It may show the process; it
+  must not show the code.
+- **Slider or playground**: how something scales, or where it breaks.
 
-- **Lightweight static diagram** (inline SVG, `pre.diagram`, or side-by-side
-  `.cols` before/after): great for Section 1 pain-vs-superpower, data
-  pipelines (`key → hash → bucket`), before/after transforms (e.g., resizing
-  an 8-slot table to 16), broken invariants (e.g., a stranded mutated key),
-  and nested-loop-to-single-pass pattern shifts.
-- **Stepper** (`V.player` with frames): an algorithm's step-by-step mechanism.
-- **Slider**: input → live numbers or chart, for growth and trade-offs.
-- **Playground**: pick algorithm × input shape, for comparisons.
-
-Most chapters need **2–4 lightweight diagrams** plus **1–3 interactive
-widgets** (a stepper for the core mechanism, and a slider or playground for
-"how does it scale, when does it break"). Each sits right after the paragraph
-that raises its question.
+Each sits right after the paragraph that raises its question, and before the
+tool that answers it.
 
 ## 2. Build them
 
-- `assets/viz.js` only (no libraries): `V.player(box, {frames, draw, speed})`,
-  `V.cells(values, {cls, ptrs, idx})`, `V.binaryTree`, `V.graph`, `V.el`, `V.s`.
-- Cell states mean the same thing in every chapter: `cmp` being compared,
-  `hl` just written or current, `done`/`win` finished or in the window,
-  `pivot`, `dim`, `bad`, `warn`.
+- `assets/viz.js` only (no libraries): `V.player(box, {frames, draw, speed,
+  extraControls})`, `V.cells(values, {cls, ptrs, idx})`, `V.binaryTree`,
+  `V.graph`, `V.el`, `V.s`.
+- Cell states mean the same thing in every episode: `cmp` being compared,
+  `hl` current, `done` or `win` finished or in the window, `pivot`, `dim`,
+  `bad`, `warn`.
 - Every frame's `msg` says what just happened and why, with the actual values:
-  "5 < 8, so 5 goes down."
+  "Tank 5 reads 3 kg, under the 5 kg floor. Skip it: the total stays at 242."
 - Wrap each in `<div class="figure">` with a `.cap` that says what to look at
-  and what to try: "Press Double n and watch the ratio."
-- Small inputs (5–30 items). Show the counts and compare them with the
-  formula at the end.
-- Colors only through theme tokens (`var(--accent)` and friends), so Ayu Dark,
-  Ayu Mirage, Gruvbox Dark Hard and Ayu Light all work.
+  and what to try.
+- Small inputs (5 to 30 items). The story's real numbers where they fit.
+- Colours only through the theme tokens (`var(--accent)` and friends), so Ayu
+  Dark, Ayu Mirage, Gruvbox Dark Hard and Ayu Light all work.
+- Text inside an SVG is small on a phone. Prefer HTML (`V.cells`, a grid of
+  tiles) when labels must be read; keep SVG for shapes.
 - One IIFE per figure in the script at the bottom of the page.
 
 ## 3. Check the layout
 
-Run `node tools/check_page.js <page> --shots <scratch dir>` and look at the
-screenshots (desktop 1280 wide and phone 390 wide, every theme). Then check:
+Run `node tools/check_page.js episodes/<id>.html --shots <scratch dir>` when
+Playwright is installed, and look at the screenshots; otherwise `make run` and
+look in the browser at desktop and phone width. Then check:
 
-- **Early visual & no visual deserts:** confirm there is a visual in Section 1
-  or 2, and never more than 2 consecutive sections without a `.figure`, inline
-  SVG, or `.diagram`.
-- **Rhythm:** no more than about 4 paragraphs in a row without a visual,
-  code, a key idea, a check or a table.
-- **Order in a section:** the words that raise the question come before the
-  figure or code that answers it. Then `.keyidea`, then `.check`.
-- **Code:** at most about 15 lines, beside the prose that explains it.
-  Side-by-side comparisons use `.cols`, which stacks on a phone.
-- **Figures:** controls fit on one line on desktop and wrap cleanly on a phone.
-- **Tables:** inside `.table-wrap`, so on a phone they scroll in their box,
+- **Rhythm.** No more than about four paragraphs in a row without a visual,
+  code, a key idea, a prediction or a "your move".
+- **Order in a scene.** Situation, then the picture or prediction, then the
+  tool, then the key idea, then "your move", then the consequence.
+- **Code.** At most about 15 lines, beside the prose that explains it. Go in
+  `pre > code`; commands and output in `pre.plain`; drawings in `pre.diagram`.
+- **Figures.** Controls fit on one line on desktop and wrap cleanly on a phone.
+- **Tables** sit inside `.table-wrap`, so on a phone they scroll in their box,
   not the page.
-- **Asides:** right after the idea they extend, closed by default, with a
-  summary that says what's inside.
-- **Outline:** h2 numbered sections, h3 only for sub-steps; the sidebar
-  table of contents reads as a sensible outline on its own.
-- **Consistency:** same classes and patterns as the reference chapters. A new
-  pattern goes in `assets/style.css` (Book chapters block) and in
-  `templates/README.md`.
+- **Asides** are closed by default, with a summary that says what is inside,
+  and are never needed for the checkpoint.
+- **Outline.** The sidebar's list of scene headings reads as the day's
+  questions, in order, with no topic names.
+- **Consistency.** Same classes and patterns as `episodes/s1e01.html`. A new
+  pattern goes in `assets/style.css` and in `templates/README.md`.
 
-Fix what you find, re-run the script, and report the changes by section id
-("s4: moved the partition figure above the code that refers to it").
+Fix what you find, check again, and report the changes by scene id.

@@ -1,0 +1,23 @@
+package {{PKG}}
+
+// These tests are the judge for {{TITLE}}. `make play` runs them in story
+// order and shows one failing check at a time; `go test ./{{PKG}}/` runs them all.
+
+import (
+	"testing"
+
+	"kestrel/judge"
+)
+
+func TestThing_Examples(t *testing.T) {
+	judge.Run(t, func() {
+		cases := []struct{ in, want int }{
+			{2, 4},
+		}
+		for _, c := range cases {
+			if got := Thing(c.in); got != c.want {
+				t.Errorf("Thing(%d) = %d, want %d", c.in, got, c.want)
+			}
+		}
+	})
+}

@@ -8,6 +8,27 @@
  *  - #review at the end of the chapter: your score, plus links back to the
  *    sections where you missed a check, so you re-read only what didn't stick.
  *
+ *  - Predict checks (.predict): type the answer before you see it. Same
+ *    feedback and scoring as a quick check, but you produce the answer instead
+ *    of recognising it:
+ *      <div class="predict" id="predict-step" data-answer="7, 4, 1">
+ *        <p class="q">What does this print?</p> <pre><code>...</code></pre>
+ *        <div class="fb right">...</div> <div class="fb wrong">...</div>
+ *      </div>
+ *    data-answer may list alternatives split by "|". Spacing, quotes, brackets
+ *    and letter case are ignored when comparing.
+ *  - Episodes: the page's episode is named by <body data-episode="s1e01">. Its
+ *    checkpoints come from assets/story.js and their state from
+ *    assets/progress.js, which tools/play.py rewrites as tests pass; the page
+ *    repaints by itself a few seconds later (window.SWEProgress in shell.js).
+ *      .checkpoint[data-cp="2"]   a "your move" block: gets the checkpoint's
+ *                                 title and turns green when it passes
+ *      [data-cp-light="2"]        anything that should light up (class
+ *                                 "cleared") when checkpoint 2 passes, such as
+ *                                 a tile on the status board; a child
+ *                                 .sys-state reads "online"
+ *      [data-cp-count]            "3 of 7 online"
+ *
  * Markup for a check:
  *   <div class="check" id="check-growth">
  *     <p class="q">Question?</p>
@@ -46,23 +67,76 @@
     }));
   }
 
+  const norm = (v) => String(v).toLowerCase().replace(/["'`\[\]()]/g, "").trim().replace(/[\s,]+/g, ",").replace(/^,|,$/g, "");
+
+  function wirePredict(box) {
+    const h = window.SWEh;
+    const right = box.querySelector(".fb.right"), wrong = box.querySelector(".fb.wrong");
+    const answers = (box.dataset.answer || "").split("|").map(norm);
+    const input = h("input", { type: "text", autocomplete: "off", autocapitalize: "off", spellcheck: "false", "aria-label": "Your prediction", placeholder: "type what you expect, then Enter" });
+    const btn = h("button", { class: "btn", type: "submit" }, "Check");
+    const form = h("form", { class: "predict-row" }, input, btn);
+    box.prepend(h("div", { class: "check-label" }, "Predict first"));
+    (right || wrong || box.lastElementChild).before(form);
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!norm(input.value)) return;
+      const ok = answers.includes(norm(input.value));
+      if (!(box.id in results)) { results[box.id] = ok; store.set(key, results); renderReview(); }
+      input.classList.toggle("picked-right", ok); input.classList.toggle("picked-wrong", !ok);
+      right?.classList.toggle("show", ok); wrong?.classList.toggle("show", !ok);
+      box.classList.toggle("done-right", ok);
+    });
+  }
+
+  // ---- Episode state: which checkpoints are green ----
+  const episode = () => ((window.STORY || {}).episodes || []).find((e) => e.id === document.body.dataset.episode) || null;
+  const cleared = (i) => {
+    const c = (((window.PROGRESS || {})[document.body.dataset.episode] || {}).checkpoints || [])[i];
+    return !!c && c.total > 0 && c.passed === c.total;
+  };
+
+  function paintEpisode() {
+    const h = window.SWEh, ep = episode(), cps = ep ? ep.checkpoints : [];
+    document.querySelectorAll(".checkpoint[data-cp]").forEach((box) => {
+      const i = Number(box.dataset.cp) - 1, ok = cleared(i);
+      let label = box.querySelector(":scope > .check-label");
+      if (!label) {
+        label = h("div", { class: "check-label" }, `Checkpoint ${i + 1}`, cps[i] ? ` · ${cps[i].title}` : "", h("span", { class: "cp-state" }));
+        box.prepend(label);
+      }
+      box.classList.toggle("cleared", ok);
+      label.querySelector(".cp-state").textContent = ok ? "✔ online" : "your move";
+    });
+    document.querySelectorAll("[data-cp-light]").forEach((el) => {
+      const ok = cleared(Number(el.dataset.cpLight) - 1);
+      el.classList.toggle("cleared", ok);
+      const st = el.querySelector(".sys-state");
+      if (st) st.textContent = ok ? "online" : "offline";
+    });
+    const n = cps.filter((_, i) => cleared(i)).length;
+    document.querySelectorAll("[data-cp-count]").forEach((el) => {
+      el.textContent = n === cps.length && n ? `All ${n} online.` : `${n} of ${cps.length} online. Tiles turn green by themselves as your tests pass.`;
+    });
+  }
+
   function renderReview() {
     const host = document.getElementById("review");
     if (!host) return;
-    const checks = [...document.querySelectorAll(".check")];
+    const checks = [...document.querySelectorAll(".check, .predict")];
     const answered = checks.filter((c) => c.id in results);
     const missed = answered.filter((c) => !results[c.id]);
     const h = window.SWEh;
     host.replaceChildren();
-    host.append(h("h4", {}, "Your quick checks"));
-    if (!answered.length) { host.append(h("p", { class: "muted" }, "You haven't answered any quick checks yet. They're scattered through the chapter; your first answer to each one is counted here.")); return; }
-    host.append(h("p", {}, `First-try score: ${answered.length - missed.length} / ${answered.length} answered (${checks.length} in the chapter).`));
+    host.append(h("h4", {}, "Your predictions and checks"));
+    if (!answered.length) { host.append(h("p", { class: "muted" }, "You haven't answered any quick checks yet. They're scattered through the episode; your first answer to each one is counted here.")); return; }
+    host.append(h("p", {}, `First-try score: ${answered.length - missed.length} / ${answered.length} answered (${checks.length} in the episode).`));
     if (missed.length) {
       const secs = [...new Set(missed.map((c) => sectionOf(c)).filter(Boolean))];
-      host.append(h("p", {}, "Worth re-reading before the exercises:"),
+      host.append(h("p", {}, "Worth another look:"),
         h("ul", {}, secs.map((s) => h("li", {}, h("a", { href: "#" + s.id }, s.textContent)))));
     } else if (answered.length === checks.length) {
-      host.append(h("p", {}, "Every check right on the first try. Go straight to the stretch exercises."));
+      host.append(h("p", {}, "Every check right on the first try."));
     }
     host.append(h("button", { class: "btn", onclick: () => { for (const k in results) delete results[k]; store.set(key, results); location.reload(); } }, "Reset my answers"));
   }
@@ -80,6 +154,9 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(".check").forEach(wire);
+    document.querySelectorAll(".predict").forEach(wirePredict);
+    paintEpisode();
+    if (window.SWEProgress) window.SWEProgress.watch(paintEpisode);
     // Restore earlier answers as a light hint (doesn't reveal which option was right).
     renderReview();
     progressBar();

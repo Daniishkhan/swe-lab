@@ -1,65 +1,132 @@
-# swe-lab: how to work in this repo
+# Kestrel (swe-lab): how to work in this repo
 
-A focused, burnout-proof local study lab for **Big Tech Senior SWE interviews in Python** — anchored to the **Google L5 gold standard** (with direct transferability to Meta, Amazon, Stripe, Uber, and EU/UAE relocation hubs). Zero AI/LLM/GPU fluff; zero textbook-from-scratch container classes.
+Kestrel is a serial novel that teaches computer science and engineering in Go.
+The reader plays the only software person on a Mars base and rebuilds its
+software one sol at a time. The goal behind the story is the working knowledge
+of a staff-level engineer and the fluency to show it in interviews at large
+companies: Go, data structures and algorithms, how the machine really runs
+code, concurrency, networking, storage, distributed systems, system design,
+and leading other engineers.
 
-Danish reads chapters, runs Socratic `teach` sessions, and writes every exercise solution. The AI assistant writes high-ROI chapters, teaches, coaches without giving away solutions, and runs strict timed mock interviews. Plain HTML/CSS/JS, opened straight from disk (`file://`), no build step except `tools/build.py`.
+Danish is the reader: a senior engineer, new to Go, who writes every line of
+every solution. Claude is the author and instructor: it writes one episode
+ahead, teaches, coaches without solving, and runs story-free mock interviews.
 
-## How we teach (every chapter, every explanation)
+Plain HTML, CSS and JS opened straight from disk (`file://`), a Go module the
+reader fills in, and a few small Python tools. No build step except
+`tools/build.py`.
 
-Danish learns through **"why should I care?"**, **visual intuition**, **everyday analogies**, and **first principles**. Break each topic down and rebuild it from scratch, intuition before formalism:
+## The contract (full version in `story/bible.md`)
 
-1. **Start from "why should I care?" (pain + payoff):** open with a concrete problem with real numbers *and* a quick preview of the superpower this unlocks in real software and interviews — never a definition, formula, or Big-O wall. Keep titles, intros, and learning outcomes in plain English (zero unintroduced jargon).
-2. **One running physical analogy:** pick a single everyday mental model (coat-check room, playing cards, line at a counter, filing cabinet) and carry it through the whole rebuild, mapping every mechanism onto it — and explicitly stating where the analogy breaks.
-3. **Rebuild one question at a time:** break the idea down to facts a smart high schooler already trusts (counting, halving, waiting in line, distance and time), then rebuild via `Question → Naive attempt → Break → Fix`. Frame headings and openers as questions or tension, never dry textbook thesis statements.
-4. **Picture first, simple numbers next, jargon last, code last:** every idea gets a visual or physical picture *before* formulas, symbols, Big-O, or code. Start with numbers small enough to trace in your head; explain the plain-English idea before naming the CS term (e.g., "crowdedness" before "load factor α").
-5. **Protect the first-pass core path:** keep a chapter focused on **one core mental model** (~2,000–3,500 visible words, ~12–20 minutes). Put secondary architectures, heavy math/proofs, language internals, and production edge cases in collapsed `details.aside.deeper` boxes — never blocking first-pass intuition.
-6. **Check intuition, not trivia:** check by explaining back or predicting what breaks when one condition changes — never "does that make sense?" and never detached math/probability trivia.
+1. **Need before tool.** A scene opens with a job on the base. The Go and the
+   computer science arrive when that job needs them, and no earlier.
+2. **Every scene ends in the reader producing something**: a typed prediction,
+   or code that tests judge. There is no exercise section anywhere.
+3. **Jargon last, but always.** Plain idea first; the real name and its cost
+   before the scene ends.
+4. **Taught once, then it returns unannounced**, at least twice, inside other
+   jobs.
+5. **Traps are named incidents that happen in the story**, not warning boxes.
+6. **The reader's old code becomes the brute force** when the world scales.
+7. **Then without the story.** Every episode ends with bare, timed prompts;
+   every season ends with full mock interviews that never mention Mars.
+8. **The story fades** as the seasons pass and the reader needs less scaffolding.
 
-Write in a warm, direct mentor voice (never dry textbook prose). Short sentences, every term defined the first time, the most words on the hardest ideas.
+## How we explain (inside every scene, and in chat)
 
-## Chapter authoring policy (avoid the textbook trap)
+Danish learns through "why should I care?", pictures, everyday analogies and
+first principles:
 
-Never block studying or timed drills on authoring HTML: only expand outlines into full visual book chapters when bespoke visuals genuinely accelerate mastery (`01.06` Tries, `01.07` Union-Find, `01.08` LRU/TTL Cache, `01.09` Intervals, `02.03` Binary Search, `02.04` Sliding Window, `02.05` Graphs, `02.07` Dynamic Programming, `02.08` Shortest Paths, `02.15` Consistent Hashing, `03.02` Locks & Races, `05.04` Raft Consensus). For all other topics, learn via interactive `teach` sessions, exercises, and timed 45-minute design worksheets.
+- Start from the pain, with real numbers. In an episode the pain is the job.
+- Picture first, small numbers next, plain words, then the real name, code last.
+- Rebuild one question at a time: question, naive attempt, where it breaks,
+  the fix. In a series, the naive attempt is often the reader's own earlier code.
+- Check understanding by having the reader predict or produce, never by asking
+  whether it made sense.
+- Warm, direct mentor voice. Short sentences. Every term defined the first
+  time. Never "simply", "obviously" or "trivially".
 
 ## Hard rules
 
-1. **Never write exercise solutions,** not in the repo and not in chat. Stubs `raise NotImplementedError`. To verify tests, put reference solutions in a scratch folder outside the repo, run `tools/check_exercise.py`, then delete them. Pen-and-paper warm-up answers in a collapsed aside are fine.
-2. **Every chapter is a book chapter.** Spec: `templates/README.md`. Reference: `sections/01-data-structures/concepts/hash-maps.html`.
-3. **No external dependencies in pages.** No CDNs, frameworks or `fetch()`; everything works offline from `file://`. Use `assets/viz.js`.
-4. **No hard-coded colors.** Use the theme tokens from the top of `assets/style.css` (`var(--accent)`, `--ok`, `--warn`, `--bad`, `--accent-2`, `--brand`, `--on-accent`…) so all four themes work: Ayu Dark, Ayu Mirage, Gruvbox Dark Hard and Ayu Light. Fonts are bundled in `assets/fonts/`: use `var(--read)` for prose, `var(--ui)`, `var(--mono)`. `shell.js` colors Python code blocks; give any other `<pre>` `class="diagram"` or `class="plain"`.
-5. **Exercise module names are unique repo-wide** (pytest imports them by bare name; there are no `__init__.py` files).
-6. After adding, removing, or renaming a page or exercise, run `python3 tools/build.py` (or `uv run --with pytest python3 tools/build.py`) and commit the regenerated `assets/curriculum.js`.
-7. **Keep the prerequisite order.** The `track` in `curriculum.json` is the learning order. A topic's `requires` lists what it builds on, and every one must come earlier in the track; `tools/build.py` fails if not. A new chapter's `requires` matches its "How to read this" line.
+1. **Never write a solution to a checkpoint**, not in the repo and not in
+   chat. Stubs `panic("not started")`. To prove tests, put a reference solution
+   and one wrong variant per trap in a scratch folder outside the repo, run
+   `tools/check_episode.py`, then delete them.
+2. **`kestrel/` is the reader's code.** Read it; never edit a function the
+   reader has written. Claude owns the tests, `kestrel/judge/`, the stubs of
+   new episodes, and the `kestrel/cmd/` finales.
+3. **Read `story/bible.md` before writing or changing an episode**, and update
+   its ledgers and `story/log.md` afterwards. They are the series' only memory
+   between sessions.
+4. **One episode ahead, no more.** Before writing the next, read
+   `python3 tools/play.py --report`: how the last one went decides what the
+   next one does.
+5. **Nothing is used before it is taught.** Each checkpoint lists what it
+   `teaches` and `uses`; `tools/build.py` fails otherwise.
+6. **Go only, standard library only.** Nothing can be downloaded on Mars.
+   Pages work offline from `file://`: no CDNs, frameworks or `fetch()`; visuals
+   use `assets/viz.js`.
+7. **No hard-coded colours.** Use the theme tokens at the top of
+   `assets/style.css` so all four themes work (Ayu Dark, Ayu Mirage, Gruvbox
+   Dark Hard, Ayu Light). Fonts are bundled: `var(--read)`, `var(--ui)`,
+   `var(--mono)`. `shell.js` colours Go in `pre > code`; give any other `<pre>`
+   `class="plain"` or `class="diagram"`.
+8. After adding or changing an episode, run `python3 tools/build.py` and commit
+   the regenerated `assets/story.js`.
+9. **Mock interviews and story-free rounds never get a story.**
 
 ## Skills (`.claude/skills/`)
 
 | When | Skill |
 |---|---|
-| Danish wants to understand a topic, or be quizzed on one | `teach` |
-| Danish is stuck on an exercise, or wants a solution reviewed | `coach` |
+| Danish asks for the next episode, or a change to one | `write-episode` → `visuals-and-layout` → `review-episode`, repeating the review until it comes back clean |
+| Danish wants to understand an idea, or be quizzed on one | `teach` |
+| Danish is stuck on a checkpoint, hits a compiler error, or wants code reviewed | `coach` |
 | A practice interview | `mock-interview` |
-| Writing or rewriting a chapter | `write-chapter` → `visuals-and-layout` → `review-chapter`, repeating the review until it comes back clean |
 
 ## Commands
 
 ```bash
-uv run --with pytest pytest -k <name>                       # one exercise's tests (no venv needed)
-uv run --with pytest python3 tools/build.py --run-tests     # rebuild assets/curriculum.js + test badges
-python3 tools/new.py concept 03.01 slug "Title"             # also: exercise, case, story, lld, deepdive
-uv run --with pytest python3 tools/check_exercise.py <name> --pass ref.py --fail slow.py
-node tools/check_page.js <page.html> [--shots DIR]          # console errors, offline, 390px scroll, markup
+make play                          # the judge: the current episode, re-run on every save
+make hint                          # one more hint for the current checkpoint
+make status                        # every episode and how far the reader is
+make report                        # minutes, runs and hints per checkpoint
+make run                           # serve the site at http://localhost:8000
+python3 tools/build.py             # regenerate assets/story.js; check the story hangs together
+python3 tools/new.py episode s1e02 sol2 "Sol 2 · Roll Call"
+python3 tools/check_episode.py sol2 --pass ref.go --fail wrong1.go --fail wrong2.go
+python3 tools/play.py s1e02 --once --root <copy of repo>   # dry-run an episode against a reference
+node tools/check_page.js episodes/s1e02.html [--shots DIR] # needs Playwright
+cd kestrel && go vet ./... && gofmt -l .
 ```
+
+Go is pinned in `.tool-versions` (mise). The tools need only Python 3.
 
 ## Layout
 
-- `curriculum.json`: source of truth for the 10 sections and 10-week track (~1.5–2h/day):
-  - **Phase 0 (7 days):** front-loaded Python fluency warm-up (`py_foundations`, `py_traps`, `py_idioms`, `py_internals`, `py_toolkit`), bare-editor coding playbook, and 60-sec intro + flagship system baseline.
-  - **Weeks 1–5 (Technical-Screen Ready):** core DSA patterns (hash, linear/monotonic, sliding window, intervals, trees/BST, heaps, binary search, graphs/Dijkstra/DSU/tries, DP/backtracking/greedy, LRU/TTL caches), Python concurrency (`bounded_queue`, `single_flight_cache`, `concurrent_crawler`), `token_bucket`, and `consistent_hash`. Start applying to target relocation roles at the end of Week 5.
-  - **Weeks 6–10 (Onsite Mastery & Capstones):** system design foundations, storage/databases, distributed systems (Google L5 leveling bar), **Capstone 1 (`in_memory_kv_tx`)**, **Capstone 2 (`mini_scheduler`)**, 10 core 45-min design cases, and Week 10 full-loop onsite rehearsal.
-  - **Parallel Behavioral Track (`parallel: true`, ~1h/Sunday):** 6–8 STAR stories, Google G&L hypotheticals, Hiring Manager prep, and Senior Behavioral mock.
-  - **Pickable Onsite Packs (`pick: true`):** `Google L5` and `Consumer Scale`.
-- `sections/NN-slug/concepts/*.html`: chapters and outlines, each with `<meta name="topic" content="NN.MM">`.
-- `sections/NN-slug/exercises/name.py` + `test_name.py`: 33 stubs and work-measuring pytest suites. Every stub docstring has a `Topic: NN.MM` line.
-- `sections/15-interview-formats/mock-log.md`: one row per mock interview.
-- `assets/`: `style.css`, `shell.js`, `book.js`, `viz.js`, `app.js`, `curriculum.js` (generated).
-- `templates/`: page and exercise skeletons, worksheets, and the style guide.
+- `story/bible.md`: the contract, world rules, cast, season plan, and the
+  ledgers (established facts, the reader's code so far, incidents, open
+  threads).
+- `story/syllabus.json`: six seasons and every idea the story must teach, with
+  story-free `drills` and each season's interview `gates`.
+- `story/log.md`: one entry per episode: how it was checked, how it went for
+  the reader, what it owes the next one.
+- `episodes/<id>.html` + `episodes/<id>.json`: an episode's page and its
+  checkpoints (tests they own, ideas taught and used, incidents, hints, boss
+  round). Reference: `s1e01`.
+- `kestrel/`: one Go module. `kestrel/<pkg>/<pkg>.go` is the reader's file,
+  `<pkg>_test.go` the judge's tests, `kestrel/cmd/<pkg>/` the finale program,
+  `kestrel/judge/` shared test helpers.
+- `assets/`: `style.css`, `shell.js` (top bar, story sidebar, search, live
+  progress), `book.js` (predictions, checks, checkpoints), `viz.js`, `home.js`,
+  `practice.js`, `story.js` (generated), `progress.js` (written by
+  `tools/play.py` as checkpoints pass).
+- `index.html`: where the reader is, the seasons, the incident log, the gates.
+  `practice.html`: bare editor, timers, mock log, behavioral story bank.
+- `tools/`: `play.py` (the judge beside the editor), `build.py`,
+  `check_episode.py`, `new.py`, `check_page.js`.
+- `templates/`: `README.md` (the episode format), skeletons, and
+  `worksheets/` for design cases and behavioral stories.
+- `worksheets/mock-log.md`: one row per mock interview.
+- `.play-state.json` (git-ignored): when each checkpoint was first seen and
+  cleared, and how many runs and hints it took.

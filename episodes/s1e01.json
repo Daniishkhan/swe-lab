@@ -1,0 +1,195 @@
+{
+ "id": "s1e01",
+ "season": "s1",
+ "sol": 1,
+ "title": "Sol 1 at Kestrel Base",
+ "package": "sol1",
+ "demo": "./cmd/sol1",
+ "brief": [
+  "Kestrel Base, Mars. Twelve crew, eight oxygen tanks, one greenhouse, and a resupply ship that is 400 sols away. Last night a dust storm wiped the base computer. Every automatic check is gone, and the crew is watching the air with clipboards.",
+  "You are the only one who writes software. Bring the seven systems back online, one at a time, before the base goes to sleep tonight. The episode page tells each scene; this window tells you what is still broken."
+ ],
+ "checkpoints": [
+  {
+   "title": "Hab air sensor",
+   "match": "TestAirStatus",
+   "build": "AirStatus(o2 float64, ok bool) string",
+   "read": "#s1",
+   "story": "06:10. The sensor on the hab wall shows a number nobody is reading. Turn it into one word the alarm can act on. A sensor that is unplugged and a sensor that reads zero are very different mornings.",
+   "teaches": [
+    "go.functions",
+    "go.types",
+    "go.branching",
+    "go.zero-values"
+   ],
+   "uses": [],
+   "incidents": [
+    {
+     "name": "The Quiet Alarm",
+     "rule": "Two separate ifs both run, and the second can overwrite the first. When exactly one outcome should win, make it one chain: if / else if / else."
+    },
+    {
+     "name": "The Breach Nobody Saw",
+     "rule": "A number cannot say it is missing: zero is a real value. Carry an ok beside it, and decide 'missing' from the ok alone."
+    }
+   ],
+   "hints": [
+    "Four words can come out. Which of them has nothing to do with the number at all? Deal with that one first.",
+    "Check ok before you compare anything. After that, every branch is comparing a real number, and one if / else if / else chain can pick among the three bands.",
+    "Shape, in words: if ok is false, hand back \"no reading\". Otherwise if o2 is below 19.5, \"low\". Otherwise if it is at most 23.5, \"ok\". Otherwise \"fire risk\". Every branch returns."
+   ]
+  },
+  {
+   "title": "Tank farm",
+   "match": "TestUsableOxygen",
+   "build": "UsableOxygen(tanks []int, floor int) int",
+   "read": "#s2",
+   "story": "06:40. Eight tanks, eight gauges. Commander Okafor wants one number: how much oxygen can the base actually use? A tank under the floor cannot feed the regulator, so it does not count.",
+   "teaches": [
+    "go.slices",
+    "go.loops",
+    "go.constants"
+   ],
+   "uses": [
+    "go.functions",
+    "go.branching"
+   ],
+   "hints": [
+    "Do it by hand for 40, 3, 25 and say out loud what you keep in your head between tanks.",
+    "You need one name that is created before the loop and changed inside it. Which tanks change it, and which leave it alone?",
+    "Shape: start a total at zero. For each level in tanks: if it is under the floor, move on to the next tank; otherwise add it to the total. After the loop, return the total."
+   ]
+  },
+  {
+   "title": "Airlock",
+   "match": "TestVentSteps",
+   "build": "VentSteps(pressure, step int) ([]int, error)",
+   "read": "#s3",
+   "story": "08:00. Two tanks read zero and someone has to go outside. The airlock must let its air out in holds, and the last hold must be zero. The old script's last hold was not.",
+   "teaches": [
+    "go.for",
+    "go.errors"
+   ],
+   "uses": [
+    "go.slices",
+    "go.functions",
+    "go.branching"
+   ],
+   "incidents": [
+    {
+     "name": "The Airlock Note",
+     "rule": "A loop's condition is asked before every turn, so the value that fails it never gets a turn. If the last value matters, trace the final step by hand."
+    }
+   ],
+   "hints": [
+    "Write out by hand what should come back for 100, for 90, and for 0. What is the same about the last item every time?",
+    "A counting loop that runs while the pressure is still above zero gives you every hold except the last one. Zero is the one hold you can always add yourself, after the loop.",
+    "Shape: first, if the pressure is negative or the step is below 1, return nil and an error. Then walk p from pressure downward by step while p is above 0, appending each p. Append one 0 at the end, and return the holds with a nil error. Check what your version gives for 0 and for 20."
+   ]
+  },
+  {
+   "title": "Greenhouse dome",
+   "match": "TestFindLeak",
+   "build": "FindLeak(panels [][]int, limit int) (int, int, bool)",
+   "read": "#s4",
+   "story": "11:30. Frost on the dome means a panel is leaking. The dome is round, so its rows of panels are different lengths. Find the first leaking panel and stop looking the moment you have it.",
+   "teaches": [
+    "go.early-return",
+    "go.multiple-returns"
+   ],
+   "uses": [
+    "go.loops",
+    "go.slices",
+    "go.zero-values"
+   ],
+   "incidents": [
+    {
+     "name": "The Wrong Panel",
+     "rule": "break leaves only the loop it is standing in. To stop a search, put it in a function and return the moment you have the answer."
+    }
+   ],
+   "hints": [
+    "You have the one-row version on the page. What changes when there are rows above and below it?",
+    "Two numbers describe a panel: which row, and where in that row. The inner walk has to use the length of the row it is in, not the length of the first row.",
+    "Shape: for each row number r, for each position c in that row: if that reading is above the limit, return r, c and true at once. If both walks finish, return 0, 0 and false."
+   ]
+  },
+  {
+   "title": "Radio link",
+   "match": "TestParseReading",
+   "build": "ParseReading(text string) (float64, bool)",
+   "read": "#s5",
+   "story": "15:00. Readings from the rover arrive as text through dust static. Some arrive mangled and some never arrive. One bad packet must not take the whole check down, and must never be mistaken for a number.",
+   "teaches": [
+    "go.error-handling",
+    "go.parsing"
+   ],
+   "uses": [
+    "go.zero-values",
+    "go.multiple-returns",
+    "go.errors"
+   ],
+   "incidents": [
+    {
+     "name": "The Zero That Wasn't",
+     "rule": "A function that fails still hands back a value: the zero value. Throw its error away and that zero looks exactly like data. Look at err before you trust what came with it."
+    }
+   ],
+   "hints": [
+    "Run the six log lines through strconv.ParseFloat in your head. Which ones come back with a nil error? What about the first line, with its spaces?",
+    "Two steps: clean the text, then convert it. The conversion hands you a number and an error. What should your function hand back when that error is not nil?",
+    "Shape: trim the spaces off the text. Parse what is left as a float64. If the error is not nil, return 0 and false. Otherwise return the number and true."
+   ]
+  },
+  {
+   "title": "Supply planner",
+   "match": "TestSolsOfAir",
+   "build": "SolsOfAir(oxygen, burn, regrow, horizon int) int",
+   "read": "#s6",
+   "story": "19:00. The question everyone has been avoiding: does the air last until the ship lands? Count it out sol by sol. Careful with the good news: a greenhouse that keeps up with the crew gives a loop no reason to stop.",
+   "teaches": [
+    "go.while"
+   ],
+   "uses": [
+    "go.branching",
+    "go.functions"
+   ],
+   "incidents": [
+    {
+     "name": "The Good-News Loop",
+     "rule": "Before you run a loop that repeats on a condition, put a finger on the line that guarantees it ends. If nothing does, give it a second exit."
+    }
+   ],
+   "hints": [
+    "Walk 30 kg, burn 10, regrow 4 on paper. What do you check before each sol, and which two things change during it?",
+    "Your loop needs two reasons to keep going, both true at once: there is enough oxygen to start a sol, and the count has not reached the horizon.",
+    "Shape: count from zero. While oxygen is at least burn and the count is below horizon: take away burn, add regrow, add one to the count. Return the count."
+   ]
+  },
+  {
+   "title": "The morning check",
+   "match": "TestMorningCheck",
+   "build": "MorningCheck(radioText string, tanks []int, burn, regrow int) (string, int, int)",
+   "read": "#s7",
+   "story": "Lights out. Wire the pieces together so that tomorrow at 06:10 the base checks itself and nobody holds a clipboard.",
+   "teaches": [
+    "go.compose"
+   ],
+   "uses": [
+    "go.multiple-returns",
+    "go.constants",
+    "go.zero-values"
+   ],
+   "hints": [
+    "Look at the pipeline picture. Each box is a function you already wrote. Which box's answers feed which?",
+    "Three answers go back. One function gives you a reading and an ok, and another takes exactly those two. The usable total is both an answer and the planner's input.",
+    "Shape: parse the radio text into a reading and an ok. Turn those into a status. Total the usable oxygen with RegulatorFloor. Ask how many sols that total gives with this burn and regrow, up to Horizon. Return all three."
+   ]
+  }
+ ],
+ "boss": [
+  "8 minutes, blank editor in the practice hub, no compiler. Write two functions: one returns (row, col, found) for the first value above a limit in a grid whose rows have different lengths; one returns the countdown from n to 0 in steps of k, always ending on 0. Trace each by hand on its smallest input.",
+  "Change one condition: the rover's firmware starts sending the text NaN when its sensor fails. strconv.ParseFloat accepts that text with a nil error, and every comparison with NaN is false. Walk NaN through your ParseReading and AirStatus. Which word comes out, and what would you change?",
+  "Tomorrow, cold: rewrite SolsOfAir in an empty file in under 3 minutes, then say out loud what guarantees the loop ends."
+ ]
+}

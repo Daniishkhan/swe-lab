@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="episode" content="{{ID}}">
+  <title>{{TITLE}}</title>
+  <script>try { document.documentElement.dataset.theme = JSON.parse(localStorage.getItem("swe-prep:theme")) || "dark"; } catch (e) {}</script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/story.js"></script>
+  <script src="../assets/progress.js"></script>
+  <script src="../assets/viz.js"></script>
+  <script src="../assets/shell.js"></script>
+  <script src="../assets/book.js"></script>
+</head>
+<body data-root=".." data-page="episode" data-episode="{{ID}}">
+<main class="content book">
+
+<header class="chapter-head">
+  <div class="eyebrow">Season {{SEASON_NO}} · {{SEASON_TITLE}} · Episode {{EP_NO}}</div>
+  <h1>{{TITLE}}</h1>
+  <div class="meta"><span>about 75 minutes, most of it typing</span><span>N systems to build</span><span>N predictions</span></div>
+</header>
+
+<p class="stamp">Sol N · HH:MM · Where</p>
+
+<p>Cold open, under 150 words, in the world. What broke, who is at risk, the deadline, with real numbers. No learning outcomes and no code.</p>
+
+<div class="mission">
+  <div class="check-label">Kestrel Base · systems</div>
+  <div class="sysboard">
+    <a class="sys" href="#s1" data-cp-light="1"><span class="sys-num">1</span><b>The system</b><span class="sys-q">The story's question?</span><span class="sys-state">offline</span></a>
+  </div>
+  <p class="small muted" data-cp-count></p>
+  <p>Your editor has <a href="../kestrel/{{PKG}}/{{PKG}}.go">kestrel/{{PKG}}/{{PKG}}.go</a> open, and a terminal is running:</p>
+<pre class="plain"><code>make play</code></pre>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s1"><span class="sec-num">1</span>The story's question?</h2>
+<p class="stamp">Sol N · HH:MM · Where</p>
+
+<p><b>Situation.</b> The job, its actual data, and what goes wrong if nobody does it.</p>
+
+<div class="predict" id="predict-slug" data-answer="42">
+  <p class="q">By hand first: the story's question on numbers small enough to do in your head.</p>
+  <div class="fb right"><p>Why it is right, and what your head just did.</p></div>
+  <div class="fb wrong"><p>The same idea from a different angle.</p></div>
+</div>
+
+<p><b>The tool: plain words for it.</b> Picture first. Then the Go, taught on a neighbouring job in the same world, so this example is never the checkpoint's answer:</p>
+
+<pre><code>// 5 to 15 lines of Go, with a comment on each line that matters</code></pre>
+
+<div class="keyidea">The rule in two sentences, with the real name for the idea.</div>
+
+<div class="checkpoint" data-cp="1">
+  <p>Write <code>Function(args) result</code>: what goes in, what comes out, and the edge that bites.</p>
+</div>
+
+<p><b>Consequence.</b> What the thing you just built changes, and the question it raises next.</p>
+
+<!-- ============================================================ -->
+<h2 id="summary"><span class="sec-num">✓</span>Debrief: what you just used</h2>
+
+<div class="table-wrap"><table>
+  <thead><tr><th>What the base needed</th><th>What it is called</th><th>The trap</th></tr></thead>
+  <tbody>
+    <tr><td></td><td></td><td></td></tr>
+  </tbody>
+</table></div>
+
+<div class="review" id="review"></div>
+
+<!-- ============================================================ -->
+<h2 id="boss"><span class="sec-num">★</span>Now without the story</h2>
+
+<ol>
+  <li><b>Timed, from memory.</b> The bare version of today's hardest move, in the <a href="../practice.html">practice hub</a>, with no compiler.</li>
+  <li><b>Change one condition.</b> What breaks, where, and what would you change?</li>
+</ol>
+
+<nav class="chapter-nav">
+  <a href="../index.html"><small>← Back to</small>The story so far</a>
+  <a class="next" href="../index.html"><small>Next →</small>The story so far</a>
+</nav>
+
+</main>
+<script>
+(function () {
+  /* one IIFE per figure */
+})();
+</script>
+</body>
+</html>

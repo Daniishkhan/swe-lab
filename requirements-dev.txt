@@ -1,2 +1,0 @@
-pytest>=8.0
-hypothesis>=6.100   # property-based testing (optional, used later in chapter 10)

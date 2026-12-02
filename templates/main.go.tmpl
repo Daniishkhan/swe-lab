@@ -1,0 +1,17 @@
+// Command {{PKG}} runs the finale of {{TITLE}} with the code in package {{PKG}}.
+//
+// `make play` runs it once every checkpoint is green. You can also run it
+// yourself from the kestrel folder:
+//
+//	go run ./cmd/{{PKG}}
+package main
+
+import (
+	"fmt"
+
+	"kestrel/{{PKG}}"
+)
+
+func main() {
+	fmt.Println("The story's ending, computed by the reader's code:", {{PKG}}.Thing(2))
+}

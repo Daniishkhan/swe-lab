@@ -1,193 +1,141 @@
 #!/usr/bin/env python3
 """
-Regenerate assets/curriculum.js, the data file every HTML page reads.
+Regenerate assets/story.js, the data file every page reads, and check that the
+story still hangs together.
 
 It combines:
-  - curriculum.json                     the topic list (source of truth)
-  - sections/*/concepts/*.html          concept pages (via <meta name="topic">)
-  - sections/*/exercises/*.py           exercises (via the "Topic: XX.YY" docstring line)
-  - .test-results.json (optional)       pass/fail counts, written by --run-tests
+  story/syllabus.json      the seasons and every concept the story must teach
+  episodes/<id>.json       an episode's checkpoints: what each teaches and uses,
+                           its named incidents, its hints
+  episodes/<id>.html       the episode's page
+  kestrel/<package>/       the reader's Go package and its tests
 
-Usage:
-  python tools/build.py               # rebuild data only
-  python tools/build.py --run-tests   # also run pytest and record results per exercise
+It fails (exit 1) when:
+  - an episode has no page, names an unknown season, or its package is missing
+  - a checkpoint has no "your move" block on the page, or the page has one too many
+  - a test belongs to no checkpoint, or a checkpoint matches no test
+  - a checkpoint teaches or uses a concept the syllabus does not list
+  - a checkpoint uses a concept that no earlier checkpoint has taught
+
+and it reports, without failing, which taught concepts are still owed a
+callback: every tool should come back at least twice, unannounced, after the
+scene that taught it.
+
+Usage:  python3 tools/build.py
 """
 from __future__ import annotations
 
-import datetime as dt
-import html
 import json
 import re
-import subprocess
 import sys
-import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RESULTS = ROOT / ".test-results.json"
-
-META_TOPIC = re.compile(r'<meta\s+name="topic"\s+content="([^"]+)"', re.I)
-META_STATUS = re.compile(r'<meta\s+name="status"\s+content="([^"]+)"', re.I)
-TITLE = re.compile(r"<title>(.*?)</title>", re.I | re.S)
-EX_TOPIC = re.compile(r"^Topic:\s*([\d.]+)(.*)$", re.M)
-TOPIC_ID = re.compile(r"\b\d{2}\.\d{2}\b")
+TEST_FUNC = re.compile(r"^func (Test\w+)\(", re.M)
 
 
-def scan_concepts(section_dir: Path) -> list[dict]:
-    out = []
-    for f in sorted((section_dir / "concepts").glob("*.html")):
-        text = f.read_text(encoding="utf-8")
-        m = META_TOPIC.search(text)
-        if not m:
+def main() -> int:
+    syllabus = json.loads((ROOT / "story" / "syllabus.json").read_text(encoding="utf-8"))
+    seasons = {s["id"]: s for s in syllabus["seasons"]}
+    concepts = {c["id"]: dict(c, season=s["id"]) for s in syllabus["seasons"] for c in s["concepts"]}
+    errors, warnings = [], []
+
+    episodes = []
+    taught: dict[str, tuple[str, int]] = {}  # concept -> (episode, checkpoint) that taught it
+    uses: dict[str, int] = {}                # concept -> later uses
+    per_season: dict[str, int] = {}
+    for f in sorted((ROOT / "episodes").glob("*.json")):
+        ep = json.loads(f.read_text(encoding="utf-8"))
+        eid = ep.get("id", f.stem)
+        if eid != f.stem:
+            errors.append(f"{f.name}: id is {eid!r}, expected {f.stem!r}")
+        page = f.with_suffix(".html")
+        html = page.read_text(encoding="utf-8") if page.exists() else ""
+        if not html:
+            errors.append(f"{eid}: no page {page.name}")
+        elif f'name="episode" content="{eid}"' not in html:
+            errors.append(f'{eid}: {page.name} lacks <meta name="episode" content="{eid}">')
+        if ep.get("season") not in seasons:
+            errors.append(f"{eid}: unknown season {ep.get('season')!r}")
             continue
-        t = TITLE.search(text)
-        st = META_STATUS.search(text)
-        status = st.group(1).strip().lower() if st else "complete"
-        out.append({
-            "file": f.name,
-            "topic": m.group(1),
-            "title": html.unescape(t.group(1).strip()) if t else f.stem,
-            "status": status,
+        per_season[ep["season"]] = per_season.get(ep["season"], 0) + 1
+
+        cps = ep.get("checkpoints", [])
+        on_page = sorted({int(n) for n in re.findall(r'class="checkpoint" data-cp="(\d+)"', html)})
+        if html and on_page != list(range(1, len(cps) + 1)):
+            errors.append(f"{eid}: page has 'your move' blocks {on_page}, the episode has checkpoints 1..{len(cps)}")
+
+        pkg = ROOT / "kestrel" / ep.get("package", "")
+        tests = []
+        if not ep.get("package") or not (pkg / f"{ep['package']}.go").exists():
+            errors.append(f"{eid}: no kestrel/{ep.get('package')}/{ep.get('package')}.go")
+        else:
+            for tf in sorted(pkg.glob("*_test.go")):
+                tests += TEST_FUNC.findall(tf.read_text(encoding="utf-8"))
+        claimed = set()
+        for i, cp in enumerate(cps, 1):
+            pats = cp.get("match", [])
+            pats = [pats] if isinstance(pats, str) else pats
+            mine = [t for t in tests if t not in claimed and any(p in t for p in pats)]
+            claimed.update(mine)
+            if tests and not mine:
+                errors.append(f"{eid} checkpoint {i} ({cp.get('title')}): no test matches {pats}")
+            for cid in cp.get("teaches", []):
+                if cid not in concepts:
+                    errors.append(f"{eid} checkpoint {i}: teaches unknown concept {cid}")
+                elif cid in taught:
+                    warnings.append(f"{eid} checkpoint {i}: {cid} was already taught in {taught[cid][0]}")
+                else:
+                    taught[cid] = (eid, i)
+            for cid in cp.get("uses", []):
+                if cid not in concepts:
+                    errors.append(f"{eid} checkpoint {i}: uses unknown concept {cid}")
+                elif cid not in taught:
+                    errors.append(f"{eid} checkpoint {i}: uses {cid} before any checkpoint has taught it")
+                elif cid not in cp.get("teaches", []):
+                    uses[cid] = uses.get(cid, 0) + 1
+        for t in tests:
+            if t not in claimed:
+                errors.append(f"{eid}: test {t} belongs to no checkpoint")
+
+        episodes.append({
+            "id": eid, "season": ep["season"], "no": per_season[ep["season"]], "sol": ep.get("sol"),
+            "title": ep.get("title", eid), "file": f"episodes/{page.name}", "package": ep.get("package"),
+            "checkpoints": [{"title": cp.get("title", ""), "build": cp.get("build", ""), "anchor": cp.get("read", ""),
+                             "incidents": cp.get("incidents", [])} for cp in cps],
         })
-    return out
 
-
-def scan_exercises(section_dir: Path, results: dict) -> list[dict]:
-    out = []
-    for f in sorted((section_dir / "exercises").glob("*.py")):
-        if f.name.startswith(("test_", "_")) or f.name == "conftest.py":
-            continue
-        text = f.read_text(encoding="utf-8")
-        m = EX_TOPIC.search(text)
-        topics = [m.group(1)] + TOPIC_ID.findall(m.group(2)) if m else []
-        doc_title = text.split('"""')[1].strip().splitlines()[0] if text.startswith('"""') else f.stem
-        out.append({"file": f.name, "module": f.stem, "title": doc_title, "topics": topics,
-                    "result": results.get(f.stem)})
-    return out
-
-
-def run_tests() -> dict:
-    xml_path = ROOT / ".pytest-report.xml"
-    subprocess.run([sys.executable, "-m", "pytest", "-q", "--no-header", "-p", "no:cacheprovider",
-                    f"--junitxml={xml_path}"], cwd=ROOT)
-    results: dict[str, dict] = {}
-    if xml_path.exists():
-        for case in ET.parse(xml_path).getroot().iter("testcase"):
-            mod = case.get("classname", "").split(".")[-1]  # test_hash_map
-            name = mod[5:] if mod.startswith("test_") else mod
-            r = results.setdefault(name, {"passed": 0, "total": 0})
-            r["total"] += 1
-            if not any(child.tag in ("failure", "error", "skipped") for child in case):
-                r["passed"] += 1
-        xml_path.unlink()
-    RESULTS.write_text(json.dumps(results, indent=2))
-    return results
-
-
-def check_track(data: dict) -> list[str]:
-    """The track is the learning order. Nothing may come before what it builds on.
-
-    - every step and milestone names a real topic, and no topic appears twice
-    - each step's `requires` all come earlier in the track (a "pick" stage, such
-      as a company pack, may also use anything from the main stages)
-    - a required step never depends on an optional one
-    """
-    topics = {t["id"]: t for s in data["sections"] for t in s["topics"]}
-    errors = [f"{tid} requires unknown topic {r}" for tid, t in topics.items() for r in t.get("requires", []) if r not in topics]
-    stages = data["track"]["stages"]
-    seen_ids, main, placed = set(), {}, {}
-    for st in stages:
-        for key in ("id",):
-            if st[key] in seen_ids:
-                errors.append(f"duplicate stage or milestone id {st[key]}")
-            seen_ids.add(st[key])
-        if st.get("milestone"):
-            mid, fmt = st["milestone"]["id"], st["milestone"].get("format")
-            if mid in seen_ids:
-                errors.append(f"duplicate stage or milestone id {mid}")
-            seen_ids.add(mid)
-            if fmt and fmt not in topics:
-                errors.append(f"milestone {mid} names unknown format {fmt}")
-    final = {step["topic"]: st["id"] for st in stages for step in st["steps"]}
-    phase = 0  # 0 = main, 1 = parallel, 2 = pick
-    for st in stages:
-        st_phase = 2 if st.get("pick") else (1 if st.get("parallel") else 0)
-        if st_phase < phase:
-            errors.append(f"stage {st['id']} is out of order; main stages come first, then parallel, then pick stages")
-        phase = st_phase
-        local = {}  # what this parallel or pick stage has placed so far
-        for step in st["steps"]:
-            tid = step["topic"]
-            if tid not in topics:
-                errors.append(f"{st['id']}: unknown topic {tid}")
-                continue
-            if tid in placed:
-                errors.append(f"{tid} appears twice in the track ({placed[tid]} and {st['id']})")
-            for r in topics[tid].get("requires", []):
-                before = main.get(r) if r in main else local.get(r)
-                if before is None:
-                    where = final.get(r)
-                    errors.append(f"{tid} ({st['id']}) requires {r}, which "
-                                  + (f"comes later ({where})" if where else "is not in the track before it"))
-                elif before == "optional" and not step.get("optional"):
-                    errors.append(f"{tid} ({st['id']}) is required but builds on optional step {r}")
-            kind = "optional" if step.get("optional") else "required"
-            placed[tid] = st["id"]
-            (local if (st.get("pick") or st.get("parallel")) else main)[tid] = kind
-    return errors
-
-
-HOW_TO_READ = re.compile(r"How to read this(.*?)</p>", re.S)
-HREF = re.compile(r'href="([^"#]+\.html)')
-
-
-def check_requires_against_pages(data: dict) -> list[str]:
-    """Warn when a chapter's "How to read this" line names a chapter its `requires` leaves out."""
-    by_file = {}
-    for sec in data["sections"]:
-        for c in sec["concepts"]:
-            by_file[(sec["slug"], c["file"])] = c["topic"]
-    topics = {t["id"]: t for s in data["sections"] for t in s["topics"]}
-    warnings = []
-    for sec in data["sections"]:
-        for c in sec["concepts"]:
-            text = (ROOT / "sections" / sec["slug"] / "concepts" / c["file"]).read_text(encoding="utf-8")
-            m = HOW_TO_READ.search(text)
-            if not m:
-                continue
-            for href in HREF.findall(m.group(1)):
-                parts = href.split("/")
-                slug = parts[-3] if len(parts) >= 3 else sec["slug"]
-                named = by_file.get((slug, parts[-1]))
-                if named and named != c["topic"] and named not in topics[c["topic"]].get("requires", []):
-                    warnings.append(f"{c['topic']} {c['file']}: 'How to read this' names {named}, missing from its requires")
-    return warnings
-
-
-def main() -> None:
-    results = run_tests() if "--run-tests" in sys.argv else (
-        json.loads(RESULTS.read_text()) if RESULTS.exists() else {})
-    data = json.loads((ROOT / "curriculum.json").read_text(encoding="utf-8"))
-    for idx, sec in enumerate(data["sections"], start=1):
-        sec["num"] = f"{idx:02d}"
-        d = ROOT / "sections" / sec["slug"]
-        sec["concepts"] = scan_concepts(d)
-        sec["exercises"] = scan_exercises(d, results)
-    for w in check_requires_against_pages(data):
+    out = {
+        "title": syllabus["title"], "premise": syllabus["premise"],
+        "seasons": [{"id": s["id"], "no": k, "title": s["title"], "sols": s["sols"], "language": s["language"],
+                     "world": s["world"], "forces": s["forces"], "gates": s.get("gates", []),
+                     "concepts": len(s["concepts"]),
+                     "taught": sum(1 for c in s["concepts"] if c["id"] in taught)}
+                    for k, s in enumerate(syllabus["seasons"], 1)],
+        "episodes": episodes,
+        "concepts": [{"id": cid, "name": concepts[cid]["name"], "detail": concepts[cid]["detail"], "episode": e, "cp": i}
+                     for cid, (e, i) in taught.items()],
+    }
+    for w in warnings:
         print("warning:", w)
-    errors = check_track(data)
     if errors:
-        print("The track in curriculum.json breaks the prerequisite order:", *errors, sep="\n  ")
-        sys.exit(1)
-    data["generated"] = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
-    js = "// Generated by tools/build.py. Do not edit; edit curriculum.json instead.\n"
-    js += "window.CURRICULUM = " + json.dumps(data, indent=1, ensure_ascii=False) + ";\n"
-    (ROOT / "assets" / "curriculum.js").write_text(js, encoding="utf-8")
-    n_c = sum(1 for s in data["sections"] for c in s["concepts"] if c.get("status") != "outline")
-    n_o = sum(1 for s in data["sections"] for c in s["concepts"] if c.get("status") == "outline")
-    n_e = sum(len(s["exercises"]) for s in data["sections"])
-    print(f"assets/curriculum.js: {len(data['sections'])} sections, {n_c} chapters, {n_o} outlines, {n_e} exercises")
+        print("The story does not hang together:", *errors, sep="\n  ")
+        return 1
+    js = "// Generated by tools/build.py from story/syllabus.json and episodes/*.json. Do not edit.\n"
+    js += "window.STORY = " + json.dumps(out, indent=1, ensure_ascii=False) + ";\n"
+    (ROOT / "assets" / "story.js").write_text(js, encoding="utf-8")
+
+    progress = ROOT / "assets" / "progress.js"
+    if not progress.exists():
+        progress.write_text("// Written by tools/play.py as checkpoints pass. The pages read it to light up tiles.\nwindow.PROGRESS = {};\n")
+
+    print(f"assets/story.js: {len(out['seasons'])} seasons, {len(episodes)} episode{'s' if len(episodes) != 1 else ''}, "
+          f"{len(taught)} of {len(concepts)} concepts taught")
+    owed = [f"{cid} ({uses.get(cid, 0)}/2)" for cid in taught if uses.get(cid, 0) < 2]
+    if owed:
+        print("callbacks owed (a taught tool should return twice, unannounced): " + ", ".join(owed))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

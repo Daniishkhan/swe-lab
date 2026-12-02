@@ -1,12 +1,12 @@
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.hypothesis/
-.venv/
-venv/
 .DS_Store
 .idea/
 .vscode/
 node_modules/
-.pytest-report.xml
-.test-results.json
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# When you first saw and cleared each checkpoint, and how many runs and hints it
+# took. Local to this machine; the next episode is written with it in hand.
+.play-state.json

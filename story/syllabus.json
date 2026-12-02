@@ -1,0 +1,1565 @@
+{
+ "title": "Kestrel",
+ "premise": "A serial novel that teaches computer science and engineering by making you rebuild a Mars base's software in Go, one sol at a time.",
+ "note": "The map of everything the story must eventually teach. Order inside a season is a suggestion; the story decides. Each episode says what its checkpoints teach and use in episodes/<id>.json, and tools/build.py checks those ids against this list. weight: 0 asked almost everywhere, 1 often, 2 nice to have. drills are story-free problems for the boss rounds and gates.",
+ "seasons": [
+  {
+   "id": "s1",
+   "title": "The Blank Prompt",
+   "sols": "1 to 7",
+   "language": "Go",
+   "world": "One base, one computer, twelve people, and every program gone.",
+   "forces": "Go from nothing: values, functions, loops, slices, maps, structs, pointers, errors and tests, each met when a system needs it.",
+   "gates": [
+    {
+     "id": "g1",
+     "title": "Bare-editor baseline",
+     "bar": "30 minutes in the practice hub's blank editor, no compiler: three small functions from the season so far, written from memory and traced by hand. Fluent means no syntax lookups.",
+     "ask": "mock interview, Go fluency baseline (bare editor, 30 minutes)"
+    }
+   ],
+   "concepts": [
+    {
+     "id": "go.functions",
+     "name": "A machine that hands back an answer",
+     "detail": "func, typed parameters, return (and why printing is not returning), exported names",
+     "weight": 0
+    },
+    {
+     "id": "go.types",
+     "name": "Every value has a kind",
+     "detail": "int, float64, string, bool; := and var; conversions; Go will not mix kinds silently",
+     "weight": 0
+    },
+    {
+     "id": "go.branching",
+     "name": "Choosing exactly one outcome",
+     "detail": "if / else if / else, switch with no fallthrough, && || !",
+     "weight": 0
+    },
+    {
+     "id": "go.zero-values",
+     "name": "Missing is not zero",
+     "detail": "zero values, the value-and-ok pair (comma ok), why 0 and \"\" look like data",
+     "weight": 0
+    },
+    {
+     "id": "go.slices",
+     "name": "Values in order",
+     "detail": "slice literals, indexing, len, append, slices of slices, index out of range",
+     "weight": 0
+    },
+    {
+     "id": "go.loops",
+     "name": "Walking a row with a running total",
+     "detail": "for ... range, the blank identifier, accumulator, continue, break",
+     "weight": 0
+    },
+    {
+     "id": "go.constants",
+     "name": "A number with a name",
+     "detail": "const, named settings instead of magic numbers (Go has no default arguments)",
+     "weight": 0
+    },
+    {
+     "id": "go.for",
+     "name": "Counting in steps",
+     "detail": "three-part for, the condition is asked before every turn, off-by-one at the boundary",
+     "weight": 0
+    },
+    {
+     "id": "go.errors",
+     "name": "Refusing nonsense out loud",
+     "detail": "errors as values: errors.New, fmt.Errorf, (result, error), nil, guard clauses",
+     "weight": 0
+    },
+    {
+     "id": "go.early-return",
+     "name": "Finding the first one and stopping",
+     "detail": "nested loops, early return, break leaves one loop, labeled break",
+     "weight": 0
+    },
+    {
+     "id": "go.multiple-returns",
+     "name": "Handing back several answers",
+     "detail": "multiple return values, catching them in names, discarding with _",
+     "weight": 0
+    },
+    {
+     "id": "go.error-handling",
+     "name": "Looking at the error before the answer",
+     "detail": "if err != nil, never discarding err, what a failed call still returns",
+     "weight": 0
+    },
+    {
+     "id": "go.parsing",
+     "name": "Turning text into numbers safely",
+     "detail": "strconv, strings.TrimSpace, imports",
+     "weight": 0
+    },
+    {
+     "id": "go.while",
+     "name": "Repeating until something changes",
+     "detail": "for with only a condition, guaranteed termination, a second exit",
+     "weight": 0
+    },
+    {
+     "id": "go.compose",
+     "name": "Small functions that snap together",
+     "detail": "composition: one function's answers are the next one's inputs",
+     "weight": 0
+    },
+    {
+     "id": "go.strings",
+     "name": "Text is bytes underneath",
+     "detail": "string, []byte, rune, UTF-8, immutability, strings.Builder, fmt verbs",
+     "weight": 0
+    },
+    {
+     "id": "go.slice-internals",
+     "name": "A slice is a window, not a box",
+     "detail": "backing array, len vs cap, append growth, two slices sharing one array, copy and slices.Clone",
+     "weight": 0
+    },
+    {
+     "id": "go.maps",
+     "name": "Looking things up by name",
+     "detail": "map, comma-ok lookup, counting, grouping, random iteration order, the nil map",
+     "weight": 0
+    },
+    {
+     "id": "go.sets",
+     "name": "Have I seen this before?",
+     "detail": "map[T]struct{} or map[T]bool as a set, dedupe keeping order",
+     "weight": 0
+    },
+    {
+     "id": "go.structs",
+     "name": "A record with named parts",
+     "detail": "struct types and literals, methods, value vs pointer receivers",
+     "weight": 0
+    },
+    {
+     "id": "go.pointers",
+     "name": "Sharing versus copying",
+     "detail": "&x and *p, everything is passed by value, when a function can change your data, nil pointers",
+     "weight": 0
+    },
+    {
+     "id": "go.sorting",
+     "name": "Putting things in your own order",
+     "detail": "sort.Slice, slices.SortFunc, several keys, stability",
+     "weight": 0
+    },
+    {
+     "id": "go.closures",
+     "name": "Functions that remember where they were made",
+     "detail": "function values, closures, captured variables",
+     "weight": 0
+    },
+    {
+     "id": "go.interfaces",
+     "name": "Asking only for what you need",
+     "detail": "small interfaces, implicit satisfaction, error and fmt.Stringer, any",
+     "weight": 0
+    },
+    {
+     "id": "go.defer",
+     "name": "Always closing the door behind you",
+     "detail": "defer, cleanup order, panic and recover in one paragraph",
+     "weight": 0
+    },
+    {
+     "id": "go.packages",
+     "name": "Splitting the work into rooms",
+     "detail": "packages, imports, exported vs unexported, go.mod, package main",
+     "weight": 0
+    },
+    {
+     "id": "go.testing",
+     "name": "Proving it before trusting it",
+     "detail": "go test, table-driven tests, t.Run, reading a failing test, the edge-case checklist",
+     "weight": 0
+    },
+    {
+     "id": "machine.numbers",
+     "name": "Numbers that run out of room",
+     "detail": "integer sizes and overflow, integer division and %, float64 rounding, NaN and why it compares false",
+     "weight": 0
+    },
+    {
+     "id": "machine.text",
+     "name": "What a character really is",
+     "detail": "bytes vs runes, UTF-8 widths, why len(\"é\") is 2",
+     "weight": 1
+    },
+    {
+     "id": "machine.bits",
+     "name": "Eight switches in one byte",
+     "detail": "bit operations, masks and flags, shifting",
+     "weight": 1
+    },
+    {
+     "id": "craft.testing",
+     "name": "Testing the way an interviewer wants to see it",
+     "detail": "Testing strategy: unit, integration, end-to-end, contract; what to mock and what not to",
+     "weight": 0
+    },
+    {
+     "id": "round.bare-editor",
+     "name": "The bare-editor coding round",
+     "detail": "Algorithmic coding (45 min, bare editor, no execution, 1 problem + escalating follow-ups)",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Dust Season",
+   "sols": "8 to 120",
+   "language": "Go",
+   "world": "The sensors log every second, the rovers map further each week, and everything you wrote in the first week meets a thousand times more data on a computer that was slow to begin with. Nothing can be downloaded: any structure you need, you build.",
+   "forces": "Counting cost, building the classic data structures yourself, and the algorithm patterns that coding interviews are made of.",
+   "gates": [
+    {
+     "id": "g2a",
+     "title": "Coding round 1: maps, windows, intervals",
+     "bar": "45 minutes in the practice hub's blank editor, Go, no compiler until the end: one medium problem and one follow-up. State the brute force and its cost first, then improve it, then trace an edge case by hand. Score 3 or better.",
+     "ask": "mock interview, coding (hash maps, sliding window, intervals), 45 minutes"
+    },
+    {
+     "id": "g2b",
+     "title": "Coding round 2: binary search, trees, heaps",
+     "bar": "45 minutes in the practice hub's blank editor, Go, no compiler until the end: one medium problem and one follow-up. State the brute force and its cost first, then improve it, then trace an edge case by hand. Score 3 or better.",
+     "ask": "mock interview, coding (binary search, trees, heaps), 45 minutes"
+    },
+    {
+     "id": "g2c",
+     "title": "Coding round 3: graphs, union-find, shortest paths",
+     "bar": "45 minutes in the practice hub's blank editor, Go, no compiler until the end: one medium problem and one follow-up. State the brute force and its cost first, then improve it, then trace an edge case by hand. Score 3 or better.",
+     "ask": "mock interview, coding (graphs, union-find, Dijkstra), 45 minutes"
+    },
+    {
+     "id": "g2d",
+     "title": "Coding round 4: dynamic programming, greedy, cache design",
+     "bar": "45 minutes in the practice hub's blank editor, Go, no compiler until the end: one medium problem and one follow-up. State the brute force and its cost first, then improve it, then trace an edge case by hand. Score 3 or better.",
+     "ask": "mock interview, coding (DP, greedy or cache design), 45 minutes"
+    }
+   ],
+   "concepts": [
+    {
+     "id": "cost.complexity",
+     "name": "Counting steps",
+     "detail": "Complexity analysis: time, space, amortized; knowing when constants matter",
+     "weight": 0
+    },
+    {
+     "id": "cost.measuring",
+     "name": "Measuring instead of guessing",
+     "detail": "go test -bench, allocations per operation, a first look at pprof",
+     "weight": 1
+    },
+    {
+     "id": "ds.dynamic-arrays",
+     "name": "How a list grows without being told its size",
+     "detail": "the dynamic array behind append: capacity doubling and amortized cost",
+     "weight": 0
+    },
+    {
+     "id": "ds.hash-maps",
+     "name": "Hash maps & sets",
+     "detail": "Hash maps and sets: how a map finds a key in one step, collisions, load factor, resizing; building one, then using Go's",
+     "weight": 0,
+     "drills": [
+      [
+       "Two Sum",
+       "E"
+      ],
+      [
+       "Contains Duplicate",
+       "E"
+      ],
+      [
+       "Group Anagrams",
+       "M"
+      ],
+      [
+       "Longest Consecutive Sequence",
+       "M"
+      ],
+      [
+       "Insert Delete GetRandom O(1)",
+       "M"
+      ]
+     ]
+    },
+    {
+     "id": "ds.linear",
+     "name": "Linked lists, stacks, queues & monotonic stacks",
+     "detail": "Linked lists, stacks, queues, ring-buffer deques, monotonic stack and queue: built from slices and structs",
+     "weight": 0,
+     "drills": [
+      [
+       "Valid Parentheses",
+       "E"
+      ],
+      [
+       "Reverse Linked List",
+       "E"
+      ],
+      [
+       "Linked List Cycle",
+       "E"
+      ],
+      [
+       "Min Stack",
+       "M"
+      ],
+      [
+       "Daily Temperatures",
+       "M"
+      ],
+      [
+       "Sliding Window Maximum",
+       "H"
+      ],
+      [
+       "Largest Rectangle in Histogram",
+       "H"
+      ]
+     ]
+    },
+    {
+     "id": "machine.locality",
+     "name": "Why neighbours are cheap",
+     "detail": "CPU caches and locality: why a slice walk beats a linked list of the same length",
+     "weight": 1
+    },
+    {
+     "id": "algo.windows",
+     "name": "Two pointers, sliding window & prefix sums",
+     "detail": "Two pointers, sliding window, prefix sums",
+     "weight": 0,
+     "drills": [
+      [
+       "Valid Palindrome",
+       "E"
+      ],
+      [
+       "3Sum",
+       "M"
+      ],
+      [
+       "Container With Most Water",
+       "M"
+      ],
+      [
+       "Longest Substring Without Repeating Characters",
+       "M"
+      ],
+      [
+       "Product of Array Except Self",
+       "M"
+      ],
+      [
+       "Subarray Sum Equals K",
+       "M"
+      ],
+      [
+       "Minimum Window Substring",
+       "H"
+      ]
+     ]
+    },
+    {
+     "id": "ds.intervals",
+     "name": "Intervals & sweep line",
+     "detail": "Interval structures: merge, sweep line, interval tree basics",
+     "weight": 0,
+     "drills": [
+      [
+       "Merge Intervals",
+       "M"
+      ],
+      [
+       "Insert Interval",
+       "M"
+      ],
+      [
+       "Non-overlapping Intervals",
+       "M"
+      ],
+      [
+       "Minimum Number of Arrows to Burst Balloons",
+       "M"
+      ],
+      [
+       "Car Pooling",
+       "M"
+      ],
+      [
+       "My Calendar I",
+       "M"
+      ],
+      [
+       "Employee Free Time",
+       "H"
+      ],
+      [
+       "Range Module",
+       "H"
+      ]
+     ]
+    },
+    {
+     "id": "algo.sorting",
+     "name": "Sorting & quickselect",
+     "detail": "Sorting and its trade-offs (quicksort, mergesort, heapsort, counting/radix); stability",
+     "weight": 0,
+     "drills": [
+      [
+       "Merge Sorted Array",
+       "E"
+      ],
+      [
+       "Sort Colors",
+       "M"
+      ],
+      [
+       "Sort an Array",
+       "M"
+      ],
+      [
+       "Largest Number",
+       "M"
+      ]
+     ]
+    },
+    {
+     "id": "algo.binary-search",
+     "name": "Binary search & search on the answer",
+     "detail": "Binary search, including \"search on the answer\" variants",
+     "weight": 0,
+     "drills": [
+      [
+       "Binary Search",
+       "E"
+      ],
+      [
+       "Search in Rotated Sorted Array",
+       "M"
+      ],
+      [
+       "Find Minimum in Rotated Sorted Array",
+       "M"
+      ],
+      [
+       "Koko Eating Bananas",
+       "M"
+      ],
+      [
+       "Capacity To Ship Packages Within D Days",
+       "M"
+      ],
+      [
+       "Split Array Largest Sum",
+       "H"
+      ],
+      [
+       "Median of Two Sorted Arrays",
+       "H"
+      ]
+     ]
+    },
+    {
+     "id": "machine.call-stack",
+     "name": "What a function call costs",
+     "detail": "stack frames, recursion depth, why Go stacks grow",
+     "weight": 0
+    },
+    {
+     "id": "algo.backtracking",
+     "name": "Recursion & backtracking",
+     "detail": "Recursion and backtracking (permutations, subsets, constraint search)",
+     "weight": 0,
+     "drills": [
+      [
+       "Subsets",
+       "M"
+      ],
+      [
+       "Permutations",
+       "M"
+      ],
+      [
+       "Combination Sum",
+       "M"
+      ],
+      [
+       "Generate Parentheses",
+       "M"
+      ],
+      [
+       "Word Search",
+       "M"
+      ],
+      [
+       "N-Queens",
+       "H"
+      ]
+     ]
+    },
+    {
+     "id": "ds.trees",
+     "name": "Trees, BSTs & traversals",
+     "detail": "Trees: BST, balanced trees (red-black, AVL at a conceptual level), traversal orders",
+     "weight": 0,
+     "drills": [
+      [
+       "Maximum Depth of Binary Tree",
+       "E"
+      ],
+      [
+       "Invert Binary Tree",
+       "E"
+      ],
+      [
+       "Validate Binary Search Tree",
+       "M"
+      ],
+      [
+       "Binary Tree Level Order Traversal",
+       "M"
+      ],
+      [
+       "Lowest Common Ancestor of a Binary Tree",
+       "M"
+      ],
+      [
+       "Kth Smallest Element in a BST",
+       "M"
+      ],
+      [
+       "Serialize and Deserialize Binary Tree",
+       "H"
+      ],
+      [
+       "Binary Tree Maximum Path Sum",
+       "H"
+      ]
+     ]
+    },
+    {
+     "id": "ds.heaps",
+     "name": "Heaps & priority queues",
+     "detail": "Heaps and priority queues: top-k, k-way merge, scheduling",
+     "weight": 0,
+     "drills": [
+      [
+       "Kth Largest Element in an Array",
+       "M"
+      ],
+      [
+       "K Closest Points to Origin",
+       "M"
+      ],
+      [
+       "Task Scheduler",
+       "M"
+      ],
+      [
+       "Merge k Sorted Lists",
+       "H"
+      ],
+      [
+       "Find Median from Data Stream",
+       "H"
+      ]
+     ]
+    },
+    {
+     "id": "go.generics",
+     "name": "One function for many kinds of thing",
+     "detail": "type parameters, constraints (comparable, cmp.Ordered): your own Stack, Set and Heap",
+     "weight": 0
+    },
+    {
+     "id": "ds.graphs",
+     "name": "Graph representations",
+     "detail": "Graphs: adjacency list vs matrix, directed/undirected, weighted",
+     "weight": 0,
+     "drills": [
+      [
+       "Find the Town Judge",
+       "E"
+      ],
+      [
+       "Clone Graph",
+       "M"
+      ]
+     ]
+    },
+    {
+     "id": "algo.traversal",
+     "name": "Graph traversals & topological sort",
+     "detail": "BFS/DFS, topological sort, cycle detection, connected components",
+     "weight": 0,
+     "drills": [
+      [
+       "Number of Islands",
+       "M"
+      ],
+      [
+       "Rotting Oranges",
+       "M"
+      ],
+      [
+       "Course Schedule",
+       "M"
+      ],
+      [
+       "Course Schedule II",
+       "M"
+      ],
+      [
+       "Pacific Atlantic Water Flow",
+       "M"
+      ],
+      [
+       "Alien Dictionary",
+       "H"
+      ],
+      [
+       "Word Ladder",
+       "H"
+      ]
+     ]
+    },
+    {
+     "id": "algo.shortest-paths",
+     "name": "Shortest paths (Dijkstra & 0-1 BFS)",
+     "detail": "Shortest paths: Dijkstra, 0-1 BFS, Bellman-Ford, A* basics",
+     "weight": 0,
+     "drills": [
+      [
+       "Network Delay Time",
+       "M"
+      ],
+      [
+       "Path With Minimum Effort",
+       "M"
+      ],
+      [
+       "Cheapest Flights Within K Stops",
+       "M"
+      ],
+      [
+       "Swim in Rising Water",
+       "H"
+      ],
+      [
+       "Shortest Path in a Grid with Obstacles Elimination",
+       "H"
+      ]
+     ]
+    },
+    {
+     "id": "ds.union-find",
+     "name": "Union-Find (disjoint sets)",
+     "detail": "Union-find (disjoint sets) with path compression",
+     "weight": 0,
+     "drills": [
+      [
+       "Number of Provinces",
+       "M"
+      ],
+      [
+       "Redundant Connection",
+       "M"
+      ],
+      [
+       "Accounts Merge",
+       "M"
+      ],
+      [
+       "Satisfiability of Equality Equations",
+       "M"
+      ],
+      [
+       "Number of Islands II",
+       "H"
+      ]
+     ]
+    },
+    {
+     "id": "ds.tries",
+     "name": "Tries & prefix trees",
+     "detail": "Tries, prefix/radix trees (autocomplete, routing tables)",
+     "weight": 0,
+     "drills": [
+      [
+       "Implement Trie (Prefix Tree)",
+       "M"
+      ],
+      [
+       "Design Add and Search Words Data Structure",
+       "M"
+      ],
+      [
+       "Search Suggestions System",
+       "M"
+      ],
+      [
+       "Word Search II",
+       "H"
+      ]
+     ]
+    },
+    {
+     "id": "ds.bloom-filters",
+     "name": "Probably seen it, in almost no memory",
+     "detail": "Bloom filters: false positives, sizing, where real systems use them",
+     "weight": 1
+    },
+    {
+     "id": "algo.dp",
+     "name": "Dynamic programming",
+     "detail": "Dynamic programming: 1D/2D, knapsack family, LIS, edit distance, interval and DAG DP",
+     "weight": 0,
+     "drills": [
+      [
+       "Climbing Stairs",
+       "E"
+      ],
+      [
+       "House Robber",
+       "M"
+      ],
+      [
+       "Coin Change",
+       "M"
+      ],
+      [
+       "Longest Increasing Subsequence",
+       "M"
+      ],
+      [
+       "Longest Common Subsequence",
+       "M"
+      ],
+      [
+       "Word Break",
+       "M"
+      ],
+      [
+       "Edit Distance",
+       "M"
+      ],
+      [
+       "Longest Increasing Path in a Matrix",
+       "H"
+      ],
+      [
+       "Burst Balloons",
+       "H"
+      ]
+     ]
+    },
+    {
+     "id": "algo.greedy",
+     "name": "Greedy & exchange arguments",
+     "detail": "Greedy algorithms and how to argue correctness",
+     "weight": 1,
+     "drills": [
+      [
+       "Jump Game",
+       "M"
+      ],
+      [
+       "Jump Game II",
+       "M"
+      ],
+      [
+       "Gas Station",
+       "M"
+      ],
+      [
+       "Partition Labels",
+       "M"
+      ],
+      [
+       "Hand of Straights",
+       "M"
+      ]
+     ]
+    },
+    {
+     "id": "algo.compression",
+     "name": "Saying the same thing in fewer bits",
+     "detail": "Huffman coding: a heap, a tree and a greedy choice in one problem",
+     "weight": 2
+    },
+    {
+     "id": "algo.parsing",
+     "name": "Teaching the terminal to read a command",
+     "detail": "tokenizing and recursive descent: a small expression evaluator",
+     "weight": 1
+    },
+    {
+     "id": "ds.caches",
+     "name": "LRU, TTL & LFU caches",
+     "detail": "LRU, TTL and LFU cache design: hash map + doubly linked list, lazy expiration",
+     "weight": 1,
+     "drills": [
+      [
+       "LRU Cache",
+       "M"
+      ],
+      [
+       "LFU Cache",
+       "H"
+      ]
+     ]
+    },
+    {
+     "id": "craft.debugging",
+     "name": "Finding a fault you cannot see",
+     "detail": "hypothesis, experiment, bisect (binary search over history with git bisect), reading a stack trace",
+     "weight": 1
+    },
+    {
+     "id": "craft.design-for-change",
+     "name": "Designing for change",
+     "detail": "Object-oriented and functional design; composition over inheritance; SOLID as trade-offs, not rules",
+     "weight": 0
+    },
+    {
+     "id": "craft.interfaces",
+     "name": "API and interface design",
+     "detail": "API and interface design: naming, error handling, extensibility, backward compatibility",
+     "weight": 1
+    },
+    {
+     "id": "craft.level-builds",
+     "name": "4-level progressive builds",
+     "detail": "Capstone 1 (Low-level design): In-memory transactional KV store with nested transactions & TTL (in_memory_kv_tx)",
+     "weight": 1
+    },
+    {
+     "id": "round.practical",
+     "name": "The practical multi-level round",
+     "detail": "Practical coding: build a small working component with tests, often multi-part with growing requirements",
+     "weight": 1
+    },
+    {
+     "id": "round.lld",
+     "name": "The object design round",
+     "detail": "Low-level / object-oriented design",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Two Rovers",
+   "sols": "120 to 200",
+   "language": "Go",
+   "world": "New flight computers, two rovers, one oxygen ledger. For the first time, two things happen at the same moment.",
+   "forces": "How the machine really holds and schedules work, and how to stay correct when work overlaps.",
+   "gates": [
+    {
+     "id": "g3",
+     "title": "Concurrency coding round",
+     "bar": "60 minutes: a thread-safe component (bounded queue, single-flight cache or rate limiter) with tests that catch a race, and no lock held during slow work. Score 3 or better. After this gate you are ready for technical screens: start applying.",
+     "ask": "mock interview, concurrency coding in Go, 60 minutes"
+    }
+   ],
+   "concepts": [
+    {
+     "id": "machine.memory",
+     "name": "Where a value actually lives",
+     "detail": "stack vs heap, escape analysis, the garbage collector's cost, struct layout and padding",
+     "weight": 0
+    },
+    {
+     "id": "machine.processes",
+     "name": "What the machine does when you are not looking",
+     "detail": "processes, threads, context switches, system calls, file descriptors",
+     "weight": 0
+    },
+    {
+     "id": "conc.models",
+     "name": "Three ways to do two things at once",
+     "detail": "Processes, OS threads, goroutines and event loops: what each costs and when each is the right tool",
+     "weight": 0
+    },
+    {
+     "id": "conc.races",
+     "name": "Race conditions & atomicity",
+     "detail": "Race conditions, critical sections, atomicity, visibility",
+     "weight": 0
+    },
+    {
+     "id": "conc.locks",
+     "name": "Locks, semaphores & condition variables",
+     "detail": "Mutexes, read-write locks, semaphores, condition variables",
+     "weight": 0
+    },
+    {
+     "id": "conc.atomics",
+     "name": "The smallest safe step",
+     "detail": "sync/atomic, compare-and-swap, when a lock is too much and when an atomic is too little",
+     "weight": 1
+    },
+    {
+     "id": "conc.deadlock",
+     "name": "Deadlock, livelock & starvation",
+     "detail": "Deadlock, livelock, starvation: the four deadlock conditions and how to break them",
+     "weight": 0
+    },
+    {
+     "id": "conc.channels",
+     "name": "Passing notes instead of sharing a desk",
+     "detail": "goroutines, channels, select, closing; when to share memory and when to pass messages",
+     "weight": 0
+    },
+    {
+     "id": "conc.pools",
+     "name": "Thread pools, queues & backpressure",
+     "detail": "Thread pools, work queues, backpressure",
+     "weight": 0
+    },
+    {
+     "id": "conc.async",
+     "name": "Async I/O & event loops",
+     "detail": "Async I/O and event loops (epoll/kqueue model, async/await semantics, cancellation)",
+     "weight": 0
+    },
+    {
+     "id": "conc.cancellation",
+     "name": "Stopping work that nobody needs any more",
+     "detail": "Futures/promises, structured concurrency, cancellation and timeouts",
+     "weight": 1
+    },
+    {
+     "id": "conc.components",
+     "name": "Bounded buffer, thread-safe LRU & single-flight",
+     "detail": "Classic concurrency patterns: producer-consumer, bounded buffer, thread-safe LRU, single-flight coalescing",
+     "weight": 0
+    },
+    {
+     "id": "conc.rate-limiting",
+     "name": "Rate limiting algorithms",
+     "detail": "Rate limiting algorithms: token bucket, leaky bucket, sliding window log/counter",
+     "weight": 1
+    },
+    {
+     "id": "conc.runtime",
+     "name": "What the Go runtime does for you",
+     "detail": "The goroutine scheduler (G, M, P), the network poller, the race detector, and how other languages make the same trade (threads, async/await, actors)",
+     "weight": 1
+    },
+    {
+     "id": "conc.scheduler",
+     "name": "Capstone: the job scheduler",
+     "detail": "Capstone 2: Thread-safe priority task scheduler with per-tenant rate limiting, idempotency keys & retries (mini_scheduler)",
+     "weight": 2
+    },
+    {
+     "id": "round.concurrency",
+     "name": "The concurrency coding round",
+     "detail": "Concurrency-focused coding",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Light-Minutes",
+   "sols": "200 to 300",
+   "language": "Go",
+   "world": "Rovers beyond the ridge, an orbiter overhead, and Earth between 3 and 22 light-minutes away. Every message can arrive late, twice, or never.",
+   "forces": "Bytes on a wire: sockets, protocols, timeouts, retries, and interfaces that survive them.",
+   "gates": [
+    {
+     "id": "g4",
+     "title": "System design round 1: foundations",
+     "bar": "45 minutes, out loud, on a worksheet: scope, numbers, API, data model, the hard part, what fails first. Score 3 or better.",
+     "ask": "mock interview, system design (foundations: rate limiter or URL shortener), 45 minutes"
+    }
+   ],
+   "concepts": [
+    {
+     "id": "net.bytes",
+     "name": "Turning a value into bytes and back",
+     "detail": "encoding, endianness, framing, length prefixes, checksums, encoding/binary",
+     "weight": 0
+    },
+    {
+     "id": "net.sockets",
+     "name": "A pipe between two programs",
+     "detail": "TCP client and server with net.Listen and net.Dial, ports, the accept loop",
+     "weight": 0
+    },
+    {
+     "id": "net.tcp",
+     "name": "What the wire promises and what it does not",
+     "detail": "TCP vs UDP: handshake, ordering, retransmission, flow control, head-of-line blocking",
+     "weight": 0
+    },
+    {
+     "id": "net.dns-tls",
+     "name": "Finding the other end and trusting it",
+     "detail": "DNS resolution; TLS: what it guarantees and what it costs",
+     "weight": 1
+    },
+    {
+     "id": "net.crypto-basics",
+     "name": "Proving a message was not changed",
+     "detail": "hashes, HMAC, signatures: what each proves (and what it does not)",
+     "weight": 1
+    },
+    {
+     "id": "net.http",
+     "name": "The request and the reply",
+     "detail": "HTTP/1.1, keep-alive, HTTP/2 multiplexing, net/http servers and middleware",
+     "weight": 0
+    },
+    {
+     "id": "net.rpc",
+     "name": "Calling a function on another machine",
+     "detail": "RPC: request ids, deadlines, serialization, versioning",
+     "weight": 0
+    },
+    {
+     "id": "design.latency",
+     "name": "Latency numbers & p99 fan-out",
+     "detail": "Latency numbers every engineer should know; p50/p95/p99 thinking",
+     "weight": 0
+    },
+    {
+     "id": "net.timeouts-retries",
+     "name": "Timeouts, retries, circuit breakers & load shedding",
+     "detail": "Rate limiting, load shedding, circuit breakers, retries with jitter, timeouts, bulkheads",
+     "weight": 0
+    },
+    {
+     "id": "dist.delivery",
+     "name": "Delivery guarantees & idempotency",
+     "detail": "Delivery semantics: at-most-once, at-least-once, effectively-once via idempotency",
+     "weight": 0
+    },
+    {
+     "id": "design.apis",
+     "name": "API design (REST, gRPC, idempotency)",
+     "detail": "API design & security basics: REST, gRPC, pagination, idempotency keys, AuthN/AuthZ (JWT/OAuth2)",
+     "weight": 0
+    },
+    {
+     "id": "net.load-balancing",
+     "name": "Load balancing (L4 vs L7)",
+     "detail": "Networking & Load Balancing: TCP/HTTP/TLS/DNS essentials, L4 vs L7 load balancers, health checks",
+     "weight": 0
+    },
+    {
+     "id": "net.realtime",
+     "name": "Real-time delivery (WebSockets, SSE, pub/sub)",
+     "detail": "Real-time delivery: WebSockets, SSE, long polling, pub/sub fan-out",
+     "weight": 1
+    },
+    {
+     "id": "design.cdn-object-storage",
+     "name": "CDNs & object storage",
+     "detail": "CDNs, edge caching, object storage",
+     "weight": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Three Bases",
+   "sols": "300 to 400",
+   "language": "Go",
+   "world": "An outpost at the ice mine and another at the landing field. Data now has to survive a crash and agree across sites that cannot always talk.",
+   "forces": "Storage engines, transactions, replication, partitioning, and consensus.",
+   "gates": [
+    {
+     "id": "g5a",
+     "title": "System design round 2: distributed deep dive",
+     "bar": "45 minutes: a distributed store or feed, with the black boxes opened (hot keys, partitions, failure recovery). Score 3 or better.",
+     "ask": "mock interview, system design (distributed systems deep dive), 45 minutes"
+    },
+    {
+     "id": "g5b",
+     "title": "Practical multi-level build",
+     "bar": "90 minutes: a four-level build where each level arrives after the last one works, extended without rewriting level 1. Score 3 or better.",
+     "ask": "mock interview, practical 4-level coding in Go, 90 minutes"
+    }
+   ],
+   "concepts": [
+    {
+     "id": "os.files",
+     "name": "What 'saved' really means",
+     "detail": "file descriptors, buffered writes, the page cache, fsync",
+     "weight": 0
+    },
+    {
+     "id": "store.durability",
+     "name": "Surviving a power cut mid-write",
+     "detail": "write-ahead log, crash recovery, torn writes, checksummed records",
+     "weight": 0
+    },
+    {
+     "id": "store.engines",
+     "name": "Two ways to keep a million keys",
+     "detail": "B-trees vs LSM trees: read cost, write cost, compaction",
+     "weight": 0
+    },
+    {
+     "id": "store.indexing",
+     "name": "Database indexing (B-tree, composite, covering)",
+     "detail": "Indexing: B-tree vs LSM, composite and covering indexes, when an index hurts",
+     "weight": 0
+    },
+    {
+     "id": "store.transactions",
+     "name": "Transactions, ACID & isolation anomalies",
+     "detail": "Transactions and ACID; isolation levels and their anomalies (dirty read, non-repeatable read, phantom, write skew)",
+     "weight": 0
+    },
+    {
+     "id": "store.mvcc",
+     "name": "MVCC & optimistic vs pessimistic locking",
+     "detail": "MVCC, optimistic vs pessimistic locking",
+     "weight": 1
+    },
+    {
+     "id": "store.sql",
+     "name": "SQL fluency & EXPLAIN plans",
+     "detail": "SQL fluency: joins, aggregation, window functions, reading an EXPLAIN plan",
+     "weight": 0
+    },
+    {
+     "id": "store.modeling",
+     "name": "Data modeling & access patterns",
+     "detail": "Data modeling: normalization vs denormalization, access-pattern-driven design",
+     "weight": 0
+    },
+    {
+     "id": "store.choosing",
+     "name": "Choosing a database",
+     "detail": "Database choice: relational vs document vs key-value vs wide-column vs graph vs search",
+     "weight": 0
+    },
+    {
+     "id": "store.caching",
+     "name": "Caching strategies & stampedes",
+     "detail": "Caching: cache-aside, write-through, write-behind, TTLs, invalidation, stampede protection",
+     "weight": 0
+    },
+    {
+     "id": "craft.kv-capstone",
+     "name": "Capstone: a ledger with undo",
+     "detail": "4-level in-memory key-value store: CRUD, counts, TTL, nested transactions (the practical round)",
+     "weight": 1
+    },
+    {
+     "id": "dist.replication",
+     "name": "Replication & sharding",
+     "detail": "Replication (leader-follower, multi-leader, leaderless) and sharding/partitioning strategies",
+     "weight": 0
+    },
+    {
+     "id": "dist.partitioning",
+     "name": "Partitioning, hot keys & cross-shard indexes",
+     "detail": "Partitioning: hash vs range, hot keys, rebalancing, secondary indexes across shards",
+     "weight": 0
+    },
+    {
+     "id": "dist.consistent-hashing",
+     "name": "Consistent & rendezvous hashing",
+     "detail": "Consistent hashing, rendezvous hashing",
+     "weight": 1
+    },
+    {
+     "id": "dist.cap",
+     "name": "CAP & PACELC",
+     "detail": "CAP and PACELC, and what they do and do not say",
+     "weight": 0
+    },
+    {
+     "id": "dist.consistency",
+     "name": "Consistency models",
+     "detail": "Consistency models: linearizable, sequential, causal, eventual, read-your-writes",
+     "weight": 0
+    },
+    {
+     "id": "dist.quorums",
+     "name": "Quorums, hinted handoff & read repair",
+     "detail": "Quorums, sloppy quorums, hinted handoff, read repair, anti-entropy (Merkle trees)",
+     "weight": 1
+    },
+    {
+     "id": "dist.clocks",
+     "name": "Time, clocks & ordering",
+     "detail": "Time and ordering: clock skew, Lamport clocks, vector clocks, hybrid logical clocks, TrueTime intuition",
+     "weight": 1
+    },
+    {
+     "id": "dist.consensus",
+     "name": "Consensus: Raft, Paxos & leader election",
+     "detail": "Consensus: Raft in detail, Paxos at a conceptual level; leader election",
+     "weight": 0
+    },
+    {
+     "id": "dist.leases",
+     "name": "Distributed locks, leases & fencing tokens",
+     "detail": "Distributed locks, fencing tokens, leases",
+     "weight": 1
+    },
+    {
+     "id": "dist.transactions",
+     "name": "Distributed transactions: 2PC, sagas & outbox",
+     "detail": "Distributed transactions: 2PC, sagas, outbox pattern, change data capture",
+     "weight": 1
+    },
+    {
+     "id": "dist.failures",
+     "name": "Distributed failure modes",
+     "detail": "Failure modes: partitions, split brain, gray failure, thundering herd, cascading failure, retry storms",
+     "weight": 1
+    },
+    {
+     "id": "dist.queues",
+     "name": "Message queues & event streams",
+     "detail": "Message queues and event streams (Kafka, SQS, RabbitMQ): ordering, delivery guarantees",
+     "weight": 0
+    },
+    {
+     "id": "dist.batch-stream",
+     "name": "Batch vs stream processing",
+     "detail": "Batch vs stream processing; Lambda vs Kappa architecture",
+     "weight": 1
+    },
+    {
+     "id": "dist.streaming",
+     "name": "Streaming: windows, watermarks & late data",
+     "detail": "Stream concepts: windowing, watermarks, late data, exactly-once processing",
+     "weight": 1
+    },
+    {
+     "id": "dist.crdts",
+     "name": "CRDTs & conflict resolution",
+     "detail": "CRDTs and conflict resolution",
+     "weight": 2
+    },
+    {
+     "id": "dist.papers",
+     "name": "Landmark distributed systems papers",
+     "detail": "Landmark papers: Bigtable, Spanner, GFS, MapReduce, Dynamo, Kafka, Raft",
+     "weight": 2
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Sol 400",
+   "sols": "400 onward",
+   "language": "Go and design docs",
+   "world": "The ship lands. Sixty new people, a junior engineer who reports to you, and a review board on Earth that wants every design defended.",
+   "forces": "System design at scale, operating what you built, and leading other engineers.",
+   "gates": [
+    {
+     "id": "g6a",
+     "title": "System design round 3, with a pivot",
+     "bar": "45 minutes on a ledger or job scheduler, with a requirement changed at minute 25. Score 3 or better.",
+     "ask": "mock interview, system design with a minute-25 requirement change, 45 minutes"
+    },
+    {
+     "id": "g6b",
+     "title": "Full loop rehearsal",
+     "bar": "Half a day, back to back, no feedback between rounds: two coding, one system design, one behavioral. Score 3 or better on each.",
+     "ask": "mock interview, full onsite loop, 45 minutes per round"
+    },
+    {
+     "id": "g6c",
+     "title": "Behavioral and leadership round",
+     "bar": "45 minutes: three of your own stories at senior scope, plus two leadership hypotheticals.",
+     "ask": "mock interview, senior behavioral and leadership, 45 minutes"
+    }
+   ],
+   "concepts": [
+    {
+     "id": "design.requirements",
+     "name": "Requirements gathering & scoping",
+     "detail": "Requirements gathering: functional vs non-functional, scoping, stating assumptions",
+     "weight": 0
+    },
+    {
+     "id": "design.estimation",
+     "name": "Back-of-envelope estimation",
+     "detail": "Back-of-envelope estimation: QPS, storage, bandwidth, memory",
+     "weight": 0
+    },
+    {
+     "id": "design.capacity",
+     "name": "Probability & capacity math",
+     "detail": "Basic probability and estimation for capacity reasoning",
+     "weight": 1
+    },
+    {
+     "id": "design.stateless",
+     "name": "Stateless services & horizontal scaling",
+     "detail": "Stateless services, horizontal scaling, SLIs/SLOs, canary rollouts & error budgets",
+     "weight": 1
+    },
+    {
+     "id": "design.multi-region",
+     "name": "Multi-region architecture",
+     "detail": "Multi-region design: active-active vs active-passive, failover, data residency",
+     "weight": 1
+    },
+    {
+     "id": "design.search",
+     "name": "Search & inverted indexes",
+     "detail": "Search and indexing: inverted index, scatter-gather, ranking basics",
+     "weight": 1
+    },
+    {
+     "id": "design.migrations",
+     "name": "Zero-downtime migrations",
+     "detail": "Migration strategy: dual writes, backfills, shadow traffic, strangler pattern",
+     "weight": 1
+    },
+    {
+     "id": "ops.observability",
+     "name": "Seeing inside a running system",
+     "detail": "logs, metrics, traces; what to measure and what to alert on",
+     "weight": 0
+    },
+    {
+     "id": "ops.slo",
+     "name": "Deciding how reliable is reliable enough",
+     "detail": "SLIs, SLOs, error budgets",
+     "weight": 0
+    },
+    {
+     "id": "ops.incidents",
+     "name": "The hour after something breaks",
+     "detail": "incident response, rollback first, blameless postmortems",
+     "weight": 0
+    },
+    {
+     "id": "lead.design-docs",
+     "name": "Writing the decision down",
+     "detail": "one-page design docs: options, trade-offs, the decision and what would change it",
+     "weight": 0
+    },
+    {
+     "id": "lead.code-review",
+     "name": "Reading someone else's code for what will break",
+     "detail": "code review as bug hunt: correctness, cost, clarity, the follow-up question",
+     "weight": 0
+    },
+    {
+     "id": "lead.mentoring",
+     "name": "Teaching it to the next engineer",
+     "detail": "explaining from first principles, raising the bar without taking the keyboard",
+     "weight": 1
+    },
+    {
+     "id": "case.url-shortener-pastebin",
+     "name": "URL shortener & pastebin",
+     "detail": "URL shortener; pastebin",
+     "weight": 1
+    },
+    {
+     "id": "case.distributed-rate-limiter",
+     "name": "Distributed rate limiter",
+     "detail": "Rate limiter (single node, then distributed)",
+     "weight": 1
+    },
+    {
+     "id": "case.news-feed-timeline",
+     "name": "News feed / timeline",
+     "detail": "News feed / timeline (fan-out on write vs read)",
+     "weight": 1
+    },
+    {
+     "id": "case.chat-messaging",
+     "name": "Chat & messaging",
+     "detail": "Chat and messaging (1:1, group, presence, delivery receipts)",
+     "weight": 1
+    },
+    {
+     "id": "case.notification-system",
+     "name": "Notification system",
+     "detail": "Notification system (multi-channel, dedup, preferences)",
+     "weight": 1
+    },
+    {
+     "id": "case.typeahead-autocomplete",
+     "name": "Typeahead / autocomplete",
+     "detail": "Typeahead / autocomplete",
+     "weight": 1
+    },
+    {
+     "id": "case.distributed-web-crawler",
+     "name": "Distributed web crawler",
+     "detail": "Web crawler",
+     "weight": 1
+    },
+    {
+     "id": "case.distributed-key-value-store",
+     "name": "Distributed key-value store",
+     "detail": "Distributed key-value store",
+     "weight": 1
+    },
+    {
+     "id": "case.distributed-job-scheduler-task-queue",
+     "name": "Distributed job scheduler & task queue",
+     "detail": "Job scheduler / distributed cron / task queue",
+     "weight": 1
+    },
+    {
+     "id": "case.file-sync-storage-google-drive",
+     "name": "File sync & storage (Google Drive)",
+     "detail": "File sync and storage (Google Drive / Dropbox-style)",
+     "weight": 1
+    },
+    {
+     "id": "case.geospatial-proximity-s2-quadtree",
+     "name": "Geospatial proximity (S2 / quadtree)",
+     "detail": "Geospatial proximity and ride matching (S2, quadtree, geohash)",
+     "weight": 1
+    },
+    {
+     "id": "case.payment-system-ledger",
+     "name": "Payment system & ledger",
+     "detail": "Payment system and ledger (idempotency, reconciliation, double-entry)",
+     "weight": 1
+    },
+    {
+     "id": "case.flash-sale-inventory-with-contention",
+     "name": "Flash-sale inventory with contention",
+     "detail": "Ticketing / inventory with contention (flash sale)",
+     "weight": 1
+    },
+    {
+     "id": "case.collaborative-editor-google-docs",
+     "name": "Collaborative editor (Google Docs)",
+     "detail": "Collaborative editor (Google Docs — OT vs CRDT)",
+     "weight": 1
+    },
+    {
+     "id": "case.metrics-alerting-pipeline",
+     "name": "Metrics & alerting pipeline",
+     "detail": "Metrics, monitoring, and alerting pipeline",
+     "weight": 1
+    },
+    {
+     "id": "case.log-aggregation-search",
+     "name": "Log aggregation & search",
+     "detail": "Log aggregation and distributed search",
+     "weight": 1
+    },
+    {
+     "id": "case.ad-click-aggregation-top-k",
+     "name": "Ad click aggregation & top-k",
+     "detail": "Ad click aggregation; real-time top-k / leaderboard",
+     "weight": 1
+    },
+    {
+     "id": "case.video-streaming-cdn",
+     "name": "Video streaming & CDN",
+     "detail": "Video streaming: ingest, transcoding pipeline, adaptive bitrate, CDN placement",
+     "weight": 1
+    },
+    {
+     "id": "round.system-design",
+     "name": "System design (high-level architecture + black-box deep dives)",
+     "detail": "System design (high-level architecture + black-box deep dives)",
+     "weight": 1
+    },
+    {
+     "id": "round.deep-dive",
+     "name": "Past-project deep dive mock",
+     "detail": "Project retrospective / past work deep dive",
+     "weight": 1
+    },
+    {
+     "id": "round.behavioral",
+     "name": "Behavioral, Googleyness & Leadership, and senior ownership rounds",
+     "detail": "Behavioral, Googleyness & Leadership, and senior ownership rounds",
+     "weight": 1
+    },
+    {
+     "id": "round.hiring-manager",
+     "name": "Hiring manager round mock",
+     "detail": "Hiring manager round",
+     "weight": 1
+    },
+    {
+     "id": "human.flagship-project-60-sec-intro",
+     "name": "Flagship project & 60-sec intro",
+     "detail": "Project deep dive: explain a system you built, the alternatives you rejected, what you would change",
+     "weight": 0
+    },
+    {
+     "id": "human.ownership-ambiguity-stories",
+     "name": "Ownership & ambiguity stories",
+     "detail": "Ownership stories: driving ambiguous work from problem to shipped result",
+     "weight": 0
+    },
+    {
+     "id": "human.conflict-disagreement-stories",
+     "name": "Conflict & disagreement stories",
+     "detail": "Conflict and disagreement: disagree-and-commit, pushing back with data",
+     "weight": 0
+    },
+    {
+     "id": "human.failure-learning-stories",
+     "name": "Failure & learning stories",
+     "detail": "Failure stories: a real mistake, its impact, what changed afterward",
+     "weight": 0
+    },
+    {
+     "id": "human.influence-without-authority-stories",
+     "name": "Influence without authority stories",
+     "detail": "Technical influence without authority; aligning multiple teams",
+     "weight": 0
+    },
+    {
+     "id": "human.mentoring-raising-the-bar-stories",
+     "name": "Mentoring & raising the bar stories",
+     "detail": "Mentoring and raising the bar for others",
+     "weight": 1
+    },
+    {
+     "id": "human.prioritization-saying-no-stories",
+     "name": "Prioritization & saying no stories",
+     "detail": "Prioritization and saying no; trading scope, quality, and time",
+     "weight": 1
+    },
+    {
+     "id": "human.writing-design-docs-rfcs-postmortems",
+     "name": "Writing",
+     "detail": "Writing: design docs, RFCs, postmortems",
+     "weight": 1
+    },
+    {
+     "id": "human.google-g-l-big-tech-senior-calibration",
+     "name": "Google G&L & Big Tech senior calibration",
+     "detail": "Big Tech calibration: Google Googleyness & Leadership (ambiguity, influence without authority, hypotheticals), Amazon LPs & Meta senior ownership",
+     "weight": 0
+    },
+    {
+     "id": "human.product-sense-why-are-we-building-this-h",
+     "name": "Product sense",
+     "detail": "Product sense: why are we building this, how would we measure it?",
+     "weight": 2
+    }
+   ]
+  }
+ ]
+}

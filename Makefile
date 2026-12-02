@@ -1,38 +1,49 @@
-# Common tasks. Run `make` or `make help` to list them.
-VENV := .venv
-BIN := $(VENV)/bin
-PY ?= $(if $(wildcard $(BIN)/python),$(BIN)/python,python3)
+# Kestrel: the commands you need, all run from the repo root.
+PY ?= python3
+PORT ?= 8000
 
-.PHONY: help setup test one progress build serve open
+.PHONY: help play hint status report test build run serve open practice
 
 help:
-	@echo "make setup      create .venv and install pytest"
-	@echo "make test       run every exercise's tests"
-	@echo "make one K=lru  run tests whose name matches K (e.g. K=py_foundations)"
-	@echo "make progress   run tests and show pass counts on the chapter pages"
-	@echo "make build      refresh assets/curriculum.js after adding pages or exercises"
-	@echo "make serve      serve the site at http://localhost:8000 (file:// works too)"
+	@echo "make play          play the episode you are on: re-runs your tests every time you save"
+	@echo "make play K=s1e01  play a particular episode"
+	@echo "make hint          one more hint for the checkpoint you are on"
+	@echo "make status        every episode and how far you are"
+	@echo "make report        time, runs and hints per checkpoint"
+	@echo "make test          run every test in kestrel/ with plain go test"
+	@echo "make build         regenerate assets/story.js and check the story hangs together"
+	@echo "make run           serve the site at http://localhost:$(PORT) (alias: make serve)"
+	@echo "make open          open index.html directly in your default browser (no server)"
+	@echo "make practice      open the practice hub directly in your default browser"
 
-setup:
-	$(PY) -m venv $(VENV)
-	$(BIN)/pip install -q -r requirements-dev.txt
-	@echo "Done. Activate with: source $(VENV)/bin/activate"
+play:
+	@$(PY) tools/play.py $(K)
+
+hint:
+	@$(PY) tools/play.py $(K) --hint
+
+status:
+	@$(PY) tools/play.py --status
+
+report:
+	@$(PY) tools/play.py --report
 
 test:
-	$(PY) -m pytest
-
-one:
-	$(PY) -m pytest -k "$(K)"
-
-progress:
-	$(PY) tools/build.py --run-tests
+	cd kestrel && go test ./...
 
 build:
-	$(PY) tools/build.py
+	@$(PY) tools/build.py
+
+run: serve
 
 serve:
-	@echo "Open http://localhost:8000"
-	$(PY) -m http.server 8000
+	@echo "Serving Kestrel (Ctrl+C to stop):"
+	@echo "  Home:         http://localhost:$(PORT)/"
+	@echo "  Practice hub: http://localhost:$(PORT)/practice.html"
+	@$(PY) -m http.server $(PORT)
 
 open:
 	open index.html
+
+practice:
+	open practice.html

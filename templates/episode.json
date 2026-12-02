@@ -1,0 +1,32 @@
+{
+ "id": "{{ID}}", "season": "{{SEASON}}", "sol": 0,
+ "title": "{{TITLE}}",
+ "package": "{{PKG}}",
+ "requires": [],
+ "demo": "./cmd/{{PKG}}",
+ "brief": [
+  "Where we are and what broke, in two or three sentences with real numbers.",
+  "What the reader will bring online in this sitting."
+ ],
+ "checkpoints": [
+  {
+   "title": "The system",
+   "match": "TestThing",
+   "build": "Thing(input int) int",
+   "read": "#s1",
+   "story": "The scene in two sentences, for the terminal.",
+   "teaches": [],
+   "uses": [],
+   "incidents": [],
+   "hints": [
+    "A question that points at the idea.",
+    "The property that unlocks it.",
+    "The shape, in words, never in Go."
+   ]
+  }
+ ],
+ "boss": [
+  "The bare version, timed, from memory, with no compiler.",
+  "Change one condition: what breaks, and what would you change?"
+ ]
+}

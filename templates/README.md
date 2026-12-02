@@ -1,98 +1,184 @@
-# Templates and house style
+# The episode format
 
-`python3 tools/new.py ...` copies these files into the right chapter and fills
-in the placeholders (`concept.html` is the book chapter skeleton). This page is
-the style guide that keeps new pages consistent.
+`python3 tools/new.py episode s1e02 sol2 "Sol 2 · Roll Call"` copies the
+skeletons in this folder into place. This page is the house style that keeps
+episodes consistent. The reference episode is `episodes/s1e01.html` with
+`episodes/s1e01.json` and `kestrel/sol1/`. The world, cast and continuity live
+in `story/bible.md`.
 
-## Book chapters (the new format, use this for rewrites)
+## The idea
 
-`sections/01-data-structures/concepts/hash-maps.html` is the reference chapter.
-A book chapter reads top to bottom instead of being a stack of boxes:
+The story is not a wrapper around a lesson. It *is* the lesson's order. A
+situation creates a job, the job creates the need for a tool, the tool is
+taught at that moment, and the reader builds the thing straight away. What they
+build causes the next situation. Nothing is taught before the story needs it,
+and nothing is practised afterwards: there is no exercise section, because
+every scene ends in one.
 
-- `<main class="content book">`, load `assets/book.js` after `shell.js`.
-- `header.chapter-head` (eyebrow, plain-English h1, meta), intro, and a
-  `.learn-list` of plain-English outcomes (**zero unintroduced jargon or
-  Big-O walls** before Section 1).
-- The "How to read this" line names the chapters this one builds on. They are
-  the topic's `requires` in `curriculum.json`.
-- **Target scope:** ~2,000–3,500 visible words (~12–20 min), 6–9 numbered
-  sections, 5–8 quick checks. Focus the main path on **one core mental model**;
-  put secondary architectures, proofs, runtime internals, and historical/security
-  deep dives in `details.aside.deeper` — or split into Part 1 (Intuition, Core
-  & Patterns) and Part 2 (Under the Hood).
-- **Canonical data flow:**
-  1. `<h2 id="s1"><span class="sec-num">1</span>Why do we even need this?</h2>`
-     — `.story` pain with real numbers + early visual before/after + quick
-     preview of the 2–4 real problems it unlocks.
-  2. **The rebuild (4–6 numbered sections)** — one fix per section forced by
-     the previous step's flaw, with **question/tension headings** and **one
-     running physical analogy** carried throughout (noting where it breaks).
-  3. **How can this break?** — 2–4 core gotchas, worst case, and when it is the
-     *wrong* tool.
-  4. **How you use this in interviews** — concrete patterns with before/after
-     examples (never a tiny afterthought table).
-  5. **What to say in the interview** — a 3–5 step spoken script.
-  6. `#summary`, `<div class="review" id="review">`, `#exercises` (`.exercise`
-     cards tiered `warm`, `core` with work-measuring tests, `stretch`), and
-     `nav.chapter-nav`. Point its links at the section neighbours; on track
-     pages `shell.js` rewrites them to follow the track.
-- **Inside each section (strictly intuition before formalism):**
-  1–2 sentences raising the question → physical picture (running analogy and/or
-  visual) → small mental-math numbers (3–8 items) → plain-English rule *then*
-  its CS name/symbol → 5–15 lines of commented Python if needed → `.keyidea` →
-  `.check`. Hard ideas get more space.
-- **Visual pacing:** First visual in Section 1 or 2; never more than 2
-  consecutive sections without a visual (`.figure`, inline SVG, or `.diagram` —
-  plain tables and code blocks do not count).
-- **Quick checks (`.check`):** `.q`, 3 buttons in `.opts` (one `data-correct`),
-  `.fb.right`, and `.fb.wrong` (re-teaching from a *different* angle). Test
-  mental models, predictions, and "what breaks if X changes" — never detached
-  math/probability trivia or pure terminology recall.
-- **Optional asides:** `details.aside.another` ("Explain it another way") and
-  `details.aside.deeper` ("Go deeper") for secondary architectures, proofs, and
-  senior/production internals.
-- **Voice:** Warm, direct mentor talking to a smart friend — never dry
-  conclusion-first textbook prose. Short sentences, one running everyday
-  analogy, small head-traceable numbers. Define every term the first time it
-  appears. Never "simply", "obviously" or "trivially". The full method is in
-  `.claude/skills/teach/SKILL.md` and `.claude/skills/write-chapter/SKILL.md`.
+## An episode is four things
 
-## Older box pages (legacy)
+| File | What it is |
+|---|---|
+| `episodes/<id>.html` | The page: scenes, visuals, predictions, "your move" blocks |
+| `episodes/<id>.json` | The checkpoints: which tests each owns, what it teaches and uses, its incidents and hints, the boss round |
+| `kestrel/<pkg>/<pkg>.go` | The reader's file: documented functions that `panic("not started")` |
+| `kestrel/<pkg>/<pkg>_test.go` | The judge: ordinary table-driven Go tests wrapped in `judge.Run` |
 
-Most chapter 1 and 2 pages are still stacks of collapsible `details.box`
-panes. Don't write new pages in that format; rewrite them as book chapters.
+Plus, when the episode has a finale, `kestrel/cmd/<pkg>/main.go`: a small
+program that runs the reader's functions on the story's data.
 
-## Visualizations
+Ids are `s<season>e<two digits>`. Packages are named for the sol (`sol1`,
+`sol2`, …) or the thing being built. One episode is one sitting: 60 to 90
+minutes, most of it typing.
 
-Use the helpers in `assets/viz.js` (no libraries, no build step):
+## Arc of the page
 
-- `V.player(el, { frames, draw })`: step-through player (first / prev / play / next / speed).
-  Build an array of frames up front; each frame can carry a `msg` caption.
-- `V.cells(values, { cls, ptrs })`: an array drawn as cells with indexes and pointer labels.
-- `V.binaryTree(svg, root, { cls })`: lays out and draws `{val, left, right}` trees.
-- `V.graph(svg, nodes, edges, { directed })`: node-link graph with fixed coordinates.
+1. **Cold open** (under 150 words, in the world, no learning outcomes, no
+   code): where we are, what broke, who is at risk, the deadline. Real numbers.
+2. **Status board** (`div.mission` > `div.sysboard` of `a.sys[data-cp-light]`
+   tiles): the 5 to 7 things the reader will bring online, each phrased as the
+   story's question, never as a topic. Then the three windows: this page, the
+   editor, `make play`.
+3. **Scenes** (5 to 7). Each `h2` is the story's question, followed by a
+   `p.stamp` with the time and place. Inside a scene, always in this order:
+   - **Situation.** The job, its actual data, and what goes wrong if nobody
+     does it.
+   - **By hand first.** A picture of the data and, where it fits, a
+     `div.predict` the reader answers for small numbers before any syntax.
+   - **The tool.** The Go this job needs and no more, picture before code.
+     Teach it on a *neighbouring* job in the same world (the airlock door
+     while the task is the air sensor), so the worked example is never the
+     checkpoint's answer. Plain words first, then the real name.
+   - **Your move** (`div.checkpoint[data-cp="N"]`). One paragraph: the
+     function, what goes in, what comes out, the edge that bites.
+   - **Consequence.** Two or three sentences in which the thing just built
+     changes the story and hands over the next question.
+4. **Finale.** The last checkpoint composes the earlier ones, so the reader's
+   own functions run together; the runner then runs the finale program.
+5. **Debrief** (`h2#summary`). One table translating the day into the
+   vocabulary: what the story needed · what Go (or the field) calls it · the
+   trap. From Season 2 it also carries the cost of each tool, and the report
+   to Okafor.
+6. **Now without the story** (`h2#boss`). Two or three bare, timed prompts:
+   write it again from memory with no compiler, change one condition and
+   predict what breaks.
 
-Colors come from the theme tokens in `assets/style.css`, so visuals work in all
-four themes (Ayu Dark, Ayu Mirage, Gruvbox Dark Hard, Ayu Light). Cell and node states, with the same meaning in every chapter:
-`cmp` (being compared), `hl` (current or just written), `done` (final), `win`
-(in the window), `pivot`, `warn` (frontier), `bad` (rejected), `dim`.
+## Rules
 
-## Exercises (`exercise.py`, `test_exercise.py`)
+- **At most about 450 words between two "your move" blocks.** If a scene needs
+  more, it is two scenes.
+- **A visual in every scene, or every second scene**: inline SVG, a
+  `pre.diagram`, or a `V.player` stepper. Tables and code do not count.
+- **Every trap is an event in the story**, with a name, recorded as an
+  incident in the episode's JSON and in the bible's ledger.
+- **Tests stay context-free in what they check.** Function names are
+  pattern-shaped (`FindLeak`, `ParseReading`); the specification is the doc
+  comment on the stub; failure messages say what was called, what came back
+  and what was wanted, and name the trap when a test exists to catch one.
+- **Prove the tests** with `python3 tools/check_episode.py <pkg> --pass ref.go
+  --fail <one file per trap>`, with every solution kept outside the repo.
+  Solutions never enter the repo or the chat.
+- **Go only, standard library only.** Nothing can be downloaded on Mars.
+  Pages work offline from `file://`: no CDNs, no `fetch()`.
+- **Colours only through the theme tokens** at the top of `assets/style.css`,
+  so all four themes work. `shell.js` colours Go in `pre > code`; give any
+  other `<pre>` `class="plain"` (commands, output) or `class="diagram"`.
+- **First-day readers.** Until the syllabus says a Go feature has been taught,
+  do not make a stub depend on it. Sol 1 avoided named results for that
+  reason: `usable := …` inside a function with a result named `usable` does
+  not compile, and the message would have meant nothing yet.
 
-- The docstring states the problem, requirements, target complexity, and the
-  "say it out loud" questions. Keep the `Topic: XX.YY` line: the build script
-  uses it to link the exercise to its topic.
-- Stubs raise `NotImplementedError`. Never commit a solution in a stub you
-  generate for someone else.
-- Tests cover the prompt's example, empty/smallest input, duplicates,
-  boundaries, and (where cheap) a randomized check against a brute force.
-- Core exercise tests also **measure work** (count comparisons, reads or
-  copies, as `test_sorts.py` does), so a correct but slow solution fails.
-  Prove it with `python3 tools/check_exercise.py <name> --pass ref.py --fail slow.py`,
-  keeping both solutions outside the repo.
-- Module names must be unique across the repo.
+## `episodes/<id>.json`
 
-## Markdown worksheets
+```json
+{
+  "id": "s1e02", "season": "s1", "sol": 2,
+  "title": "Sol 2 · Roll Call",
+  "package": "sol2",
+  "requires": ["s1e01"],
+  "demo": "./cmd/sol2",
+  "brief": ["Two short paragraphs the runner prints at the start."],
+  "checkpoints": [
+    {
+      "title": "The system, as on the status board",
+      "match": "TestWhoIsOutside",
+      "build": "WhoIsOutside(roster, pings []string) []string",
+      "read": "#s1",
+      "story": "The scene in two sentences, for the terminal.",
+      "teaches": ["go.sets"],
+      "uses": ["go.loops", "go.slices"],
+      "incidents": [{"name": "The Empty Bunk", "rule": "One sentence the reader can carry into an interview."}],
+      "hints": ["A question that points at the idea.", "The property that unlocks it.", "The shape, in words, never in Go."]
+    }
+  ],
+  "boss": ["Bare, timed prompts for after the last checkpoint."]
+}
+```
 
-`design-case.md` (45-minute system design), `star-story.md` (behavioral),
-`lld-worksheet.md` (object-oriented design), `deep-dive.md` (past-project deep dive), `mock-log.md` (mock interview log).
+- `match` is a substring (or list of substrings) of the test function names
+  the checkpoint owns. Every test must belong to exactly one checkpoint.
+- `teaches` and `uses` are concept ids from `story/syllabus.json`.
+  `tools/build.py` fails if a checkpoint uses an idea that nothing has taught
+  yet, and reports which taught ideas are still owed their two callbacks.
+- `hints` climb three rungs: restate, the unlocking property, the shape in
+  words. `make hint` reveals them one at a time and records that it did.
+- `requires` lists episodes whose code this one imports.
+
+## Page pieces (`assets/book.js`, `assets/style.css`)
+
+- `<body data-root=".." data-page="episode" data-episode="s1e02">`, with
+  `<meta name="episode" content="s1e02">` in the head, and the scripts
+  `story.js`, `progress.js`, `viz.js`, `shell.js`, `book.js` in that order.
+- `p.stamp`: the scene's time and place.
+- `div.mission` + `div.sysboard` + `a.sys[data-cp-light="N"]` with a
+  `span.sys-state`; `p[data-cp-count]`.
+- `div.checkpoint[data-cp="N"]`: "your move". The label and the green state
+  are added by `book.js` and update by themselves as tests pass.
+- `div.predict[data-answer]` with `p.q`, `.fb.right`, `.fb.wrong`: a typed
+  answer; alternatives split by `|`; spacing, quotes and brackets ignored.
+  Prefer it to a quick check whenever the question is "what comes out?".
+- `div.check` with `p.q`, three buttons in `.opts` (one `data-correct`),
+  `.fb.right`, `.fb.wrong`: for "what happens?" questions whose wrong answers
+  are instructive. `.fb.wrong` re-teaches from a different angle and must make
+  sense to someone who picked either wrong option.
+- `div.keyidea`: one per scene, the rule in two sentences.
+- `details.aside.deeper`: optional depth (a second spelling, a language
+  detail), closed by default, never needed for the checkpoint.
+- `div.figure` with a `.cap` that says what to look at.
+
+## Visualizations (`assets/viz.js`, no libraries)
+
+- `V.player(el, { frames, draw, speed, extraControls })`: step-through player.
+  Build the frames up front; each carries a `msg` caption that says what just
+  happened, with the actual values.
+- `V.cells(values, { cls, ptrs, idx })`: a row of cells with pointer labels.
+- `V.binaryTree(svg, root, { cls })`, `V.graph(svg, nodes, edges, { directed })`.
+- `V.el`, `V.s` build HTML and SVG elements.
+
+Cell and node states mean the same thing everywhere: `cmp` being compared,
+`hl` current, `done` finished, `win` in the window, `pivot`, `warn`, `bad`,
+`dim`. One IIFE per figure in the script at the bottom of the page.
+
+## Tests (`kestrel/<pkg>/<pkg>_test.go`)
+
+- Ordinary Go: a table of cases, a loop, `t.Errorf` with the call, what came
+  back, and what was wanted. The reader will read these, so write them the way
+  good Go tests are written.
+- Wrap each test body in `judge.Run(t, func() { … })`. It turns "not started",
+  a panic and a loop that never ends into ordinary failures, so one broken
+  function cannot hide the others. Inside it, report with `t.Errorf`, never
+  `t.Fatalf`.
+- Cover the scene's example, the smallest input, the boundary, and every trap
+  the scene names. From Season 2, measure work as well as answers: count steps
+  through a wrapper type or use `testing.AllocsPerRun`, so a correct but slow
+  solution fails.
+- Name tests `Test<Function>_<WhatItChecks>`, so the checkpoint's `match` can
+  be the function's name.
+
+## Worksheets (`templates/worksheets/`)
+
+For the story-free side: `design-case.md` (45-minute system design),
+`lld-worksheet.md` (object design), `star-story.md` and `deep-dive.md` (the
+reader's own behavioral stories). `python3 tools/new.py case "Rate limiter"`
+copies one into `worksheets/`. Mock interviews are logged in
+`worksheets/mock-log.md`.

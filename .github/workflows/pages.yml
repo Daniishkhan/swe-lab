@@ -1,7 +1,6 @@
-# Publish the lab's pages (index.html, python-cheatsheet.html,
-# assets/, and every sections/**/*.html) to GitHub Pages on each push to main.
-# Python exercises, notes, story bank, mock log, .claude/, tools and templates
-# are left out on purpose.
+# Publish the pages (index.html, practice.html, assets/, episodes/*.html) to
+# GitHub Pages on each push to main. The Go code, the story bible, tools and
+# templates are left out on purpose: links to them open the file on GitHub.
 name: Publish site
 
 on:
@@ -26,14 +25,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Regenerate curriculum.js
+      - name: Regenerate story.js and check the story hangs together
         run: python3 tools/build.py
       - name: Collect the pages
         run: |
-          mkdir -p _site
-          cp index.html python-cheatsheet.html _site/
+          mkdir -p _site/episodes
+          cp index.html practice.html _site/
           cp -r assets _site/
-          find sections -name '*.html' -exec cp --parents {} _site/ \;
+          cp episodes/*.html _site/episodes/
           touch _site/.nojekyll
           echo "Published files:" && find _site -type f | sort
       - uses: actions/configure-pages@v5

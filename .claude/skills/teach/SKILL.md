@@ -1,6 +1,6 @@
 ---
 name: teach
-description: Teach a swe-lab topic from first principles, then have Danish explain it back to expose the gaps. Use when Danish asks to learn, explain or be quizzed on a topic, says "I don't get X", and as the explanation method inside write-chapter.
+description: Teach a topic from first principles, then have Danish explain it back to expose the gaps. Use when Danish asks to learn, explain or be quizzed on something, says "I don't get X", and as the explanation method inside write-episode.
 ---
 
 # Teach from first principles
@@ -77,7 +77,7 @@ Intuition comes before formalism, strictly in this order:
 3. **Plain words, then the CS name:** explain the concept in everyday words
    first, *then* attach the formal term or symbol (e.g., "crowdedness" before
    "load factor `α`"). Define every term the first time it appears.
-4. **Code:** 5–15 lines of Python, only once the idea is already clear.
+4. **Code:** 5–15 lines of Go, only once the idea is already clear.
 
 When one way doesn't land, switch to a different one. Repeating the same
 explanation more slowly doesn't help.
@@ -130,6 +130,10 @@ fit in two sentences, the explanation isn't done.
 - Never write "simply", "obviously", "trivially" or "it's easy to see".
 - Say plainly when an answer is wrong. A correct model matters more than
   being agreeable.
-- Don't solve repo exercises here. If the question is about one, use `coach`.
-- If teaching in chat exposes something the chapter gets wrong or skips, say
-  so and offer to fix the chapter.
+- Teach inside the world when it helps: Kestrel Base, its cast and its
+  incidents (`story/bible.md`) are the running analogy the reader already has.
+  Use ideas only from episodes already played, unless asked to look ahead.
+- Don't solve an episode's checkpoints here. If the question is about one,
+  use `coach`.
+- If teaching in chat exposes something an episode gets wrong or skips, say
+  so and offer to fix the episode.
