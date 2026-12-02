@@ -45,25 +45,42 @@ one rung, then stop. Climb only when asked again or still stuck.
 A failing test is often the block. Explain what that test checks and what its
 message means. Don't explain how to change the code to pass it.
 
-## Works (or review asked): review like an interviewer
+## Debugging a broken checkpoint (`kind: "debug"`)
+
+Treat it like a production incident, not a guessing game. Before Danish edits a
+single line, coach them through:
+
+1. **Reproduce & read the exact failure.** What input failed, what came back,
+   and did it panic or return wrong data?
+2. **Form a hypothesis before touching code.** Point at the exact line in the
+   recovered function that explains that symptom.
+3. **Audit for sibling bugs.** Recovered code often hides more than one fault
+   (boundary error, missing guard clause, wrong loop exit, shared slice
+   mutation). Walk the incident ledger before calling the fix done.
+4. **From S1E7 onward:** ask what regression test would catch this exact bug if
+   someone reintroduced it next month.
+
+## Works (or review asked): review like a Staff (L6) interviewer
 
 Run the tests first. Then, briefly and in this order:
 
 1. **Correctness.** Walk the incident log (`index.html`, or the ledger in
    `story/bible.md`): empty input, one item, the boundary, zero versus
-   missing, a discarded error. If one breaks it, give the breaking input and
-   let Danish find the bug.
-2. **Cost.** Ask Danish to state the steps and the memory first, then confirm
-   or correct. Look for hidden work: appending in a loop without a capacity,
-   copying a slice by accident, string building with `+=`, a scan where a map
-   would do.
-3. **Go.** Is it what a Go programmer would write? Errors checked, names
-   short and clear, no needless else after a return, `gofmt` clean. Only what
-   a reviewer would actually raise.
-4. **The follow-up.** The one question a senior interviewer asks next: a
-   thousand times the data, a stream instead of a slice, two goroutines at
-   once, how would you test it. Get it answered out loud.
-5. **Say it out loud.** The 60-second explanation, as if reporting to Okafor.
+   missing, a discarded error, unexpected parameter values. If one breaks it,
+   give the breaking input and let Danish find the bug.
+2. **Cost & scale.** Ask Danish to state the steps, memory, and allocations
+   first, then confirm or correct. Look for hidden work: appending in a loop
+   without capacity, copying a slice or large struct by accident, string
+   building with `+=`, a scan where a map would do, lock held during I/O.
+3. **Go & API craft.** Is it idiomatic Go? Errors checked and wrapped cleanly,
+   names short and clear, no needless else after a return, `gofmt` clean, narrow
+   interfaces, clean failure contracts. Only raise what a Staff reviewer would
+   actually flag.
+4. **The L6 follow-up.** Push one level deeper: 100× data, streaming/bounded
+   RAM, concurrent callers, partial network/disk failure, backward-compatible
+   evolution without breaking callers, or how you'd monitor/debug it live.
+5. **Say it out loud.** The 60-second explanation, as if reporting to Okafor or
+   defending a design choice to an L6 panel.
 
 Point at problems; don't rewrite. Naming a standard tool in one line is fine
 ("`slices.Contains` does that scan for you").

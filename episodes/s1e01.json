@@ -6,12 +6,13 @@
  "package": "sol1",
  "demo": "./cmd/sol1",
  "brief": [
-  "Kestrel Base, Mars. Twelve crew, eight oxygen tanks, one greenhouse, and a resupply ship that is 400 sols away. Last night a dust storm wiped the base computer. Every automatic check is gone, and the crew is watching the air with clipboards.",
-  "You are the only one who writes software. Bring the seven systems back online, one at a time, before the base goes to sleep tonight. The episode page tells each scene; this window tells you what is still broken."
+  "Kestrel Base, Mars. Twelve crew, eight oxygen tanks, one greenhouse, and a resupply ship that is 400 sols away. Last night a dust storm wiped the main hab computer. Isolated controller ROMs survived with K. Vega's buggy code, and the crew is watching the air with clipboards.",
+  "You are the only one who writes software. Bring seven systems back online before lights out — five built from scratch, two debugged from Vega's surviving controllers. The episode page tells each scene; this window tells you what is still broken."
  ],
  "checkpoints": [
   {
    "title": "Hab air sensor",
+   "kind": "build",
    "match": "TestAirStatus",
    "build": "AirStatus(o2 float64, ok bool) string",
    "read": "#s1",
@@ -30,7 +31,7 @@
     },
     {
      "name": "The Breach Nobody Saw",
-     "rule": "A number cannot say it is missing: zero is a real value. Carry an ok beside it, and decide 'missing' from the ok alone."
+     "rule": "A number cannot say it is missing: zero is a real value. Carry an ok beside it (the comma-ok idiom), and decide 'missing' from ok alone."
     }
    ],
    "hints": [
@@ -41,6 +42,7 @@
   },
   {
    "title": "Tank farm",
+   "kind": "build",
    "match": "TestUsableOxygen",
    "build": "UsableOxygen(tanks []int, floor int) int",
    "read": "#s2",
@@ -56,16 +58,17 @@
    ],
    "hints": [
     "Do it by hand for 40, 3, 25 and say out loud what you keep in your head between tanks.",
-    "You need one name that is created before the loop and changed inside it. Which tanks change it, and which leave it alone?",
-    "Shape: start a total at zero. For each level in tanks: if it is under the floor, move on to the next tank; otherwise add it to the total. After the loop, return the total."
+    "You need one accumulator created before the loop and updated inside it. Which tanks change it, and which leave it alone?",
+    "Shape: start a total at zero. For each level in tanks: if it is under the floor, skip it; otherwise add it to the total. After the loop, return the total."
    ]
   },
   {
    "title": "Airlock",
+   "kind": "debug",
    "match": "TestVentSteps",
-   "build": "VentSteps(pressure, step int) ([]int, error)",
+   "build": "Debug VentSteps(pressure, step int) ([]int, error)",
    "read": "#s3",
-   "story": "08:00. Two tanks read zero and someone has to go outside. The airlock must let its air out in holds, and the last hold must be zero. The old script's last hold was not.",
+   "story": "08:00. Two tanks read zero and someone has to go outside. You pulled K. Vega's old VentSteps off the airlock controller ROM — the exact code behind last year's cracked-visor incident. Diagnose every bug and fix it.",
    "teaches": [
     "go.for",
     "go.errors"
@@ -82,17 +85,18 @@
     }
    ],
    "hints": [
-    "Write out by hand what should come back for 100, for 90, and for 0. What is the same about the last item every time?",
-    "A counting loop that runs while the pressure is still above zero gives you every hold except the last one. Zero is the one hold you can always add yourself, after the loop.",
-    "Shape: first, if the pressure is negative or the step is below 1, return nil and an error. Then walk p from pressure downward by step while p is above 0, appending each p. Append one 0 at the end, and return the holds with a nil error. Check what your version gives for 0 and for 20."
+    "Read Vega's VentSteps in sol1.go line by line and run 100/20, 90/20, 0/20, and 100/0 through it on paper. How many distinct bugs are hiding in those nine lines?",
+    "There are two classes of bugs: invalid inputs silently return a fake slice instead of nil and an error, and the loop stops while pressure is still above zero — missing the final 0 on both even and odd starting pressures.",
+    "Shape: add guard clauses at the top so negative pressure or step below 1 returns nil and an error (import \"errors\"). Let the loop collect every positive hold, then append one final 0 after the loop and return holds, nil."
    ]
   },
   {
    "title": "Greenhouse dome",
+   "kind": "debug",
    "match": "TestFindLeak",
-   "build": "FindLeak(panels [][]int, limit int) (int, int, bool)",
+   "build": "Debug FindLeak(panels [][]int, limit int) (int, int, bool)",
    "read": "#s4",
-   "story": "11:30. Frost on the dome means a panel is leaking. The dome is round, so its rows of panels are different lengths. Find the first leaking panel and stop looking the moment you have it.",
+   "story": "11:30. Frost on the dome means a panel is leaking. You pulled K. Vega's FindLeak off the greenhouse sensor board: it compiles, but crashes on uneven rows, flags normal seepage, and sends crews to the wrong panel. Diagnose and fix it.",
    "teaches": [
     "go.early-return",
     "go.multiple-returns"
@@ -105,17 +109,18 @@
    "incidents": [
     {
      "name": "The Wrong Panel",
-     "rule": "break leaves only the loop it is standing in. To stop a search, put it in a function and return the moment you have the answer."
+     "rule": "break leaves only the loop it is standing in. To stop a search across nested loops, put it in a function and use early return the moment you have the answer."
     }
    ],
    "hints": [
-    "You have the one-row version on the page. What changes when there are rows above and below it?",
-    "Two numbers describe a panel: which row, and where in that row. The inner walk has to use the length of the row it is in, not the length of the first row.",
-    "Shape: for each row number r, for each position c in that row: if that reading is above the limit, return r, c and true at once. If both walks finish, return 0, 0 and false."
+    "Read Vega's FindLeak in sol1.go and list every bug the tests expose: how it bounds the inner loop, how it compares against limit, and what happens right after break.",
+    "Three separate bugs: len(panels[0]) assumes every row matches row 0, >= flags readings equal to limit, and break only exits the inner loop so later rows overwrite the first leak.",
+    "Shape: walk each row r and each column c in that row (using that row's own length or range). If the reading is strictly above limit, return r, c, true immediately. If both loops finish, return 0, 0, false."
    ]
   },
   {
    "title": "Radio link",
+   "kind": "build",
    "match": "TestParseReading",
    "build": "ParseReading(text string) (float64, bool)",
    "read": "#s5",
@@ -132,7 +137,7 @@
    "incidents": [
     {
      "name": "The Zero That Wasn't",
-     "rule": "A function that fails still hands back a value: the zero value. Throw its error away and that zero looks exactly like data. Look at err before you trust what came with it."
+     "rule": "A function that fails still hands back a value: the zero value. Throw its error away with _ and that zero looks exactly like data. Look at err before you trust what came with it."
     }
    ],
    "hints": [
@@ -143,6 +148,7 @@
   },
   {
    "title": "Supply planner",
+   "kind": "build",
    "match": "TestSolsOfAir",
    "build": "SolsOfAir(oxygen, burn, regrow, horizon int) int",
    "read": "#s6",
@@ -157,7 +163,7 @@
    "incidents": [
     {
      "name": "The Good-News Loop",
-     "rule": "Before you run a loop that repeats on a condition, put a finger on the line that guarantees it ends. If nothing does, give it a second exit."
+     "rule": "Before you run a loop that repeats on a condition, put a finger on the line that guarantees termination. If nothing does, give it a second exit."
     }
    ],
    "hints": [
@@ -168,6 +174,7 @@
   },
   {
    "title": "The morning check",
+   "kind": "build",
    "match": "TestMorningCheck",
    "build": "MorningCheck(radioText string, tanks []int, burn, regrow int) (string, int, int)",
    "read": "#s7",
@@ -188,8 +195,8 @@
   }
  ],
  "boss": [
-  "8 minutes, blank editor in the practice hub, no compiler. Write two functions: one returns (row, col, found) for the first value above a limit in a grid whose rows have different lengths; one returns the countdown from n to 0 in steps of k, always ending on 0. Trace each by hand on its smallest input.",
-  "Change one condition: the rover's firmware starts sending the text NaN when its sensor fails. strconv.ParseFloat accepts that text with a nil error, and every comparison with NaN is false. Walk NaN through your ParseReading and AirStatus. Which word comes out, and what would you change?",
-  "Tomorrow, cold: rewrite SolsOfAir in an empty file in under 3 minutes, then say out loud what guarantees the loop ends."
+  "8 minutes, blank editor in the practice hub, no compiler. Write two functions: (1) return (row, col, found) for the first value strictly above a threshold in a jagged 2D slice; (2) return the step-down slice from n to 0 in steps of k, always ending on 0, returning (nil, error) on n < 0 or k < 1. Hand-trace each on its smallest valid input and one invalid input.",
+  "Change one condition (no compiler): in Go, strconv.ParseFloat(\"NaN\", 64) succeeds with a nil error, and every comparison with NaN (<, <=, >, >=, ==) is false. Trace NaN through a three-band if / else if / else classifier (below low, low..high, else high). Which branch runs, why is that dangerous, and how would you guard against it?",
+  "Tomorrow, cold (3 minutes, blank editor): write RetryCycles(budget, cost, refund, maxCycles int) int — how many cycles can start while budget >= cost, each spending cost then recovering refund, capped at maxCycles. State out loud the termination invariant."
  ]
 }

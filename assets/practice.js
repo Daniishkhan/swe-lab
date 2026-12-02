@@ -37,11 +37,11 @@
   // Tab 1: Bare-Editor Scratchpad + Multi-Mode Phase Timer
   // =========================================================================
   const MODES = {
-    drill25: { label: "25m Drill", total: 25 * 60, fmt: "Google Coding", phases: [[3, "Clarify constraints & examples"], [9, "Brute force → Optimal + sign-off"], [19, "Clean code (no execution)"], [24, "Literal trace table & edges"], [25, "Log this run"]] },
-    google45: { label: "45m Google Coding", total: 45 * 60, fmt: "Google Coding", phases: [[5, "Clarify bounds & 3 examples"], [15, "Brute force → Optimal + sign-off"], [32, "Clean code (no run)"], [40, "Literal trace table & edges"], [45, "Wrap & escalating follow-ups"]] },
-    design45: { label: "45m System Design", total: 45 * 60, fmt: "System Design", phases: [[5, "Requirements & scope cuts"], [10, "Back-of-envelope math"], [18, "API & data model"], [26, "High-level architecture"], [38, "Black-box deep dive"], [45, "Failures, SLOs & rollout"]] },
-    conc60: { label: "60m Concurrency", total: 60 * 60, fmt: "Concurrency", phases: [[6, "Clarify thread-safety & limits"], [16, "Locking / async architecture"], [42, "Implementation + no lock during I/O"], [52, "Race-catching tests"], [60, "Deadlock & starvation proof"]] },
-    levels90: { label: "90m 4-Level Build", total: 90 * 60, fmt: "Practical 4-Level", phases: [[15, "Level 1 + modular skeleton + tests"], [35, "Level 2 without rewriting L1"], [65, "Level 3 (TTL / scan / quota)"], [90, "Level 4 (transactions / rollback)"]] },
+    drill25: { label: "25m Drill", total: 25 * 60, fmt: "L6 Coding", phases: [[3, "Clarify constraints & examples"], [9, "Brute force → Optimal + invariants"], [19, "Clean Go (no execution)"], [24, "Literal trace table & edges"], [25, "Log this run"]] },
+    google45: { label: "45m L6 Coding", total: 45 * 60, fmt: "L6 Coding", phases: [[5, "Clarify bounds & 3 examples"], [14, "Brute force → Optimal + invariants"], [30, "Clean Go (no run)"], [38, "Literal trace table & edges"], [45, "Escalating scale/concurrency follow-ups"]] },
+    design45: { label: "45m L6 System Design", total: 45 * 60, fmt: "L6 System Design", phases: [[5, "Ambiguity framing & non-goals"], [10, "Capacity + Cost / Build-vs-Buy math"], [15, "API & team ownership boundaries"], [24, "Data model & architecture"], [36, "Black-box deep dive"], [45, "Minute-25 pivot, migration & SLOs"]] },
+    conc60: { label: "60m Concurrency / Debug", total: 60 * 60, fmt: "Concurrency / Debug", phases: [[6, "Clarify thread-safety, SLOs & limits"], [16, "Locking / async architecture or root cause"], [42, "Fix/implement + no lock during I/O"], [52, "Race-catching & fault-injection tests"], [60, "Deadlock, leak & rollout proof"]] },
+    levels90: { label: "90m 4-Level Build", total: 90 * 60, fmt: "Practical 4-Level", phases: [[15, "Level 1 + modular Go skeleton + tests"], [35, "Level 2 without rewriting L1"], [65, "Level 3 (TTL / scan / quota)"], [90, "Level 4 (transactions / rollback)"]] },
   };
   let curMode = "google45", left = MODES[curMode].total, timer = null;
   const phaseEl = h("div", { class: "small muted", style: "text-transform:uppercase;letter-spacing:.08em;font-weight:700" });
@@ -56,7 +56,7 @@
     clockEl.classList.toggle("warn", left <= 300);
     const elapsed = (MODES[curMode].total - left) / 60;
     const p = MODES[curMode].phases.find(([end]) => elapsed < end) || MODES[curMode].phases[MODES[curMode].phases.length - 1];
-    phaseEl.textContent = left === 0 ? "Time's up — log your self-score honestly" : (timer ? "Now · " : "Ready · ") + p[1];
+    phaseEl.textContent = left === 0 ? "Time's up — log your honest L6 self-score" : (timer ? "Now · " : "Ready · ") + p[1];
   }
   function stopTimer() { if (timer) { clearInterval(timer); timer = null; startBtn.textContent = "Start"; } }
   startBtn.addEventListener("click", () => {
@@ -86,7 +86,7 @@
     autocomplete: "off",
     autocorrect: "off",
     autocapitalize: "off",
-    placeholder: "// Bare-editor scratchpad (no autocomplete, no compiler)\n// 1. Clarify the constraints and write one example\n// 2. Brute force and its cost, then the better idea and its cost\n// 3. Code it cleanly\n// 4. Trace it by hand on a normal case, the empty case, and one boundary",
+    placeholder: "// Bare-editor scratchpad (no autocomplete, no compiler)\n// 1. Clarify constraints, edge cases, and concrete examples\n// 2. State brute force + exact cost, then optimal invariant + cost\n// 3. Write clean, idiomatic Go\n// 4. Trace line-by-line on normal, empty, and boundary cases",
   });
   editor.value = store.get("scratch", "");
   const statsEl = h("span", {});
@@ -117,9 +117,9 @@
   const CHECKS = [
     "Clarified input bounds, types, duplicates, empty case, and confirmed a concrete example",
     "Stated brute force + exact time/space complexity before optimizing",
-    "Got buy-in on optimal approach and complexity before writing code",
+    "Named the core invariant and got buy-in before writing code",
     "Dry-ran line-by-line with a variable table on normal, empty, and boundary cases",
-    "Prepared a crisp answer for 100x scale, streaming/bounded RAM, or concurrency follow-up",
+    "Prepared a crisp answer for 100× scale, streaming/bounded RAM, concurrency, or failure modes",
   ];
   const checkState = store.get("bareChecks", {});
   const checklist = h("details", { class: "aside", open: true },
@@ -170,18 +170,18 @@
     editorRefs);
 
   // =========================================================================
-  // Tab 2: Mock & Drill Log
+  // Tab 2: Mock & Drill Log (Staff / L6 Bar)
   // =========================================================================
   let logs = store.get("mockLogs", []);
-  const FORMATS = ["Google Coding", "Practical 4-Level", "Concurrency", "System Design", "Low-Level Design", "Behavioral / G&L", "Past-Project Deep Dive", "Hiring Manager", "Full Loop"];
+  const FORMATS = ["L6 Coding", "Practical 4-Level", "Concurrency / Debug", "Production Debugging", "L6 System Design", "Low-Level Design", "L6 Behavioral / Leadership", "Past-Project Deep Dive", "Hiring Manager", "Full L6 Loop"];
   const logDate = h("input", { type: "date", value: new Date().toISOString().slice(0, 10) });
   const logFmt = h("select", {}, FORMATS.map((f) => h("option", { value: f }, f)));
-  const logPrompt = h("input", { type: "text", placeholder: "e.g. Concurrent web crawler w/ per-host cap" });
+  const logPrompt = h("input", { type: "text", placeholder: "e.g. Multi-region payment ledger w/ minute-25 pivot" });
   const logTime = h("input", { type: "text", value: "45m", placeholder: "45m" });
   const logSelf = h("select", {}, ["1", "2", "3", "4"].map((v) => h("option", { value: v, selected: v === "3" ? "" : null }, v)));
   const logMock = h("select", {}, ["", "1", "2", "3", "4"].map((v) => h("option", { value: v }, v || "—")));
-  const logWell = h("input", { type: "text", placeholder: "Clean scoping, caught edge case in dry-run" });
-  const logFix = h("input", { type: "text", placeholder: "Spent too long before coding; drill Dijkstra" });
+  const logWell = h("input", { type: "text", placeholder: "Crisp non-goals, priced build-vs-buy, strong migration plan" });
+  const logFix = h("input", { type: "text", placeholder: "Drifted into L5 boxes before framing ambiguity; drill hot-key sharding" });
   const logTableHost = h("div", {});
   const logStats = h("div", { class: "cov-strip" });
 
@@ -193,15 +193,15 @@
     const avgMock = mScored.length ? (mScored.reduce((a, r) => a + Number(r.mock), 0) / mScored.length).toFixed(1) : "—";
     logStats.append(
       h("span", { class: "cov-pill ok" }, `${logs.length} runs logged`),
-      h("span", { class: "cov-pill" }, `Avg self: ${avgSelf} / 4`),
-      h("span", { class: "cov-pill" }, `Avg mock: ${avgMock} / 4`));
+      h("span", { class: "cov-pill" }, `Avg self (L6): ${avgSelf} / 4`),
+      h("span", { class: "cov-pill" }, `Avg mock (L6): ${avgMock} / 4`));
 
     if (!logs.length) {
-      logTableHost.replaceChildren(h("div", { class: "callout" }, "No mocks or timed drills logged yet. Complete a run and log it above—your scores track readiness across all formats."));
+      logTableHost.replaceChildren(h("div", { class: "callout" }, "No mocks or timed drills logged yet. Score 1 = no hire, 2 = L5 down-level, 3 = L6 hire, 4 = strong L6 hire."));
       return;
     }
     logTableHost.replaceChildren(h("div", { class: "table-wrap" }, h("table", {},
-      h("thead", {}, h("tr", {}, ["Date", "Format", "Prompt", "Time", "Self / Mock", "What went well", "What to fix", ""].map((t) => h("th", {}, t)))),
+      h("thead", {}, h("tr", {}, ["Date", "Format", "Prompt", "Time", "Self / Mock (L6)", "What went well", "What to fix", ""].map((t) => h("th", {}, t)))),
       h("tbody", {}, logs.map((r, idx) => h("tr", {},
         h("td", {}, r.date),
         h("td", {}, h("span", { class: "badge" }, r.fmt)),
@@ -233,7 +233,7 @@
 
   const exportLogBtn = h("button", { class: "btn", type: "button" }, "Copy Markdown for mock-log.md");
   exportLogBtn.addEventListener("click", () => {
-    const header = "| Date | Format | Prompt | Time | Score: self / mock (1-4) | What went well | What to fix |\n|---|---|---|---|---|---|---|";
+    const header = "| Date | Format | Prompt | Time | Score: self / mock (1-4, L6) | What went well | What to fix |\n|---|---|---|---|---|---|---|";
     const rows = logs.map((r) => `| ${r.date} | ${r.fmt} | ${r.prompt} | ${r.time} | ${r.self} / ${r.mock || "-"} | ${r.well} | ${r.fix} |`);
     copyText([header, ...rows].join("\n"), exportLogBtn);
   });
@@ -243,8 +243,8 @@
       h("label", {}, "Date", logDate),
       h("label", {}, "Format", logFmt),
       h("label", {}, "Time", logTime),
-      h("label", {}, "Self score (1–4)", logSelf),
-      h("label", {}, "Mock score (1–4)", logMock),
+      h("label", {}, "Self score (1–4, L6)", logSelf),
+      h("label", {}, "Mock score (1–4, L6)", logMock),
       h("label", { class: "span-all" }, "Prompt / problem", logPrompt),
       h("label", {}, "What went well", logWell),
       h("label", {}, "Weakest moment / next drill", logFix),
@@ -254,13 +254,13 @@
   renderLogs();
 
   // =========================================================================
-  // Tab 3: STAR Story Bank Matrix (Parallel Behavioral Track)
+  // Tab 3: Real-Career Staff (L6) STAR Story Matrix (Parallel L6 Weekly Track)
   // =========================================================================
-  const DIMS = ["Ownership", "Conflict", "Failure", "Influence", "Mentoring", "Prioritization", "Deep dive", "Ambiguity", "Tradeoffs / Scope"];
+  const DIMS = ["Tech Strategy", "Cross-Org Influence", "Ambiguity & Scope", "Build vs Buy / Cost", "Org Multiplier", "Ownership", "Conflict", "Failure", "Deep Dive"];
   let stories = store.get("starStories", []);
-  const stTitle = h("input", { type: "text", placeholder: "e.g. Zero-downtime payments shard migration" });
-  const stHook = h("input", { type: "text", placeholder: "10-sec hook + headline metric (e.g. cut p99 65%)" });
-  const stNotes = h("textarea", { rows: 3, placeholder: "S / T / A (say 'I') / R (numbers) / Reflection (what you'd change)" });
+  const stTitle = h("input", { type: "text", placeholder: "e.g. Zero-downtime payments shard migration across 4 teams" });
+  const stHook = h("input", { type: "text", placeholder: "10-sec hook + org metric (e.g. cut p99 65%, saved $400k/yr)" });
+  const stNotes = h("textarea", { rows: 3, placeholder: "S (org stakes) / T (Staff scope) / A ('I', alternatives killed, alignment) / R (numbers + lasting leverage) / Reflection" });
   const dimBoxes = {};
   const dimWrap = h("div", { class: "star-tags" }, DIMS.map((d) => {
     const cb = h("input", { type: "checkbox" });
@@ -276,7 +276,7 @@
       return h("span", { class: "cov-pill " + (cnt ? "ok" : "miss") }, `${d}: ${cnt}`);
     }));
     if (!stories.length) {
-      storyHost.replaceChildren(h("div", { class: "callout" }, "Goal: 6 to 8 crisp STAR stories covering every pill above (amber = gap to fill on Sunday's Parallel Behavioral hour)."));
+      storyHost.replaceChildren(h("div", { class: "callout" }, "Parallel L6 Weekly Track (from Week 1): build 6 to 8 real-career Staff stories covering every L6 dimension above (amber = gap to excavate this week). Real Staff stories come from your actual career, never from Mars."));
       return;
     }
     storyHost.replaceChildren(h("div", { class: "table-wrap" }, h("table", {},
@@ -287,7 +287,7 @@
         h("td", {}, h("button", { class: "copy-btn", type: "button", onclick: () => { stories.splice(idx, 1); store.set("starStories", stories); renderStories(); } }, "Delete"))))))));
   }
 
-  const addStoryBtn = h("button", { class: "btn primary", type: "button" }, "Save STAR story");
+  const addStoryBtn = h("button", { class: "btn primary", type: "button" }, "Save Staff STAR story");
   addStoryBtn.addEventListener("click", () => {
     if (!stTitle.value.trim()) { stTitle.focus(); return; }
     const dims = DIMS.filter((d) => dimBoxes[d].checked);
@@ -306,15 +306,18 @@
   });
 
   const storyRefs = h("p", { class: "small muted", style: "margin:10px 0 0" },
-    "Phase 0 reference: ",
-    h("a", { href: "sections/14-behavioral-leadership/concepts/project-deep-dive.html" }, "Flagship project deep dive & 60-sec intro (14.01)"));
+    "Worksheet templates: scaffold one with ",
+    h("code", {}, 'python3 tools/new.py deepdive "Project"'), " or ",
+    h("code", {}, 'python3 tools/new.py story "Title"'),
+    " (see ", h("a", { href: "templates/worksheets/deep-dive.md" }, "deep-dive.md"),
+    " and ", h("a", { href: "templates/worksheets/star-story.md" }, "star-story.md"), ").");
 
   panes.stories = h("section", {},
     h("div", { class: "hub-form" },
       h("label", {}, "Story title", stTitle),
-      h("label", {}, "One-line hook + metric", stHook),
-      h("label", { class: "span-all" }, "STAR notes (Situation · Task · Action ('I') · Result · Reflection)", stNotes),
-      h("div", { class: "span-all" }, h("div", { class: "small muted" }, "Maps to Google G&L & Big Tech senior dimensions:"), dimWrap),
+      h("label", {}, "One-line hook + org metric", stHook),
+      h("label", { class: "span-all" }, "L6 STAR notes (Situation · Task · Action ('I', killed alternatives) · Result + Leverage · Reflection)", stNotes),
+      h("div", { class: "span-all" }, h("div", { class: "small muted" }, "Maps to Big Tech Staff (L6) leadership & impact dimensions:"), dimWrap),
       h("div", { class: "span-all", style: "display:flex;gap:8px;flex-wrap:wrap" }, addStoryBtn, exportStoryBtn)),
     covHost,
     storyHost,

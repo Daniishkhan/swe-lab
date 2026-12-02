@@ -1,7 +1,23 @@
 {
  "title": "Kestrel",
- "premise": "A serial novel that teaches computer science and engineering by making you rebuild a Mars base's software in Go, one sol at a time.",
+ "premise": "A serial novel that teaches computer science and engineering by making you rebuild a Mars base's software in Go, one sol at a time — paired with a weekly Staff (L6) system design and behavioral track from Week 1.",
  "note": "The map of everything the story must eventually teach. Order inside a season is a suggestion; the story decides. Each episode says what its checkpoints teach and use in episodes/<id>.json, and tools/build.py checks those ids against this list. weight: 0 asked almost everywhere, 1 often, 2 nice to have. drills are story-free problems for the boss rounds and gates.",
+ "parallel_track": [
+  {
+   "id": "l6-design",
+   "cadence": "1× per week · from Week 1",
+   "title": "L6 System Design Case",
+   "bar": "45 minutes on a design worksheet (tools/new.py case): ambiguity framing & non-goals, build-vs-buy & cost math, black-box deep dive, cross-team boundaries, zero-downtime migration, and a minute-25 pivot.",
+   "ask": "mock interview, L6 system design (45 minutes, with minute-25 pivot)"
+  },
+  {
+   "id": "l6-behavioral",
+   "cadence": "1× per week · from Week 1",
+   "title": "Real-Career Staff Story & Deep Dive",
+   "bar": "Excavate 1 real project or cross-team leadership story per week in Practice Hub's STAR Matrix (tools/new.py story / deepdive). Real Staff scope comes from your career, never from Mars.",
+   "ask": "mock interview, Staff (L6) behavioral & past-project deep dive, 45 minutes"
+  }
+ ],
  "seasons": [
   {
    "id": "s1",
@@ -960,6 +976,12 @@
      "weight": 1
     },
     {
+     "id": "craft.profiling-live-debug",
+     "name": "Finding leaks and bottlenecks in a running system",
+     "detail": "pprof CPU, heap, goroutine and mutex profiles; go test -race; go tool trace; diagnosing goroutine leaks and OOMs live",
+     "weight": 0
+    },
+    {
      "id": "conc.scheduler",
      "name": "Capstone: the job scheduler",
      "detail": "Capstone 2: Thread-safe priority task scheduler with per-tenant rate limiting, idempotency keys & retries (mini_scheduler)",
@@ -968,7 +990,7 @@
     {
      "id": "round.concurrency",
      "name": "The concurrency coding round",
-     "detail": "Concurrency-focused coding",
+     "detail": "Concurrency-focused coding and production debugging",
      "weight": 1
     }
    ]
@@ -979,13 +1001,13 @@
    "sols": "200 to 300",
    "language": "Go",
    "world": "Rovers beyond the ridge, an orbiter overhead, and Earth between 3 and 22 light-minutes away. Every message can arrive late, twice, or never.",
-   "forces": "Bytes on a wire: sockets, protocols, timeouts, retries, and interfaces that survive them.",
+   "forces": "Bytes on a wire: sockets, connection lifecycles, wire debugging, fault-injection testing, protocols, timeouts, retries, and APIs that survive them.",
    "gates": [
     {
      "id": "g4",
-     "title": "System design round 1: foundations",
-     "bar": "45 minutes, out loud, on a worksheet: scope, numbers, API, data model, the hard part, what fails first. Score 3 or better.",
-     "ask": "mock interview, system design (foundations: rate limiter or URL shortener), 45 minutes"
+     "title": "System design round 1: L6 foundations",
+     "bar": "45 minutes, out loud, on a worksheet: ambiguity framing & non-goals, cost/build-vs-buy math, API, data model, black-box deep dive, what fails first. Score 3 or better at L6.",
+     "ask": "mock interview, L6 system design (foundations: rate limiter or URL shortener), 45 minutes"
     }
    ],
    "concepts": [
@@ -1004,7 +1026,13 @@
     {
      "id": "net.tcp",
      "name": "What the wire promises and what it does not",
-     "detail": "TCP vs UDP: handshake, ordering, retransmission, flow control, head-of-line blocking",
+     "detail": "TCP vs UDP: handshake, ordering, retransmission, flow control, congestion control, head-of-line blocking",
+     "weight": 0
+    },
+    {
+     "id": "net.connection-pooling",
+     "name": "Connections are finite: pooling, keep-alive & TIME_WAIT",
+     "detail": "TCP connection lifecycle (SYN/FIN/TIME_WAIT), ephemeral port exhaustion, http.Transport pooling, TLS handshake cost, slow start",
      "weight": 0
     },
     {
@@ -1029,6 +1057,18 @@
      "id": "net.rpc",
      "name": "Calling a function on another machine",
      "detail": "RPC: request ids, deadlines, serialization, versioning",
+     "weight": 0
+    },
+    {
+     "id": "net.wire-debugging",
+     "name": "Reading the wire when both ends blame the other",
+     "detail": "Inspecting live traffic and framing bugs with structured wire logs, ss/tcpdump, MTU/fragmentation, reverse proxy and L7 routing faults",
+     "weight": 0
+    },
+    {
+     "id": "craft.fault-injection",
+     "name": "Proving it survives a bad network before shipping",
+     "detail": "Deterministic fault-injecting transports and disks: drop, delay, duplicate, reorder, partial writes, crash-mid-write",
      "weight": 0
     },
     {
@@ -1263,32 +1303,62 @@
   },
   {
    "id": "s6",
-   "title": "Sol 400",
-   "sols": "400 onward",
-   "language": "Go and design docs",
-   "world": "The ship lands. Sixty new people, a junior engineer who reports to you, and a review board on Earth that wants every design defended.",
-   "forces": "System design at scale, operating what you built, and leading other engineers.",
+   "title": "Staff / L6 Track",
+   "sols": "Industry & Review Board",
+   "language": "Go & L6 design docs",
+   "world": "The Mars scaffolding comes off. Real-world Big Tech L6 system design cases, cross-org architecture, technical strategy, and hiring-committee calibration — also run in parallel from Week 1.",
+   "forces": "Ambiguity framing, build-vs-buy & cost economics, cross-team architecture, operating at scale, and Staff-level technical leadership.",
    "gates": [
     {
      "id": "g6a",
-     "title": "System design round 3, with a pivot",
-     "bar": "45 minutes on a ledger or job scheduler, with a requirement changed at minute 25. Score 3 or better.",
-     "ask": "mock interview, system design with a minute-25 requirement change, 45 minutes"
+     "title": "L6 System Design, with a pivot",
+     "bar": "45 minutes on a ledger, scheduler, or multi-region platform: ambiguity framing & non-goals, cost/build-vs-buy, black-box deep dive, zero-downtime migration, and a minute-25 org or scale pivot. Score 3+ at L6.",
+     "ask": "mock interview, L6 system design with minute-25 pivot, 45 minutes"
     },
     {
      "id": "g6b",
-     "title": "Full loop rehearsal",
-     "bar": "Half a day, back to back, no feedback between rounds: two coding, one system design, one behavioral. Score 3 or better on each.",
-     "ask": "mock interview, full onsite loop, 45 minutes per round"
+     "title": "Full Staff (L6) loop rehearsal",
+     "bar": "Half a day, back to back, no feedback between rounds: coding + practical/debugging + L6 system design + L6 behavioral/deep dive. Hiring-committee call: Hire L6 or Strong Hire L6.",
+     "ask": "mock interview, full Staff (L6) onsite loop, 45 minutes per round"
     },
     {
      "id": "g6c",
-     "title": "Behavioral and leadership round",
-     "bar": "45 minutes: three of your own stories at senior scope, plus two leadership hypotheticals.",
-     "ask": "mock interview, senior behavioral and leadership, 45 minutes"
+     "title": "Staff (L6) behavioral, leadership & deep dive",
+     "bar": "45 minutes: three of your own real-career stories at Staff/cross-org scope, plus two L6 leadership hypotheticals (multi-team deadlock, technical strategy under ambiguity).",
+     "ask": "mock interview, Staff (L6) behavioral and leadership, 45 minutes"
     }
    ],
    "concepts": [
+    {
+     "id": "staff.ambiguity-scoping",
+     "name": "Framing an ambiguous problem & deciding what not to build",
+     "detail": "Turning vague org/product goals into a crisp engineering charter, explicit non-goals, and phased v1 scope cuts",
+     "weight": 0
+    },
+    {
+     "id": "staff.economics-build-vs-buy",
+     "name": "Pricing engineering time, hardware & build-vs-buy",
+     "detail": "Infra cost vs. engineering/ops cost math, vendor lock-in, knowing when boring off-the-shelf beats bespoke",
+     "weight": 0
+    },
+    {
+     "id": "staff.org-architecture",
+     "name": "Designing across team boundaries (Conway's Law)",
+     "detail": "Domain and API ownership boundaries, independent deployments, strangler migrations across teams, deprecation contracts",
+     "weight": 0
+    },
+    {
+     "id": "staff.technical-strategy",
+     "name": "Writing a 1-to-2-year technical strategy & roadmap",
+     "detail": "Identifying structural leverage, aligning competing teams without authority, sequencing multi-quarter bets",
+     "weight": 0
+    },
+    {
+     "id": "staff.l6-calibration",
+     "name": "Staff (L6) hiring-committee calibration & down-level traps",
+     "detail": "L5 vs L6 signals in design, deep dive, and leadership; avoiding scope, ambiguity, and org-impact down-levels",
+     "weight": 0
+    },
     {
      "id": "design.requirements",
      "name": "Requirements gathering & scoping",

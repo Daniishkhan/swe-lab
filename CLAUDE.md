@@ -2,15 +2,18 @@
 
 Kestrel is a serial novel that teaches computer science and engineering in Go.
 The reader plays the only software person on a Mars base and rebuilds its
-software one sol at a time. The goal behind the story is the working knowledge
-of a staff-level engineer and the fluency to show it in interviews at large
-companies: Go, data structures and algorithms, how the machine really runs
-code, concurrency, networking, storage, distributed systems, system design,
-and leading other engineers.
+software one sol at a time. The goal behind the story is a **Staff-level
+engineer (Big Tech L6 — Backend & Distributed Systems)** ready to interview on
+a **3–6 month timeline**: Go, data structures and algorithms, how the machine
+really runs code, concurrency and live profiling, deep networking and wire
+debugging, fault-injected storage and distributed systems, L6 system design,
+and Staff technical leadership.
 
-Danish is the reader: a senior engineer, new to Go, who writes every line of
-every solution. Claude is the author and instructor: it writes one episode
-ahead, teaches, coaches without solving, and runs story-free mock interviews.
+Danish is the reader: a senior engineer coming from Python and TypeScript, new
+to Go, who writes every line of every solution. Season 1 keeps a
+zero-assumptions Go warm-up so Go fluency is front-loaded and never slows down
+later seasons. Claude is the author and instructor: it writes one episode ahead,
+teaches, coaches without solving, and runs story-free L6 mock interviews.
 
 Plain HTML, CSS and JS opened straight from disk (`file://`), a Go module the
 reader fills in, and a few small Python tools. No build step except
@@ -24,10 +27,12 @@ every decision against them:
 
 - A story decides the order, so the reader practises choosing the tool, which
   is what interviews and real work both test.
-- The reader builds in every scene. Reading and practice are one activity.
+- The reader builds or debugs in every scene. Reading and practice are one
+  activity.
 - The reader's own code accumulates, and becomes the slow version to beat.
 - The story is scaffolding and comes off: real names, costs, bare timed
-  rounds, mock interviews with no story.
+  rounds, L6 mock interviews with no story, and a parallel weekly L6 System
+  Design + real-career Staff Behavioral track active from Week 1.
 
 The measure of an episode is whether Danish stays in it for an hour and leaves
 able to do something new without the page. `README.md` has the longer version
@@ -38,16 +43,24 @@ and the directions the project can grow in.
 1. **Need before tool.** A scene opens with a job on the base. The Go and the
    computer science arrive when that job needs them, and no earlier.
 2. **Every scene ends in the reader producing something**: a typed prediction,
-   or code that tests judge. There is no exercise section anywhere.
-3. **Jargon last, but always.** Plain idea first; the real name and its cost
-   before the scene ends.
+   a diagnosis/fix, code that tests judge, or a design/review memo. There is no
+   exercise section anywhere.
+3. **Jargon last, but always.** Plain idea first; the real Go/CS name in prose
+   before the scene ends (plus time/space/allocation cost from Season 2).
 4. **Taught once, then it returns unannounced**, at least twice, inside other
    jobs.
-5. **Traps are named incidents that happen in the story**, not warning boxes.
+5. **Traps are named incidents that happen in the story**, named explicitly in
+   the scene prose, not warning boxes.
 6. **The reader's old code becomes the brute force** when the world scales.
-7. **Then without the story.** Every episode ends with bare, timed prompts;
-   every season ends with full mock interviews that never mention Mars.
-8. **The story fades** as the seasons pass and the reader needs less scaffolding.
+7. **Then without the story — plus Parallel L6 Track from Week 1.** Every
+   episode ends with truly bare, timed prompts (zero Mars names). In parallel
+   from Week 1, Danish runs 1 L6 System Design case and 1 real-career Staff
+   STAR/deep-dive story per week in `practice.html`. Season gates are full L6
+   mock interviews and never get a story.
+8. **The story fades, and drops cleanly in Season 6.** Phase in the Full Staff
+   Toolkit across seasons: `build` + `debug` (S1) → `open` contracts & `perf`
+   profiling (S2–S3) → fault-injected networks/storage & `review`/RFC memos
+   (S3–S5) → Season 6 drops the Mars framing for real industry L6 cases.
 
 ## How we explain (inside every scene, and in chat)
 
@@ -57,7 +70,8 @@ first principles:
 - Start from the pain, with real numbers. In an episode the pain is the job.
 - Picture first, small numbers next, plain words, then the real name, code last.
 - Rebuild one question at a time: question, naive attempt, where it breaks,
-  the fix. In a series, the naive attempt is often the reader's own earlier code.
+  the fix. In a series, the naive attempt is often the reader's own earlier code
+  or K. Vega's recovered buggy code.
 - Check understanding by having the reader predict or produce, never by asking
   whether it made sense.
 - Warm, direct mentor voice. Short sentences. Every term defined the first
@@ -66,12 +80,15 @@ first principles:
 ## Hard rules
 
 1. **Never write a solution to a checkpoint**, not in the repo and not in
-   chat. Stubs `panic("not started")`. To prove tests, put a reference solution
-   and one wrong variant per trap in a scratch folder outside the repo, run
-   `tools/check_episode.py`, then delete them.
+   chat. `kind: "build"` stubs `panic("not started")`. `kind: "debug"`
+   checkpoints ship **deliberately broken** recovered code that compiles,
+   never hangs/OOMs on initial run, and fails its tests. To prove tests, put a
+   reference solution and one wrong variant per trap in a scratch folder
+   outside the repo, run `tools/check_episode.py`, then delete them.
 2. **`kestrel/` is the reader's code.** Read it; never edit a function the
-   reader has written. Claude owns the tests, `kestrel/judge/`, the stubs of
-   new episodes, and the `kestrel/cmd/` finales.
+   reader has written. Claude owns the tests, `kestrel/judge/`, the stubs (and
+   broken starter code of `debug` checkpoints) of new episodes, and the
+   `kestrel/cmd/` finales.
 3. **Read `story/bible.md` before writing or changing an episode**, and update
    its ledgers and `story/log.md` afterwards. They are the series' only memory
    between sessions.
@@ -99,8 +116,8 @@ first principles:
 |---|---|
 | Danish asks for the next episode, or a change to one | `write-episode` → `visuals-and-layout` → `review-episode`, repeating the review until it comes back clean |
 | Danish wants to understand an idea, or be quizzed on one | `teach` |
-| Danish is stuck on a checkpoint, hits a compiler error, or wants code reviewed | `coach` |
-| A practice interview | `mock-interview` |
+| Danish is stuck on a checkpoint, debugging a broken stub, hits a compiler error, or wants code reviewed | `coach` |
+| A practice interview (L6 bar) | `mock-interview` |
 
 ## Commands
 

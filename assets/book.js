@@ -105,13 +105,14 @@
     const h = window.SWEh, ep = episode(), cps = ep ? ep.checkpoints : [];
     document.querySelectorAll(".checkpoint[data-cp]").forEach((box) => {
       const i = Number(box.dataset.cp) - 1, ok = cleared(i);
+      const kind = (cps[i] && cps[i].kind) || "build";
       let label = box.querySelector(":scope > .check-label");
       if (!label) {
         label = h("div", { class: "check-label" }, `Checkpoint ${i + 1}`, cps[i] ? ` · ${cps[i].title}` : "", h("span", { class: "cp-state" }));
         box.prepend(label);
       }
       box.classList.toggle("cleared", ok);
-      label.querySelector(".cp-state").textContent = ok ? "✔ online" : "your move";
+      label.querySelector(".cp-state").textContent = ok ? "✔ online" : (kind !== "build" ? `${kind} · your move` : "your move");
     });
     document.querySelectorAll("[data-cp-light]").forEach((el) => {
       const ok = cleared(Number(el.dataset.cpLight) - 1);

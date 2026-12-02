@@ -2,16 +2,16 @@
 
 Written {{DATE}}.
 
-## The 60-second version
+## The 60-second version (Staff / L6 framing)
 Say it out loud with a timer. One sentence each:
-- **Context:** the product, the team, your role.
-- **Problem, with a number:** what was hurting, and how much.
-- **What you built:** the shape of the solution in one breath.
-- **Your hardest decision:** the trade-off, and what you gave up.
-- **Result, with a number:** what changed, and how you measured it.
+- **Context & org scope:** the product, the teams involved, and your Staff role.
+- **Problem, with a number:** what was hurting the business or org, and how much.
+- **What you drove:** the architectural shape and what you deliberately chose *not* to build.
+- **Your hardest trade-off:** the constraint/cost that decided it, and how you aligned skeptics.
+- **Result & lasting leverage:** the measured outcome, plus what changed across teams afterwards.
 
 ## The map (5 minutes)
-Draw it: 4 to 7 boxes, arrows labelled with what flows (requests, events, rows) and rough rates.
+Draw it: 4 to 7 boxes, arrows labelled with what flows (requests, events, rows), rough rates, and **team ownership boundaries**.
 
 ```text
 (paste or sketch the diagram here)
@@ -22,38 +22,38 @@ Draw it: 4 to 7 boxes, arrows labelled with what flows (requests, events, rows) 
 | Users or callers | | |
 | Requests or events per second (peak) | | |
 | Data size and growth | | |
-| Latency or cost target | | |
-| Team size, timeline | | |
+| Latency, SLO, or infra cost target | | |
+| Teams involved, timeline, migration constraint | | |
 
-## What *I* did
-Three to five things you personally decided, built or drove. Say "I". Name what others did.
+## What *I* drove (L6 scope)
+Three to five things you personally framed, decided, aligned across teams, or built. Say "I". Name what other teams/engineers owned.
 
 1.
 2.
 3.
 
-## Decisions and the alternatives I rejected
-One row per box or big choice. The reason is a constraint (scale, latency, team, deadline, cost), not a taste.
+## Decisions, build-vs-buy & alternatives I killed
+One row per box or big choice. The reason is a constraint (scale, latency, team boundary, deadline, infra/ops cost), not a taste.
 
-| Decision | Rejected alternative | Why, in terms of a constraint | What it cost us |
+| Decision | Rejected alternative | Why, in terms of a constraint or cost | What it cost us |
 |---|---|---|---|
 | | | | |
 | | | | |
 | | | | |
 | | | | |
 
-## What broke
-One real incident or wrong call: what happened, how you found it, the fix, and what you changed so it can't happen again.
+## What broke (and the systemic fix)
+One real incident or wrong call: what happened, how you diagnosed it under pressure, the fix, and the systemic change (tooling, test, SLO, or process) so the whole org doesn't hit it again.
 
 ## What I'd change now
-Two things, each with why it's better and what it would cost.
+Two things, each with why it's better and what it would cost to migrate.
 
 ## The follow-up ladder
-For each box, the answers six rungs deep: How does it scale 10×? What fails first? How was it tested? How was it deployed and rolled back? How was it monitored? Who disagreed, and how was it settled?
+For each box, the answers seven rungs deep: How does it scale 10×? What fails first? How was it tested (including fault/race tests)? How was it migrated and rolled back? How was it monitored? Who owned it? Who disagreed, and how was it settled?
 
-| Box | 10× traffic | First failure | Testing | Rollout | Monitoring | Who disagreed |
+| Box | 10× traffic | First failure | Testing | Migration / Rollback | Monitoring | Ownership & Disagreement |
 |---|---|---|---|---|---|---|
 | | | | | | | |
 
-## Tell me about yourself (60 seconds)
-Present (role, scope) → past (the one or two things that shaped you, including this project) → future (why this role, now).
+## Tell me about yourself (60 seconds, Staff calibration)
+Present (Staff scope, domain, leverage) → past (the one or two ambiguous cross-team problems that shaped your judgment) → future (why this Staff role, now).

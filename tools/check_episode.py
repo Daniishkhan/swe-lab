@@ -19,6 +19,7 @@ references for those too:  --also sol1=~/scratch/ref_sol1.go
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import shutil
 import subprocess
@@ -81,8 +82,15 @@ def main() -> int:
     text = stub.read_text(encoding="utf-8")
     funcs = len(re.findall(r"^func ", text, re.M))
     todo = text.count('panic("not started")')
-    if funcs != todo:
-        print(f"note {stub.relative_to(ROOT)}: {todo} of {funcs} functions are still unwritten (the reader has started, or a solution is in the repo)")
+    expected_todo = funcs
+    for ef in sorted((ROOT / "episodes").glob("*.json")):
+        ep = json.loads(ef.read_text(encoding="utf-8"))
+        if ep.get("package") == args.package:
+            cps = ep.get("checkpoints", [])
+            expected_todo = sum(1 for cp in cps if cp.get("kind", "build") == "build")
+            break
+    if todo < expected_todo:
+        print(f"note {stub.relative_to(ROOT)}: {todo} of {expected_todo} build stubs are still unwritten (the reader has started, or a solution is in the repo)")
     else:
         ok &= check(args.package, None, also, want_pass=False)
     for p in args.passing:

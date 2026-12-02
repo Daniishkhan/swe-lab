@@ -10,14 +10,17 @@ every save. What you build changes the story and causes the next job. Nothing
 is taught before the story needs it, and there are no exercises at the end of
 a chapter, because every scene ends in one.
 
-The aim is the working knowledge of a staff-level engineer, and the fluency to
-show it in interviews at large companies: Go, data structures and algorithms,
-how the machine really runs your code, concurrency, networking, storage,
-distributed systems, system design, and leading other engineers.
+The aim is the working knowledge of a **Staff-level engineer (Big Tech L6 —
+Backend & Distributed Systems)** and the fluency to show it in interviews on a
+3–6 month timeline: Go, data structures and algorithms, how the machine really
+runs your code, concurrency and live profiling, deep networking and wire
+debugging, fault-injected storage and distributed systems, L6 system design,
+and leading across teams.
 
-**Status:** early. Season 1, Episode 1 exists. Its tests are proven against a
-reference solution and eighteen deliberately wrong ones, and the rest of the
-six seasons is mapped but not yet written.
+**Status:** early. Season 1, Episode 1 exists (5 greenfield builds + 2 broken
+recovered controller subsystems to debug). Its tests are proven against a
+reference solution and deliberate bug variants, and the rest of the six seasons
+is mapped in `story/syllabus.json`.
 
 ## Why this exists
 
@@ -32,27 +35,32 @@ The rewrite rests on four ideas.
   you start: you are in the loops chapter, so the answer is a loop. A story
   never does. You have to work out what the job needs, and that decision is
   what interviews and real engineering both test.
-- **You build in every scene.** You type within minutes, a test answers within
-  seconds, and the thing you just built changes what happens next. Reading and
-  practice stop being separate activities.
+- **You build or debug in every scene.** You type within minutes, a test answers
+  within seconds, and the thing you just built or repaired changes what happens
+  next. Later seasons add open-contract designs, profiling under load, fault
+  injection, and RFC/PR reviews — the work Staff engineers actually do.
 - **Your own code is the curriculum.** What you wrote on Sol 1 is still running
   on Sol 100. When the base grows, that early code is the slow version you
   have to beat, so "brute force first, then better" is something the plot does
   to you instead of advice you are given.
 - **The story is scaffolding, and it comes off.** Every idea gets its real name
-  and its cost before the scene ends. Every episode finishes with a bare, timed
-  round, and every season with mock interviews that never mention Mars.
+  before the scene ends (and its cost from Season 2). Every episode finishes
+  with a truly bare, timed round, every season with L6 mock interviews that
+  never mention Mars, and a **Parallel L6 Weekly Track** (1 L6 system design
+  case + 1 real-career Staff story per week) runs from Week 1 so Staff design
+  and leadership are never gated behind Season 6.
 
-The aim widened along the way, from passing interviews to the depth described
-above. Go was chosen because concurrency and networked systems are first-class
-in it, and because learning a language from nothing makes every scene a real
-first contact.
+The aim widened along the way, from passing senior interviews to the Staff (L6)
+depth described above. Go was chosen because concurrency and networked systems
+are first-class in it, and Season 1 keeps a thorough zero-assumptions Go
+warm-up so language fluency is front-loaded and never slows down later seasons.
 
 The world's rules are the lab's rules. Nothing can be downloaded on Mars, so
-there are no dependencies: any structure the base needs, you build. The base
-computer is slow, so counting steps is survival. Earth is light-minutes away,
-so delay and lost messages are physical facts by the time the story reaches
-networks.
+there are no dependencies: any structure the base needs, you build. Isolated
+controller ROMs survived with your predecessor's buggy code, so real debugging
+starts on Sol 1. The base computer is slow, so counting steps is survival.
+Earth is light-minutes away, so delay, connection exhaustion, and lost messages
+are physical facts by the time the story reaches networks.
 
 ## Play
 

@@ -22,7 +22,7 @@
     <div class="kicker">Season 1 · The Blank Prompt · Episode 1</div>
     <h1>Sol 1 at <em>Kestrel Base</em></h1>
     <p class="lede">Seven systems are dark, twelve people are breathing, and you are the only one on Mars who writes software.</p>
-    <div class="meta"><span>about 90 minutes, most of it typing</span><span>7 systems to build</span><span>6 predictions</span></div>
+    <div class="meta"><span>about 90 minutes, most of it typing</span><span>7 systems (5 build · 2 debug)</span><span>6 checks</span></div>
   </div>
   <div class="diorama"><svg data-iso role="img" aria-label="Kestrel Base: the seven systems of this episode, each lit when its checkpoint passes. Click one to jump to its scene."></svg></div>
   <div class="sky-count">
@@ -35,36 +35,32 @@
 
 <p class="dropcap">The dust storm ended an hour ago. So did the base computer.</p>
 
-<p>A static discharge through the radio mast wiped its storage. The machine still boots, but only to an empty prompt. The programs that watched the air, counted the oxygen, ran the airlock, and planned the supplies are gone. The backups were on the same disk.</p>
+<p>A static discharge through the radio mast wiped the main hab disk—along with the backups sitting on the same drive. Only two isolated hardware controllers survived, still holding your predecessor K. Vega's buggy old code. Right now two of the twelve crew are walking the corridors with clipboards. Tonight everyone sleeps, and nobody will be watching the air.</p>
 
-<p>Twelve people live here. Right now two of them are walking the corridors with clipboards, reading gauges by hand. That works while people are awake. Tonight everyone sleeps, and nobody will be watching the air.</p>
-
-<p>You are the only person on Mars who writes software, and you have one day. Everything on this base runs on a language called Go, which you have never had to write before. You will bring seven systems back, one at a time. Each one is a small Go function, and you will meet each piece of the language at the moment a system needs it, and not before.</p>
+<p>You are the only person on Mars who writes software, and the base runs on Go. Bring seven systems online before lights out: five built from scratch, two debugged from Vega's surviving controllers. Every piece of Go arrives the moment a system needs it.</p>
 
 <div class="mission">
   <div class="check-label">Kestrel Base · systems</div>
   <div class="sysboard">
     <a class="sys" href="#s1" data-cp-light="1"><span class="sys-num">1</span><b>Hab air sensor</b><span class="sys-q">Is the air safe to breathe?</span><span class="sys-state">offline</span></a>
     <a class="sys" href="#s2" data-cp-light="2"><span class="sys-num">2</span><b>Tank farm</b><span class="sys-q">How much oxygen do we have?</span><span class="sys-state">offline</span></a>
-    <a class="sys" href="#s3" data-cp-light="3"><span class="sys-num">3</span><b>Airlock</b><span class="sys-q">How do we vent without a bang?</span><span class="sys-state">offline</span></a>
-    <a class="sys" href="#s4" data-cp-light="4"><span class="sys-num">4</span><b>Greenhouse dome</b><span class="sys-q">Which panel is leaking?</span><span class="sys-state">offline</span></a>
+    <a class="sys" href="#s3" data-cp-light="3"><span class="sys-num">3</span><b>Airlock</b><span class="sys-q">Why did Vega's vent crack two visors?</span><span class="sys-state">offline</span></a>
+    <a class="sys" href="#s4" data-cp-light="4"><span class="sys-num">4</span><b>Greenhouse dome</b><span class="sys-q">Why is the dome scan broken?</span><span class="sys-state">offline</span></a>
     <a class="sys" href="#s5" data-cp-light="5"><span class="sys-num">5</span><b>Radio link</b><span class="sys-q">What if a reading arrives as garbage?</span><span class="sys-state">offline</span></a>
     <a class="sys" href="#s6" data-cp-light="6"><span class="sys-num">6</span><b>Supply planner</b><span class="sys-q">Does the air last until the ship?</span><span class="sys-state">offline</span></a>
     <a class="sys" href="#s7" data-cp-light="7"><span class="sys-num">7</span><b>The morning check</b><span class="sys-q">Can the base check itself?</span><span class="sys-state">offline</span></a>
   </div>
   <p class="small muted" data-cp-count></p>
-  <p><b>Set up three windows before you read on.</b> This page tells the story and hands you each tool. Your editor has <a href="../kestrel/sol1/sol1.go">kestrel/sol1/sol1.go</a> open: seven functions that each stop with <code>panic("not started")</code>. A terminal runs the command below and tells you what is still broken, every time you save.</p>
+  <p><b>Three windows:</b> this page, <a href="../kestrel/sol1/sol1.go">kestrel/sol1/sol1.go</a> in your editor (five <code>panic("not started")</code> stubs and two broken recovered functions), and a terminal running:</p>
 <pre class="plain"><code>make play</code></pre>
-  <p class="small muted">Each scene opens with a job on the base, then gives you the Go for it, then says <b>your move</b>. If a scene's tool is familiar from another language, skim it for the Go spelling and go straight to your move. And when you save something Go cannot compile, the terminal shows the compiler's complaint with its line number. That is normal: Go checks the whole file before it runs any of it.</p>
+  <p class="small muted">Every save re-runs the tests. Compiler errors with a line number are normal: Go checks the whole file before running any of it.</p>
 </div>
 
 <!-- ============================================================ -->
 <h2 id="s1"><span class="sec-num">1</span>Is the air safe to breathe?</h2>
 <p class="stamp">Sol 1 · 06:10 · Hab module</p>
 
-<p>The oxygen sensor on the hab wall shows <b>20.9</b>. Is that good? Ines, the botanist on clipboard duty, has to look it up on a laminated card. Earth air is about 21% oxygen. Below 19.5%, people get slow and clumsy, and then stop making sense. Above 23.5%, anything that can burn does so quickly.</p>
-
-<p>The old computer turned that number into one word and rang an alarm on the bad ones. That is the first thing to rebuild: <b>a number goes in, a word comes out.</b></p>
+<p>The hab oxygen gauge shows <b>20.9</b>. Ines checks the laminated card: below 19.5% people lose focus; above 23.5% anything flammable burns fast. First job: turn a reading into one word the alarm can act on.</p>
 
 <div class="figure">
   <svg class="viz" viewBox="0 0 720 132" role="img" aria-label="Oxygen percentage on a line from 0 to 30. Below 19.5 is low, 19.5 to 23.5 is ok, above 23.5 is fire risk. Today's reading of 20.9 sits in the ok band. A reading of 0 is a point on the line; a missing reading is not on the line at all.">
@@ -88,33 +84,27 @@
   <div class="cap">Three bands, one reading. Notice the two ways the morning can go wrong at the far left: a reading of <code>0</code> is a real, terrible number, while an unplugged sensor has no number to give.</div>
 </div>
 
-<p><b>The tool: a function that chooses.</b> A function is a machine with a slot and a chute. Something goes in the slot, the machine works, and an answer comes out of the chute. Here is one for a different part of the base, the door between the airlock and the hab. It takes the lock's pressure and says what the door is doing:</p>
+<p><b>The tool: a function that chooses.</b> A function takes inputs in its slot and hands an answer back with <code>return</code>. Here is one for the airlock door:</p>
 
-<pre><code>func DoorState(pressure float64) string { // a number in, text out
+<pre><code>func DoorState(pressure float64) string { // decimal number in, text out
 	if pressure &lt; 30 {
-		return "sealed" // return is the chute: the answer goes back out
+		return "sealed"
 	} else if pressure &lt; 95 {
 		return "cycling"
 	} else {
 		return "open"
 	}
-}
+}</code></pre>
 
-DoorState(12)  // "sealed"
-DoorState(101) // "open"</code></pre>
-
-<p>Four things to read off that code:</p>
 <ul>
-  <li><b>Every value has a kind, and Go wants it written down.</b> <code>pressure float64</code> says the slot takes a number that can have a decimal point. The <code>string</code> after the brackets says text comes out of the chute. Whole numbers are <code>int</code>, and yes-or-no values are <code>bool</code>. Go checks these before the program runs, so a word handed to a machine that wants a number is caught at your desk, not at 3 a.m.</li>
-  <li><b>Braces mark a block.</b> Everything between <code>{</code> and <code>}</code> belongs to the line that opened it.</li>
-  <li><b><code>if</code> / <code>else if</code> / <code>else</code> is one chain with one winner.</b> Go walks down the chain, takes the first branch whose question is true, and skips all the others.</li>
-  <li><b><code>return</code> hands the answer back</b> to whoever called the function. Printing only puts text on a screen for a human. The alarm is not a human; it needs the value handed to it.</li>
+  <li><b>Static types:</b> Go checks kinds before the program runs—<code>float64</code> (decimal), <code>int</code> (whole number), <code>string</code> (text), <code>bool</code> (true/false).</li>
+  <li><b>Braces &amp; chains:</b> <code>{ }</code> mark a block. <code>if</code> / <code>else if</code> / <code>else</code> is one chain with one winner; <code>&amp;&amp;</code> joins two checks ("and").</li>
+  <li><b><code>return</code> vs printing:</b> <code>return</code> hands a value to the caller; printing only writes to a screen.</li>
+  <li><b>Exported names:</b> a name starting with a capital letter is <b>exported</b>—other files can call it. All seven of yours start with a capital.</li>
 </ul>
 
-<p class="small muted">One habit to copy now and understand later: a name that starts with a capital letter can be used from other files. Tomorrow's code will call today's functions, so all seven of yours start with a capital.</p>
-
 <div class="predict" id="predict-two-ifs" data-answer="ok">
-  <p class="q">Before the storm, someone "simplified" the alarm program to the lines below. The hab is at 12% oxygen, so <code>o2</code> is <code>12</code>. Type the word that <code>status</code> holds at the end. (<code>:=</code> creates a name and gives it a value; a plain <code>=</code> changes a name that already exists.)</p>
+  <p class="q"><b>Incident — The Quiet Alarm.</b> Before the storm, someone "simplified" the alarm to the lines below. Hab oxygen drops to 12% (<code>o2</code> is <code>12</code>). Type the word <code>status</code> holds at the end. (<code>:=</code> declares a new variable; <code>=</code> reassigns an existing one.)</p>
 <pre><code>status := "fire risk"
 if o2 &lt; 19.5 {
 	status = "low"
@@ -122,19 +112,15 @@ if o2 &lt; 19.5 {
 if o2 &lt; 23.5 {
 	status = "ok"
 }</code></pre>
-  <div class="fb right"><p>Yes, and that is the horror. 12 is below 19.5, so <code>status</code> becomes <code>"low"</code>. Then the second <code>if</code> asks its own, separate question: is 12 below 23.5? Also true, so it overwrites the answer with <code>"ok"</code>. At 12% oxygen the wall said ok. Two <code>if</code>s are two questions. A chain with <code>else if</code> is one.</p></div>
-  <div class="fb wrong"><p>Walk it with a finger. The first <code>if</code> asks: is 12 below 19.5? Yes, so <code>status</code> is now <code>"low"</code>. The second <code>if</code> is a fresh start, so Go asks again: is 12 below 23.5? That is also yes, and its line writes over what the first one wrote. Type the word that was written last.</p></div>
+  <div class="fb right"><p>Yes—that was <b>The Quiet Alarm</b>. 12 is below 19.5 so <code>status</code> becomes <code>"low"</code>, then the second <code>if</code> runs independently, sees 12 &lt; 23.5, and overwrites it with <code>"ok"</code>. Two <code>if</code>s are two questions; <code>if / else if / else</code> is one.</p></div>
+  <div class="fb wrong"><p>Walk it line by line. First <code>if</code>: 12 &lt; 19.5 is true, so <code>status</code> becomes <code>"low"</code>. Second <code>if</code> starts fresh: 12 &lt; 23.5 is also true, overwriting <code>status</code>. Type the word written last.</p></div>
 </div>
 
-<p>Two small things your function will need that the door did not.</p>
-
-<p><b>Asking "is it between?"</b> Join two comparisons with <code>&amp;&amp;</code>, which means "and": <code>pressure &gt;= 30 &amp;&amp; pressure &lt; 95</code> is true when the pressure is at least 30 and also under 95.</p>
-
-<p><b>Asking "is it missing?"</b> A <code>float64</code> always holds some number. It cannot be empty; a fresh one holds <code>0</code>. So the number alone cannot tell "the sensor says zero" from "the sensor said nothing". Go's habit is to hand over two things together: the value, and a <code>bool</code> that says whether the value is real. By convention the bool is called <code>ok</code>, and <code>!ok</code> reads "not ok". When <code>ok</code> is false the number is meaningless, whatever it happens to be. The lazy test, <code>if o2 == 0</code>, files a hull breach under "sensor unplugged". Decide "missing" from <code>ok</code>, and only from <code>ok</code>.</p>
+<p><b>Incident — The Breach Nobody Saw.</b> In Go, every uninitialized variable starts at its <b>zero value</b> (<code>0</code> for numbers, <code>""</code> for strings, <code>false</code> for bools). A <code>float64</code> cannot be empty, so <code>0</code> alone cannot distinguish "hull breach" from "sensor unplugged." Go's pattern is the <b>comma-ok idiom</b>: pair the value with a <code>bool</code> named <code>ok</code>, and test <code>!ok</code> ("not ok") first. Last winter someone checked <code>if o2 == 0</code> instead and misfiled a drop as an unplugged cable.</p>
 
 <details class="aside deeper">
   <summary>Go deeper: the same chain, spelled <code>switch</code></summary>
-  <p>Go has a tidier spelling for a chain of questions. A <code>switch</code> with nothing after the word tries each <code>case</code> from the top, runs the first one that is true, and skips the rest:</p>
+  <p>A tagless <code>switch</code> tries each <code>case</code> top-down, runs the first match, and never falls through (unlike C or JavaScript):</p>
 <pre><code>switch {
 case pressure &lt; 30:
 	return "sealed"
@@ -143,147 +129,122 @@ case pressure &lt; 95:
 default:
 	return "open"
 }</code></pre>
-  <p>If you have written C or JavaScript: a Go case does not fall through into the next one. One winner, always. Use whichever spelling reads better to you.</p>
 </details>
 
-<div class="keyidea">One chain, one winner: <code>if</code> / <code>else if</code> / <code>else</code> takes the first true branch and skips the rest. <code>return</code> hands the answer back. And a number cannot say "I am missing": carry an <code>ok</code> beside it, and check that first.</div>
+<div class="keyidea">One chain, one winner: <code>if</code> / <code>else if</code> / <code>else</code> stops at the first true branch. A <b>zero value</b> is real data—use the <b>comma-ok</b> pair and check <code>!ok</code> before touching the number.</div>
 
 <div class="checkpoint" data-cp="1">
-  <p>Write <code>AirStatus(o2 float64, ok bool) string</code> in <a href="../kestrel/sol1/sol1.go">sol1.go</a>: delete the <code>panic("not started")</code> line and put your code in its place. Four words can come out: <code>"no reading"</code>, <code>"low"</code>, <code>"ok"</code>, <code>"fire risk"</code>. The safe band runs from 19.5 to 23.5, and both ends count as safe. Save, and watch the terminal.</p>
+  <p>Write <code>AirStatus(o2 float64, ok bool) string</code> in <a href="../kestrel/sol1/sol1.go">sol1.go</a> (replace <code>panic("not started")</code>). Return <code>"no reading"</code>, <code>"low"</code>, <code>"ok"</code>, or <code>"fire risk"</code>. The safe band is 19.5 to 23.5, both ends inclusive. Save and watch the terminal.</p>
 </div>
 
-<p>The first tile on the board turns green. On the hab wall, one word: <b>ok</b>. Commander Okafor reads it, nods once, and asks the next question. <i>Ok for how long? How much oxygen do we actually have?</i></p>
+<p>Tile 1 turns green. On the hab wall: <b>ok</b>. Commander Okafor nods once. <i>"Ok for how long? How much oxygen do we actually have?"</i></p>
 
 <!-- ============================================================ -->
 <h2 id="s2"><span class="sec-num">2</span>How much oxygen do we have?</h2>
 <p class="stamp">Sol 1 · 06:40 · Tank farm</p>
 
-<p>Behind the hab stand eight oxygen tanks, each with a gauge in kilograms. Ines reads them off: 82, 0, 47, 100, 13, 3, 64, 91.</p>
-
-<p>Adding them up is almost the answer. The catch is the regulator, the valve that feeds tank oxygen into the hab. It cannot draw from a tank holding less than 5 kg, because there is not enough pressure left to push the gas out. A tank below that floor is dead weight.</p>
+<p>Eight oxygen tanks sit behind the hab: 82, 0, 47, 100, 13, 3, 64, 91 kg. The regulator cannot pull gas from a tank below 5 kg—not enough head pressure—so any tank under that floor is dead weight.</p>
 
 <div class="predict" id="predict-tank-floor" data-answer="65|65 kg|65kg">
   <p class="q">Small numbers first. Three tanks read 40, 3, and 25 kg, and the floor is 5 kg. How many kilograms can the base use?</p>
-  <div class="fb right"><p>65. And notice what your head did: look at one tank, decide whether it counts, add it to a running total, move to the next. That is a loop, and Go's version reads almost the same.</p></div>
-  <div class="fb wrong"><p>The 3 kg tank is under the 5 kg floor, so the regulator cannot use it. Leave it out and add the other two: 40 and 25.</p></div>
+  <div class="fb right"><p>65. Notice the loop your head ran: inspect one tank, skip it or add it to a running total (an <b>accumulator</b>), move to the next.</p></div>
+  <div class="fb wrong"><p>The 3 kg tank is under the 5 kg floor, so skip it and add 40 + 25.</p></div>
 </div>
-
-<p>Step through the real tank farm the same way, one gauge at a time:</p>
 
 <div class="figure">
   <div id="viz-tanks"></div>
-  <div class="cap">Eight tanks, numbered from 0 the way Go numbers everything. Watch the running total: it grows on a usable tank and stays put on a skipped one.</div>
+  <div class="cap">Eight tanks, indexed from 0. Watch the accumulator grow on usable tanks and hold steady on skipped ones.</div>
 </div>
 
-<p><b>The tool: a loop with a running total.</b> A <b>slice</b> is a row of values of one kind, in order. A <code>for</code> loop with <code>range</code> walks a slice and hands you one value per turn. Here it is on a different shelf of the base: the battery packs for the spacesuits. A pack reading <code>-1</code> is unplugged, and a suit needs at least 80% charge.</p>
+<p><b>The tool: walking a slice with an accumulator.</b> A <b>slice</b> (<code>[]int</code>) holds an ordered row of values of one type. A <code>for … range</code> loop visits each item, handing back its index and value. Here it counts ready spacesuit batteries (<code>-1</code> means unplugged; ready is 80%+):</p>
 
-<pre><code>packs := []int{95, 40, -1, 88, 100} // a slice of ints: values in order
-ready := 0                          // the running count starts at zero
+<pre><code>const SuitMinimum = 80 // named constant: no magic numbers
 
-for _, charge := range packs { // charge takes each value in turn
-	if charge == -1 {
-		continue // unplugged: skip the rest of this turn
+func ReadyPacks(packs []int, minCharge int) int {
+	ready := 0 // accumulator
+	for _, charge := range packs {
+		if charge == -1 {
+			continue // skip this turn, move to the next item
+		}
+		if charge &gt;= minCharge {
+			ready++ // short for ready = ready + 1
+		}
 	}
-	if charge &gt;= 80 {
-		ready++ // short for: ready = ready + 1
-	}
-}
-// ready is 3</code></pre>
+	return ready
+}</code></pre>
 
-<p>On every turn <code>range</code> hands you two things: the position (0, 1, 2 …) and the value at that position. This loop has no use for the position, and Go refuses to compile a name that you create and never use. The underscore <code>_</code> takes its place. It means "something arrives here, and I do not need it".</p>
+<p>Go refuses to compile an unused variable, so the <b>blank identifier</b> <code>_</code> discards the index when you only need the value. <code>==</code> compares equality (while <code>=</code> and <code>:=</code> assign). Because Go has no default parameters, callers pass settings explicitly—using a named <b>constant</b> (like <code>RegulatorFloor</code> at the top of <code>sol1.go</code>) keeps bare numbers out of call sites.</p>
 
-<p><code>continue</code> means "nothing more to do for this one, next please". And <code>==</code> with two equals signs asks "are these equal?", while <code>=</code> and <code>:=</code> store a value.</p>
-
-<p><b>A number with a name.</b> The floor is 5 kg today, but the spare regulator needs 8. So the floor is a slot of your function, not a number buried inside it. Go has no optional slots: every caller passes every value. What stops a bare <code>5</code> from being scattered through the code is a <b>constant</b>, a number with a name:</p>
-
-<pre><code>const SuitMinimum = 80 // percent: below this, a pack stays on the rack
-
-ready := ReadyPacks(packs, SuitMinimum) // the loop above, wrapped up as a machine</code></pre>
-
-<p>Your file already has one waiting near the top: <code>RegulatorFloor</code>.</p>
-
-<div class="keyidea">To boil a slice down to one number: start a total before the loop, let <code>for … range</code> hand you each value, update the total inside, and use it after. <code>continue</code> skips one turn without ending the loop.</div>
+<div class="keyidea">To fold a <b>slice</b> into one number, initialize an <b>accumulator</b> before <code>for … range</code>, update it inside (using <code>continue</code> to skip turns when helpful), and return it after.</div>
 
 <div class="checkpoint" data-cp="2">
-  <p>Write <code>UsableOxygen(tanks []int, floor int) int</code>: the total across every tank at or above the floor. A tank holding exactly 5 kg still counts. Read the tanks; do not change them.</p>
+  <p>Write <code>UsableOxygen(tanks []int, floor int) int</code>: sum every tank at or above <code>floor</code> (a tank at exactly <code>floor</code> counts). Do not modify <code>tanks</code>.</p>
 </div>
 
-<p><b>397 kg.</b> Okafor writes it on the wall in marker. But the gauges on tank 1 and tank 5 bother everyone. A tank does not fall to nothing overnight unless a valve is stuck or the storm broke a line. Someone has to go outside and look. That means the airlock, and the airlock's program went with everything else.</p>
+<p><b>397 kg.</b> Okafor writes it on the wall, then frowns at tanks 1 and 5: valves don't drop to zero overnight without ice or a broken line. Someone has to go outside—which means the airlock.</p>
 
 <!-- ============================================================ -->
-<h2 id="s3"><span class="sec-num">3</span>How do we let the air out without a bang?</h2>
+<h2 id="s3"><span class="sec-num">3</span>Why did Vega's vent crack two visors?</h2>
 <p class="stamp">Sol 1 · 08:00 · Airlock</p>
 
-<p>The airlock sits at 100 kPa, the same pressure as the hab. Outside is close to zero. Open the outer door now and all that air leaves in one violent shove, taking loose tools and maybe a person with it.</p>
+<p>The airlock sits at 100 kPa; outside is near vacuum. To vent safely, it drops in holds of 20 down to 0: 100, 80, 60, 40, 20, 0. Only at 0 does the outer door release.</p>
 
-<p>So the lock vents in <b>holds</b>. Drop 20, wait. Drop 20, wait. 100, 80, 60, 40, 20, 0. Only at 0 does the outer door unlock.</p>
-
-<p>Taped inside the lock is a yellowed incident note from last year:</p>
+<p>The airlock's controller chip survived the storm, still holding K. Vega's old <code>VentSteps</code>—the exact code behind <b>The Airlock Note</b> taped inside the hatch:</p>
 
 <div class="paper-note">"Vent program's last hold was 20 kPa. Door released. Two cracked visors."<small>K. Vega · incident note</small></div>
 
-<p><b>The tool: a loop that counts.</b> The same word, <code>for</code>, also counts. Three parts sit between <code>for</code> and the brace: where the counter starts, a question asked <b>before every turn</b>, and what happens to the counter after each turn.</p>
+<p><b>The tool: counting loops and error values.</b> Go's <b>three-part <code>for</code></b> has a start, a gate checked <b>before every turn</b>, and an after-turn step. <code>append</code> grows a slice and returns the new slice:</p>
 
-<pre><code>for t := 0; t &lt; 3; t++ { // start; the gate; after each turn
-	fmt.Println("hold", t) // hold 0, hold 1, hold 2
+<pre><code>var ticks []int
+for t := 5; t &gt; 0; t-- { // start; gate; after-turn step
+	ticks = append(ticks, t)
 }
-
-for t := 5; t &gt; 0; t-- { // counting down
-	fmt.Println(t) // 5 4 3 2 1, and never 0
-}</code></pre>
-
-<p>Picture the middle part as a gate. The counter has to pass the gate before every turn. When <code>t</code> reaches 0, the gate asks "is 0 above 0?", the answer is no, and the loop is over before 0 gets its turn. Try both gates on the countdown to the moment the outer door opens:</p>
+// ticks is [5 4 3 2 1] — zero never passed the gate</code></pre>
 
 <div class="figure">
   <div id="viz-countdown"></div>
-  <div class="cap">Switch between the two gates. With <code>t &gt; 0</code>, zero is turned away at the gate. With <code>t &gt;= 0</code> it gets through, and the door gets its signal.</div>
+  <div class="cap">Switch the gate between <code>t &gt; 0</code> and <code>t &gt;= 0</code>. The first value that fails the gate never gets a turn.</div>
 </div>
 
-<p>A loop often builds a list as it goes. <code>append</code> adds a value to the end of a slice and hands back the grown slice, so you store it under the same name:</p>
-
-<pre><code>var holds []int            // an empty slice of ints
-holds = append(holds, 100) // holds is now [100]
-holds = append(holds, 80)  // holds is now [100 80]</code></pre>
-
 <div class="predict" id="predict-vent-loop" data-answer="100, 80, 60, 40, 20">
-  <p class="q">Here is last year's vent program, as best anyone remembers it. Type the holds it produces, in order.</p>
+  <p class="q">Here is the loop inside Vega's recovered <code>VentSteps</code> for <code>pressure = 100</code>, <code>step = 20</code>. Type the holds it produces, in order.</p>
 <pre><code>var holds []int
 for p := 100; p &gt; 0; p -= 20 {
 	holds = append(holds, p)
 }</code></pre>
-  <div class="fb right"><p>And there is the incident note. When <code>p</code> reaches 0 the gate turns it away, so the last hold is 20, and the door releases with a fifth of an atmosphere still inside the lock.</p></div>
-  <div class="fb wrong"><p>Start at 100 and subtract 20 after each turn: 100, 80, 60 … and before every turn the gate asks whether <code>p</code> is still above 0. Which is the last value that gets through?</p></div>
+  <div class="fb right"><p>That's <b>The Airlock Note</b>. At 0 the gate <code>p &gt; 0</code> turns it away, so the last hold is 20 kPa. And notice a second edge: from 90 in steps of 20, the step after 10 is -10—even <code>p &gt;= 0</code> misses 0!</p></div>
+  <div class="fb wrong"><p>Start at 100 and subtract 20 after each turn (<code>p -= 20</code> means <code>p = p - 20</code>). Before every turn, the gate asks if <code>p &gt; 0</code>. What is the last value that passes?</p></div>
 </div>
 
-<p>Opening the gate to <code>p &gt;= 0</code> is not the whole repair. The lock is not always at 100. After an interrupted cycle it might sit at 90, and from 90 in steps of 20 the walk goes 90, 70, 50, 30, 10. The next value is -10, which fails either gate, so the list stops at 10. The last hold still has to be exactly 0, and it has to appear once.</p>
+<p><b>Guard clauses and error values.</b> Go has no exceptions. A function that can fail returns an <b>error value</b> beside its result: <code>nil</code> ("nothing here") on success, or a reason from <code>errors.New</code> on failure. Check bad inputs at the top with a <b>guard clause</b> before doing any work. Here is a suit pressure validator:</p>
 
-<p><b>Refusing nonsense.</b> There is one more way this goes wrong. A step of 0 never moves. A pressure of -40 means a broken gauge. Go has no alarm bell that stops a program when it is handed nonsense. Instead, a function that can fail has two chutes: its answer, and an <code>error</code>.</p>
+<pre><code>import "errors" // pull in the standard errors package (Go rejects unused imports)
 
-<pre><code>func DoorState(pressure float64) (string, error) { // two chutes now
-	if pressure &lt; 0 {
-		return "", errors.New("pressure cannot be negative") // no answer, and the reason
+func SuitPressure(kpa int) (string, error) {
+	if kpa &lt; 0 || kpa &gt; 120 { // || means "or"
+		return "", errors.New("gauge out of range")
 	}
-	// ... the three bands, as before ...
-	return "open", nil // an answer, and nil: nothing went wrong
+	if kpa &lt; 30 {
+		return "low", nil
+	}
+	return "nominal", nil
 }</code></pre>
 
-<p>When all is well the error is <code>nil</code>, Go's word for "nothing here". When it is not, the error carries the reason and the answer is left empty. The caller receives both and has to look. Check the input at the top of the function, before doing anything else.</p>
+<p class="small muted">Spelling note: <code>pressure, step int</code> in a signature is shorthand for <code>pressure int, step int</code>.</p>
 
-<p class="small muted">Two spelling notes. <code>errors.New</code> lives in a package called <code>errors</code>; to use a package, name it near the top of your file, under the <code>package</code> line: <code>import "errors"</code>. Go refuses to compile an import you do not use, so add it when you need it. And <code>pressure, step int</code> in a function's first line is short for <code>pressure int, step int</code>.</p>
-
-<div class="keyidea">A loop's question is asked before every turn, so the value that fails it never gets a turn. And a function that can fail returns an error beside its answer: <code>nil</code> when all is well, a reason when it is not.</div>
+<div class="keyidea">A <b>three-part <code>for</code></b> asks its gate before every turn—trace the final boundary by hand. Reject invalid inputs upfront with a <b>guard clause</b> returning a zero/<code>nil</code> value and an <b>error value</b>.</div>
 
 <div class="checkpoint" data-cp="3">
-  <p>Write <code>VentSteps(pressure, step int) ([]int, error)</code>: the holds from <code>pressure</code> down, always finishing on exactly 0. From 100 in steps of 20 that is six holds. From 90 it is also six. From 0 it is one. A negative pressure, or a step below 1, gets <code>nil</code> and an error.</p>
+  <p><b>Debug</b> K. Vega's recovered <code>VentSteps(pressure, step int) ([]int, error)</code> in <a href="../kestrel/sol1/sol1.go">sol1.go</a>. Read its nine lines first, find every bug (silent bad-input fallback, missing negative-pressure check, missing final <code>0</code> on both even and odd pressures like 90 and 0), add <code>import "errors"</code>, and fix it so bad inputs return <code>nil</code> and an error.</p>
 </div>
 
-<p>The lock breathes out: 100, 80, 60, 40, 20, 0. The outer door opens without a sound. Twenty minutes later the EVA team radios in. Both tank valves were iced shut, and both are free now. But from out there they can see something nobody inside could: a streak of frost down the greenhouse dome. Frost on the outside means air is leaving from the inside.</p>
+<p>The lock steps cleanly down: 100, 80, 60, 40, 20, 0. Twenty minutes later the EVA team frees both iced tank valves—then radios in a new problem: a streak of frost running down the outside of the greenhouse dome. Frost outside means warm air escaping from inside.</p>
 
 <!-- ============================================================ -->
-<h2 id="s4"><span class="sec-num">4</span>Which panel is leaking?</h2>
+<h2 id="s4"><span class="sec-num">4</span>Why is the dome scan broken?</h2>
 <p class="stamp">Sol 1 · 11:30 · Greenhouse dome</p>
 
-<p>The dome is 23 glass panels in five rows. Because it is round, the rows are different lengths: 3 panels at the top, then 5, 7, 5, and 3. Each panel has a sensor reporting how much pressure it is losing, in kPa per hour. Anything up to 5 is normal seepage. One of them is not normal.</p>
+<p>The dome is 23 glass panels in five rows of different lengths: 3, 5, 7, 5, and 3. Each panel reports pressure loss in kPa/hour; up to 5 is normal seepage. The greenhouse sensor board survived the storm with K. Vega's <code>FindLeak</code> still on it—and it keeps sending crews to the wrong glass or crashing.</p>
 
 <div class="figure">
   <svg class="viz" viewBox="0 0 720 236" role="img" aria-label="The greenhouse dome as five rows of panels holding 3, 5, 7, 5 and 3 pressure-loss readings. Every reading is 2 or less except row 2, position 4, which reads 9.">
@@ -365,36 +326,23 @@ for p := 100; p &gt; 0; p -= 20 {
   <div class="cap">Find the leak by eye. You read row by row, left to right, and you <em>stopped</em> the moment you found it. Both halves matter. The small numbers are positions: each row counts its own panels from 0.</div>
 </div>
 
-<p><b>The tool: a search that stops.</b> In Go the dome is a slice of rows, and each row is a slice of readings:</p>
+<p><b>The tool: 2D slices and early return.</b> The dome is a slice of slices (<code>[][]int</code>): <code>len(panels)</code> is the row count, <code>len(panels[r])</code> is how many panels sit in row <code>r</code>, and <code>panels[r][c]</code> reads one panel. Index past a row's length (like <code>panels[0][5]</code> on a 3-panel row) and Go stops with an <code>index out of range</code> panic.</p>
 
-<pre><code>panels := [][]int{
-	{1, 0, 2},
-	{0, 1, 1, 2, 0},
-	{1, 2, 0, 1, 9, 1, 0},
-} // ...and two more rows
-
-len(panels)    // 3 here: the number of rows
-panels[2]      // [1 2 0 1 9 1 0]: row 2, counting from 0
-len(panels[2]) // 7: how many panels are in that row
-panels[2][4]   // 9: row 2, position 4</code></pre>
-
-<p>Start with the one-row version of the problem: the position of the first reading above a limit.</p>
+<p>On one row, <b>early return</b> stops the search the instant it hits a match and sends back <b>multiple return values</b> (including a comma-ok <code>bool</code>, since index <code>0</code> is valid):</p>
 
 <pre><code>func FirstOver(row []int, limit int) (int, bool) {
-	for c, reading := range row { // this time both are wanted: position and value
+	for c, reading := range row { // two names: index and value
 		if reading &gt; limit {
-			return c, true // found it: leave the function right now
+			return c, true // early return: leaves the function immediately
 		}
 	}
-	return 0, false // walked the whole row and found nothing
+	return 0, false // scanned the whole row, nothing matched
 }</code></pre>
 
-<p>Two things to notice. <code>return</code> does not just end the loop; it leaves the <em>function</em>, so the last line only runs when the loop finishes without finding anything. And the answer comes with an <code>ok</code>-style bool, for the same reason as the air sensor: every <code>int</code> is a real position, 0 included, so a second chute has to say whether anything was found at all.</p>
-
-<p>The dome needs two loops: an outer one over the rows, and inside it, one over the panels of that row. The tempting way to stop is <code>break</code>, which leaves a loop early. But <code>break</code> only leaves the loop it is standing in.</p>
+<p class="small muted"><b>Go gotcha:</b> writing <code>range</code> with <em>one</em> variable—<code>for r := range panels</code>—gives you the <b>index</b> (<code>0, 1, 2…</code>), not the row itself (the opposite of Python's <code>for row in panels</code>).</p>
 
 <div class="predict" id="predict-inner-break" data-answer="1, 0|(1, 0)|1 and 0|row 1, pos 0|row 1 pos 0">
-  <p class="q">A two-row test dome: <code>panels := [][]int{{1, 8}, {9, 1}}</code>. Type the two numbers that <code>row</code> and <code>pos</code> hold when this finishes.</p>
+  <p class="q"><b>Incident — The Wrong Panel.</b> Inside Vega's scanner, <code>break</code> tries to stop a two-loop search on <code>panels := [][]int{{1, 8}, {9, 1}}</code>. Type the two numbers <code>row</code> and <code>pos</code> hold when it finishes.</p>
 <pre><code>row, pos := -1, -1
 for r := range panels {
 	for c := range panels[r] {
@@ -404,80 +352,67 @@ for r := range panels {
 		}
 	}
 }</code></pre>
-  <div class="fb right"><p>Right, and it is the wrong panel. In row 0 the 8 is found, <code>row, pos</code> become <code>0, 1</code>, and <code>break</code> leaves the inner loop. The outer loop knows nothing about that. It moves on to row 1, finds the 9, and overwrites both. The repair crew is sent past the first leak to the second.</p></div>
-  <div class="fb wrong"><p>Think of two people: one walking between rows, one walking along a row. <code>break</code> only stops the one walking along the row. The other still goes on to the next row and starts a new walk there. So: what does row 0 write into <code>row</code> and <code>pos</code>, and then what does row 1 do to them?</p></div>
+  <div class="fb right"><p>Right—that was <b>The Wrong Panel</b>. Row 0 finds 8 and sets <code>0, 1</code>, then <code>break</code> exits only the inner loop. The outer loop moves to row 1, finds 9, and overwrites both with <code>1, 0</code>. <code>return r, c, true</code> exits every loop at once.</p></div>
+  <div class="fb wrong"><p><code>break</code> only leaves the inner loop walking columns; the outer loop still advances to row 1 and starts scanning again. What does row 0 write, and what does row 1 overwrite it with?</p></div>
 </div>
 
-<p><code>return</code> does not have this problem. It leaves the whole function, however many loops deep it is, and it can carry all three answers at once: <code>return r, c, true</code>. The caller catches them in three names: <code>row, pos, found := FindLeak(panels, 5)</code>.</p>
-
-<p>One more thing Go will do for you, loudly. Ask for a position that does not exist, such as <code>panels[0][5]</code> when row 0 has three panels, and the program stops on the spot with <code>index out of range</code>. The rows here are different lengths, so the inner walk has to use the length of the row it is in.</p>
-
 <details class="aside deeper">
-  <summary>Go deeper: a <code>break</code> that leaves both loops</summary>
-  <p>Go lets you put a label on a loop and <code>break</code> to it by name, which leaves that loop no matter how deep you are:</p>
+  <summary>Go deeper: a labeled <code>break</code> that leaves both loops</summary>
+  <p>Go supports a labeled <code>break</code> to exit an outer loop directly, though most Go engineers prefer a small function with early <code>return</code>:</p>
 <pre><code>search:
 	for r := range panels {
 		for c := range panels[r] {
 			if panels[r][c] &gt; 5 {
 				row, pos = r, c
-				break search // leaves the loop labelled search, not just the inner one
+				break search
 			}
 		}
 	}</code></pre>
-  <p>It works, and you will meet it in other people's code. Most Go programmers still reach for a small function and <code>return</code>, because a reader understands it at a glance.</p>
 </details>
 
-<div class="keyidea">To find the first of something, put the loops in a function and <code>return</code> the moment you have it. <code>break</code> leaves one loop. <code>return</code> leaves them all, and can carry several answers out with it.</div>
+<div class="keyidea">Use <b>early return</b> with <b>multiple return values</b> to exit nested loops on the first match—<code>break</code> only leaves one loop. Always bound inner walks by each row's own length, and remember 1-variable <code>range</code> yields the index.</div>
 
 <div class="checkpoint" data-cp="4">
-  <p>Write <code>FindLeak(panels [][]int, limit int) (int, int, bool)</code>: the row and position of the first reading above the limit, walking row by row and left to right, with <code>true</code>; or <code>false</code> as the last answer if the dome is tight. Rows are different lengths and a row can be empty. A reading exactly at the limit is not a leak.</p>
+  <p><b>Debug</b> K. Vega's recovered <code>FindLeak(panels [][]int, limit int) (int, int, bool)</code> in <a href="../kestrel/sol1/sol1.go">sol1.go</a>. Find all three bugs (row-length assumption, boundary comparison, and inner <code>break</code>) and fix it so it returns the first panel strictly above <code>limit</code>—or <code>false</code> when none leaks. Rows vary in length and may be empty.</p>
 </div>
 
-<p><b>Row 2, position 4.</b> Ines seals it with a patch kit in ten minutes. To know whether the patch holds, the rover parked outside reads the air around the dome and radios the numbers in. The storm is over, but its dust is still hanging in the sky, and the radio hates dust.</p>
+<p><b>Row 2, position 4.</b> Ines patches it in ten minutes. Outside, the rover monitors the seal and radios oxygen readings in as text—through lingering dust static.</p>
 
 <!-- ============================================================ -->
 <h2 id="s5"><span class="sec-num">5</span>What if a reading arrives as garbage?</h2>
 <p class="stamp">Sol 1 · 15:00 · Comms</p>
 
-<p>The rover's readings arrive as text, one a minute. This is the log so far:</p>
+<p>One reading arrives per minute as raw text. Here is the comms log:</p>
 
-<pre class="diagram"><code>15:01   " 20.9 "        fine, with stray spaces
-15:02   "21.3"          fine
-15:03   "ERR"           the rover's own sensor hiccuped
-15:04   "   "           static ate everything but the spaces
-15:05   ""              nothing arrived at all
-15:06   "20,9"          static turned the point into a comma</code></pre>
+<pre class="diagram"><code>15:01   " 20.9 "        good reading, stray spaces
+15:02   "21.3"          good reading
+15:03   "ERR"           rover sensor hiccuped
+15:04   "   "           static ate everything but spaces
+15:05   ""              dropped packet
+15:06   "20,9"          static turned the dot into a comma</code></pre>
 
-<p>Text is not a number yet. Go will not even compile <code>"21.3" &lt; 23.5</code>: text and numbers are different kinds, and it will not guess. The conversion is <code>strconv.ParseFloat("21.3", 64)</code>, from the package <code>strconv</code>. The <code>64</code> asks for a <code>float64</code>. Like every Go function that can fail, it has two chutes: the number, and an error.</p>
+<p><b>The tool: error handling and parsing text.</b> Go will not compare text to a number (<code>"21.3" &lt; 23.5</code> will not compile). At the airlock you <em>created</em> an error; now a standard-library call hands you one. Here is a manifest parser that turns text into a whole number with <code>strconv.Atoi</code> and checks <code>err != nil</code> ("is not nil") before trusting the result:</p>
 
-<p><b>The tool: receiving an error.</b> At the airlock you <em>made</em> an error. Here someone else's function hands you one, and you decide what it means. This is the day's crew count, which the commander types in by hand:</p>
-
-<pre><code>func CrewCount(text string) (int, bool) {
-	n, err := strconv.Atoi(text) // "12" gives 12 and nil; "twelve" gives 0 and an error
-	if err != nil {              // != means "is not": something went wrong
-		return 0, false
+<pre><code>func ManifestCount(text string) (int, error) {
+	n, err := strconv.Atoi(text) // "12" -> 12, nil; "twelve" -> 0, err
+	if err != nil {
+		return 0, errors.New("bad manifest count")
 	}
-	return n, true
+	return n, nil
 }</code></pre>
 
-<p>Two details decide whether this helps you or hurts you.</p>
-
-<p><b>Look at the error.</b> Go lets you throw away any answer by catching it in <code>_</code>. For an error, that is a trap:</p>
-
 <div class="check" id="check-ignored-error">
-  <p class="q">It is late, the compiler keeps complaining that <code>err</code> is never used, and you quiet it by writing <code>n, _ := strconv.Atoi(text)</code> followed by <code>return n, true</code>. The commander types <code>twelve</code>. What does the base now believe?</p>
+  <p class="q"><b>Incident — The Zero That Wasn't.</b> Late on night shift, someone silenced an unused-<code>err</code> compiler error by discarding it with the blank identifier: <code>n, _ := strconv.Atoi(text)</code> and returning <code>n, true</code>. Someone types <code>twelve</code>. What does the base now believe?</p>
   <div class="opts">
     <button>Nothing: the program stops, because <code>twelve</code> is not a number</button>
     <button data-correct>That zero people are on the base, with nothing anywhere saying something went wrong</button>
     <button>Nothing: Go refuses to compile a line that throws an error away</button>
   </div>
-  <div class="fb right"><p>Exactly. When <code>Atoi</code> fails it still hands back a number: 0, the value every <code>int</code> starts with. Throw the error away and that 0 looks exactly like data. On the radio link the same shortcut turns <code>ERR</code> into a reading of 0 with <code>ok</code> set to true, and you know what your air sensor says about a reading of 0.</p></div>
-  <div class="fb wrong"><p>Two facts. <code>_</code> is legal Go, so the line compiles. And a failed <code>Atoi</code> does not stop anything: it hands back two things, an error and the number 0. If the error goes into <code>_</code> and the function says <code>true</code>, what number does the caller receive, and what does it think that number means?</p></div>
+  <div class="fb right"><p>That's <b>The Zero That Wasn't</b>. A failed parse does not crash—it returns the type's <b>zero value</b> (<code>0</code>) alongside the error. Throw <code>err</code> into <code>_</code> and <code>"ERR"</code> turns into a 0% oxygen reading—a false hull breach.</p></div>
+  <div class="fb wrong"><p><code>_</code> compiles legally, and a failed <code>Atoi</code> never crashes—it returns <code>0</code> and a non-nil error. If you discard <code>err</code> and claim <code>true</code>, what value does the caller receive?</p></div>
 </div>
 
-<p><b><code>ParseFloat</code> does not forgive spaces.</b> <code>strconv.ParseFloat(" 20.9 ", 64)</code> is an error. <code>strings.TrimSpace(text)</code>, from the package <code>strings</code>, hands back the text with spaces and line endings removed from both ends. Clean first, then convert. A packet that never arrived is the empty text <code>""</code>, which no cleaning turns into a number.</p>
-
-<p class="small muted">Your file now needs three packages. Go lets you list them together:</p>
+<p>For decimals, use <code>strconv.ParseFloat(cleaned, 64)</code> (the <code>64</code> asks for a <code>float64</code>). Unlike some languages, <code>ParseFloat</code> rejects surrounding whitespace, so strip spaces, tabs, and newlines first with <code>strings.TrimSpace(text)</code>. Group multiple imports in parentheses at the top of <code>sol1.go</code>:</p>
 
 <pre><code>import (
 	"errors"
@@ -485,65 +420,58 @@ for r := range panels {
 	"strings"
 )</code></pre>
 
-<div class="keyidea">A function that can fail hands you an error beside its answer. Look at the error before you trust the answer: a discarded error leaves you holding a zero that looks like data.</div>
+<div class="keyidea">Always check <code>if err != nil</code> before reading a returned value—discarding an error with <code>_</code> leaves a <b>zero value</b> masquerading as real data. Trim whitespace before calling <code>strconv.ParseFloat</code>.</div>
 
 <div class="checkpoint" data-cp="5">
-  <p>Write <code>ParseReading(text string) (float64, bool)</code>: the reading as a number with <code>true</code>, or <code>false</code> when the text is not a number. All six lines of the log should come through without stopping anything: two as readings, four as not ok.</p>
+  <p>Write <code>ParseReading(text string) (float64, bool)</code>: clean surrounding whitespace, parse as <code>float64</code>, and translate Go's <code>(float64, error)</code> into a comma-ok pair—<code>(value, true)</code> on success, or <code>(0, false)</code> on any malformed or empty packet.</p>
 </div>
 
-<p>By 17:00 the readings are steady and the patch is holding. Dinner is quieter than usual. Everyone at the table has done the same sum in their head, and nobody likes the answer.</p>
+<p>By 17:00 the readings steady and the patch holds. Dinner is quiet. Everyone has done the same division in their head, and nobody wants to say the number out loud.</p>
 
 <!-- ============================================================ -->
 <h2 id="s6"><span class="sec-num">6</span>Does the air last until the ship lands?</h2>
 <p class="stamp">Sol 1 · 19:00 · Ops</p>
 
-<p>Twelve people breathe about 10 kg of oxygen per sol. The tanks hold 397 usable kilograms. The resupply ship lands in 400 sols.</p>
-
-<p>397 divided by 10 is 39 sols. That is the number nobody said out loud at dinner.</p>
-
-<p>But it leaves out the greenhouse. Every sol, the plants turn part of what the crew breathes out back into oxygen. With the dome leaking, about 9 kg came back each sol. Now the answer is not one division, because each sol changes where the next one starts.</p>
+<p>Twelve crew burn 10 kg of oxygen per sol. Usable tanks hold 397 kg. The resupply ship lands in 400 sols. Without the greenhouse, 397 ÷ 10 is 39 sols. With the greenhouse returning 9 kg/sol (leaking) or 10 kg/sol (patched), each sol changes where the next sol starts.</p>
 
 <div class="predict" id="predict-sols-greenhouse" data-answer="4|4 sols|four">
-  <p class="q">Small numbers first. The tanks hold 30 kg, the crew burns 10 a sol, and the greenhouse returns 4. A sol can only start if at least 10 kg is in the tanks. How many sols start?</p>
-  <div class="fb right"><p>Four. 30 becomes 24, then 18, then 12, then 6, and a sol cannot start on 6. You kept going <em>while</em> there was enough for another sol, without knowing in advance how many turns that would be. That is exactly what the next tool is for.</p></div>
-  <div class="fb wrong"><p>It is not 30 ÷ 10, because the greenhouse keeps topping the tanks up. Walk it: start with 30, burn 10, get 4 back, and 24 is left. Do it again from 24. Keep going until what is left is under 10, then count how many sols you managed to start.</p></div>
+  <p class="q">Small numbers first. Tanks hold 30 kg, crew burns 10/sol, greenhouse returns 4/sol. A sol can only start with at least 10 kg in the tanks. How many sols start?</p>
+  <div class="fb right"><p>Four: 30 → 24 → 18 → 12 → 6 (cannot start a fifth). Notice why simple division (<code>30 ÷ 6 = 5</code>) is wrong: you need 10 kg up front to start a sol, not just 6.</p></div>
+  <div class="fb wrong"><p>Walk it step by step: start at 30, burn 10, get 4 back → 24. Repeat until less than 10 remains, and count how many sols started.</p></div>
 </div>
 
-<p><b>The tool: a loop that runs until something changes.</b> Go has one loop word. Leave out the counter's start and its after-each-turn step, and <code>for</code> simply repeats for as long as its question stays true. Here it is charging a rover battery:</p>
+<p><b>The tool: a condition-only <code>for</code> loop.</b> Go has only one loop keyword. Drop the start and step parts, and <code>for</code> repeats as long as its condition stays true (like <code>while</code> in Python or TypeScript). Here it charges a rover battery:</p>
 
-<pre><code>charge := 35 // percent
+<pre><code>charge := 35
 hours := 0
 
-for charge &lt; 100 { // the gate, asked before every turn
-	charge += 20   // each turn moves toward the exit
+for charge &lt; 100 { // checked before every turn
+	charge += 20   // moves toward the exit (charge = charge + 20)
 	hours++
 }
 // hours is 4</code></pre>
 
-<p>Every loop like this makes a promise: something inside it moves toward the exit. Here <code>charge</code> climbs by 20 each turn, so sooner or later <code>charge &lt; 100</code> has to turn false. Now watch the base's oxygen, one sol at a time, with and without that promise:</p>
-
 <div class="figure">
   <div id="viz-planner"></div>
-  <div class="cap">The small numbers from the prediction above: 30 kg, burning 10 a sol. Each cell is the oxygen left as a sol begins. Switch to the greenhouse that keeps up with the crew and step to the end: the numbers stop changing, and the loop loses its reason to stop.</div>
+  <div class="cap">Start at 30 kg, burning 10/sol. Switch the dropdown to a greenhouse returning 10/sol and step to the end: the oxygen stops shrinking and the loop loses its exit.</div>
 </div>
 
-<p>That second case is about to be real, and it is the good news of the day with a trap inside it. With the panel patched, the greenhouse returns the full 10 kg. The crew burns 10 and the plants give back 10, so the oxygen never goes down. Ask a loop "how many sols until we run out?" and the honest answer is "never", which a loop expresses by running forever. The best news Kestrel Base has had all day would freeze its computer.</p>
+<p><b>Incident — The Good-News Loop.</b> With the dome patched, the plants return the full 10 kg/sol the crew burns. Oxygen never drops, so a loop asking only "do we still have air?" runs forever—the best news of the day freezes the base computer! Every condition-only loop needs a guaranteed <b>termination condition</b>. When the primary metric can stall, add a second exit with <code>&amp;&amp;</code> (here, the resupply <code>horizon</code>):</p>
 
-<p><b>A second reason to stop.</b> A loop that might never run dry needs another exit, and here there is a natural one: nobody needs the count past sol 400, because that is when the ship lands. The gate can ask two things at once with <code>&amp;&amp;</code>, and the loop keeps going only while <em>both</em> are true:</p>
-
-<pre><code>for charge &lt; 100 &amp;&amp; hours &lt; 8 { // full, or out of time: either one ends it
-	// ...
+<pre><code>for charge &lt; 100 &amp;&amp; hours &lt; 8 { // full, or out of time: either ends it
+	charge += 20
+	hours++
 }</code></pre>
 
-<div class="keyidea">Count with a three-part <code>for</code> when you know where you are going, and repeat on a bare question when you only know when to stop. Before you run the second kind, put a finger on the line that guarantees it ends.</div>
+<div class="keyidea">Use a <b>condition-only <code>for</code></b> when you know the stopping rule rather than the iteration count. Before running it, point at the line that guarantees termination—and add a second exit if good news can stall progress.</div>
 
 <div class="checkpoint" data-cp="6">
-  <p>Write <code>SolsOfAir(oxygen, burn, regrow, horizon int) int</code>: how many sols can start. Each sol needs at least <code>burn</code> in the tanks; the crew uses <code>burn</code>, then the greenhouse returns <code>regrow</code>. Never count past <code>horizon</code>. If your loop has no exit, the terminal will tell you it stopped waiting.</p>
+  <p>Write <code>SolsOfAir(oxygen, burn, regrow, horizon int) int</code>: count how many sols can start (needing at least <code>burn</code> in the tanks; each sol subtracts <code>burn</code> then adds <code>regrow</code>), never counting past <code>horizon</code>. If your loop has no exit, the judge stops waiting after 2 seconds.</p>
 </div>
 
-<p>You run it twice. With the dome still leaking: <b>388</b>. Twelve sols short of the ship. With the patch: <b>400</b>. They make it, because of a ten-minute repair, which only happened because your airlock program let two people walk outside.</p>
+<p>Two runs: leaking dome gives <b>388 sols</b>—twelve short of the ship. Patched dome gives <b>400</b>. That ten-minute repair saved twelve lives, and it only happened because you fixed Vega's airlock code.</p>
 
-<p>Okafor looks at the two numbers for a long time. <i>"I want that on the wall every morning."</i></p>
+<p>Okafor stares at both numbers. <i>"I want that on the wall every morning."</i></p>
 
 <!-- ============================================================ -->
 <h2 id="s7"><span class="sec-num">7</span>Can the base check itself?</h2>
@@ -589,49 +517,49 @@ for charge &lt; 100 { // the gate, asked before every turn
   <div class="cap">Nothing new is computed here. Each answer drops out of one machine's chute into the next machine's slot. Notice that <code>ParseReading</code> produces exactly the pair <code>AirStatus</code> asks for, and that the tank total is used twice: once as an answer, once as the planner's input.</div>
 </div>
 
-<p><b>The tool: machines feeding machines.</b> One function's answers can be caught in names and handed straight to another function, and a function can hand back several answers together. Using the machines from earlier scenes:</p>
+<p><b>The tool: composition.</b> Small functions snap together when one function's return values feed the next function's inputs. Here is an EVA launch gate composed from earlier helpers and a named constant:</p>
 
-<pre><code>func EvaReady(crewText string, packs []int) (int, int, bool) {
-	crew, ok := CrewCount(crewText)         // one machine's two answers, caught in two names
-	ready := ReadyPacks(packs, SuitMinimum) // another machine, fed a named constant
-	return crew, ready, ok                  // three answers handed back together
-}
+<pre><code>func CanLaunchEVA(crewText string, packs []int) bool {
+	crew, err := ManifestCount(crewText)    // catch both return values
+	if err != nil || crew &lt; 1 {
+		return false
+	}
+	ready := ReadyPacks(packs, SuitMinimum) // pass a named constant, not a bare 80
+	return ready &gt;= crew
+}</code></pre>
 
-crew, ready, ok := EvaReady("2", []int{95, 40, 88})
-// crew is 2, ready is 2, ok is true</code></pre>
+<p>Your <code>MorningCheck</code> composes four of your own functions and two named constants already declared at the top of <code>sol1.go</code>: <code>RegulatorFloor</code> and <code>Horizon</code>.</p>
 
-<p>Notice <code>SuitMinimum</code> in that call. A named constant at the call means nobody reading the line has to guess what a bare <code>80</code> stands for. Your <code>MorningCheck</code> has two of its own to use: <code>RegulatorFloor</code> and <code>Horizon</code>.</p>
-
-<div class="keyidea">Small functions that each answer one question snap together into bigger ones. If a function is hard to write, it is usually two functions.</div>
+<div class="keyidea"><b>Composition</b> snaps small, single-purpose functions into larger routines. If a function feels tangled, it is usually two functions waiting to be separated.</div>
 
 <div class="checkpoint" data-cp="7">
-  <p>Write <code>MorningCheck(radioText string, tanks []int, burn, regrow int) (string, int, int)</code>. It returns three things together: the air status for the radioed oxygen reading, the usable oxygen in the tanks, and how many sols that oxygen gives this crew. Every piece already exists. When this tile turns green, the terminal runs Sol 2 for you.</p>
+  <p>Write <code>MorningCheck(radioText string, tanks []int, burn, regrow int) (string, int, int)</code>. Return the air status for the radioed reading, usable oxygen (using <code>RegulatorFloor</code>), and sols of air (capped at <code>Horizon</code>). When this turns green, the terminal runs Sol 2.</p>
 </div>
 
 <p class="stamp">Sol 2 · 06:10 · Hab module</p>
 
 <p>The hab lights come up on their own. On the wall: <b>ok · 397 kg · 400 sols</b>.</p>
 
-<p>Ines walks past the clipboard hook without looking at it.</p>
+<p>Ines walks past the clipboard hook without looking at it. On the comms console, a small yellow note from Vega's rover manual sits unread: <i>"Firmware v2.4 emits <code>NaN</code> on sensor fault."</i> That can wait for another sol.</p>
 
 <!-- ============================================================ -->
 <h2 id="summary"><span class="sec-num">✓</span>Debrief: what you just used</h2>
 
-<p>Here is the day again with the story taken off. The left column is what the base needed; the middle is what Go calls it; the right is the trap you met on the way.</p>
+<p>Here is the day again with the story taken off: what the base needed, Go's real vocabulary, and the incident that taught the trap.</p>
 
 <div class="table-wrap"><table>
   <thead><tr><th>What the base needed</th><th>In Go</th><th>The trap</th></tr></thead>
   <tbody>
-    <tr><td>A number in, a word out</td><td><code>func</code>, typed slots, <code>return</code></td><td>Printing shows a value; only <code>return</code> hands it back</td></tr>
-    <tr><td>Exactly one outcome of several</td><td><code>if</code> / <code>else if</code> / <code>else</code>, or <code>switch</code></td><td>Two separate <code>if</code>s both run and overwrite each other</td></tr>
-    <tr><td>"Is the reading missing?"</td><td>a value and an <code>ok</code>, together</td><td>A zero value looks exactly like data</td></tr>
-    <tr><td>One number from a whole row</td><td><code>for _, v := range items</code> with a running total; <code>continue</code></td><td>Starting the total inside the loop resets it every turn</td></tr>
-    <tr><td>Count in steps, build a list</td><td><code>for i := a; i &gt; 0; i -= k</code>, <code>append</code></td><td>The value that fails the gate never gets a turn</td></tr>
-    <tr><td>Refuse nonsense</td><td><code>return nil, errors.New("why")</code></td><td>Quietly returning a wrong answer instead</td></tr>
-    <tr><td>Find the first one, then stop</td><td>loops in a function, <code>return r, c, true</code></td><td><code>break</code> leaves only the inner loop</td></tr>
-    <tr><td>Survive bad input</td><td><code>v, err := …</code> then <code>if err != nil</code></td><td><code>v, _ :=</code> throws the error away and keeps a zero</td></tr>
-    <tr><td>Repeat until something changes</td><td><code>for a &amp;&amp; b { }</code></td><td>No line that moves the loop toward its exit</td></tr>
-    <tr><td>One call that does it all</td><td>answers caught in names and passed on; several returned together</td><td>One long function that nobody can test in pieces</td></tr>
+    <tr><td>A number in, a word out</td><td><code>func</code>, static types, exported names, <code>return</code></td><td>Printing shows text; only <code>return</code> hands a value back</td></tr>
+    <tr><td>Exactly one outcome of several</td><td><code>if</code> / <code>else if</code> / <code>else</code>, or tagless <code>switch</code></td><td><b>The Quiet Alarm:</b> two separate <code>if</code>s overwrite each other</td></tr>
+    <tr><td>"Is the reading missing?"</td><td><b>zero value</b> + <b>comma-ok</b> idiom (<code>val, ok</code>)</td><td><b>The Breach Nobody Saw:</b> <code>0</code> is real data, not missing</td></tr>
+    <tr><td>One number from a whole row</td><td><code>[]T</code> slice, <code>for _, v := range</code>, accumulator, <code>const</code></td><td>Resetting the accumulator inside the loop, or mutating caller slices</td></tr>
+    <tr><td>Count in steps, build a list</td><td>three-part <code>for</code>, <code>append</code></td><td><b>The Airlock Note:</b> the value that fails the gate never runs</td></tr>
+    <tr><td>Refuse nonsense</td><td>guard clause + <code>return nil, errors.New("why")</code></td><td>Silently returning a fake value instead of <code>nil, err</code></td></tr>
+    <tr><td>Find the first one, then stop</td><td>2D slices, 1-var <code>range</code> (index!), early <code>return</code>, multiple returns</td><td><b>The Wrong Panel:</b> <code>break</code> leaves one loop; <code>len(a[0])</code> panics on jagged rows</td></tr>
+    <tr><td>Survive bad input</td><td><code>strings.TrimSpace</code>, <code>strconv.ParseFloat</code>, <code>if err != nil</code></td><td><b>The Zero That Wasn't:</b> discarding <code>err</code> with <code>_</code> keeps a zero value</td></tr>
+    <tr><td>Repeat until something changes</td><td>condition-only <code>for a &amp;&amp; b { }</code>, termination condition</td><td><b>The Good-News Loop:</b> no line moving toward exit freezes forever</td></tr>
+    <tr><td>One call that does it all</td><td><b>composition</b>: small functions feeding each other</td><td>One long function nobody can test in pieces</td></tr>
   </tbody>
 </table></div>
 
@@ -640,12 +568,12 @@ crew, ready, ok := EvaReady("2", []int{95, 40, 88})
 <!-- ============================================================ -->
 <h2 id="boss"><span class="sec-num">★</span>Now without the story</h2>
 
-<p>An interview does not come with a Mars base. The problem arrives bare, and you have to recognise the move yourself. So do the day once more with nothing to lean on. Open the <a href="../practice.html">practice hub</a>, start a timer, use the blank editor, and do not compile anything.</p>
+<p>An interview never comes with a Mars base. Open the <a href="../practice.html">practice hub</a>, start a timer in the blank editor, and do not compile anything.</p>
 
 <ol>
-  <li><b>8 minutes, two functions.</b> One returns <code>(row, col, found)</code> for the first value above a limit in a grid whose rows have different lengths. One returns the countdown from <code>n</code> to 0 in steps of <code>k</code>, always ending on 0. Then trace each by hand on its smallest input.</li>
-  <li><b>Change one condition.</b> The rover's firmware starts sending the text <code>NaN</code> when its sensor fails. <code>strconv.ParseFloat</code> accepts that text with a <code>nil</code> error, and every comparison with NaN is false. Walk <code>NaN</code> through your <code>ParseReading</code> and <code>AirStatus</code>. Which word comes out, and what would you change?</li>
-  <li><b>Tomorrow, cold.</b> Rewrite <code>SolsOfAir</code> in an empty file in under 3 minutes. Then say out loud what guarantees the loop ends.</li>
+  <li><b>8 minutes, two bare functions.</b> (1) Return <code>(row, col, found)</code> for the first value strictly above a threshold in a jagged <code>[][]int</code>. (2) Return the step-down slice from <code>n</code> to 0 in steps of <code>k</code>, always ending on 0, returning <code>(nil, error)</code> when <code>n &lt; 0</code> or <code>k &lt; 1</code>. Hand-trace each on its smallest valid input and one invalid input.</li>
+  <li><b>Change one condition (no compiler).</b> In Go, <code>strconv.ParseFloat("NaN", 64)</code> succeeds with a <code>nil</code> error, and every comparison with <code>NaN</code> (<code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>==</code>) is <code>false</code>. Trace <code>NaN</code> through a three-band <code>if / else if / else</code> classifier (below low, low..high, else high). Which branch runs, why is that dangerous, and how would you guard against it?</li>
+  <li><b>Tomorrow, cold (3 minutes).</b> Write <code>RetryCycles(budget, cost, refund, maxCycles int) int</code> in a blank editor: how many cycles can start while <code>budget &gt;= cost</code>, each spending <code>cost</code> then recovering <code>refund</code>, capped at <code>maxCycles</code>. State out loud the termination invariant.</li>
 </ol>
 
 <nav class="chapter-nav">

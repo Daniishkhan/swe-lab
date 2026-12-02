@@ -198,14 +198,16 @@ def save(root: Path, ep: dict, rungs: list[dict], count_run: bool) -> list[int]:
         if is_green(r) and k not in mine["cleared"]:
             mine["cleared"][k] = now
             mine["seen"].setdefault(k, now)
+            if count_run:
+                mine["runs"][k] = mine["runs"].get(k, 0) + 1
             fresh.append(i)
     if cur is not None:
         k = str(cur + 1)
-        started = any(t["ran"] and not not_started(t) for t in rungs[cur]["tests"]) or cur > 0
-        if started:
+        # Only mark a checkpoint seen/counted on an actual save that was aimed at it
+        # (not on initial startup and not on the save that just cleared an earlier one).
+        if count_run and not fresh:
             mine["seen"].setdefault(k, now)
-            if count_run:
-                mine["runs"][k] = mine["runs"].get(k, 0) + 1
+            mine["runs"][k] = mine["runs"].get(k, 0) + 1
     elif "done" not in mine:
         mine["done"] = now
     mine["last"] = [{"passed": sum(t["ok"] for t in r["tests"]), "total": len(r["tests"])} for r in rungs]
@@ -244,16 +246,20 @@ def show(root: Path, ep: dict, rungs: list[dict], fresh: list[int], hints: int, 
     pad = max(len(r["title"]) for r in rungs) + 2
     for i, r in enumerate(rungs):
         n_ok, n = sum(t["ok"] for t in r["tests"]), len(r["tests"])
+        kind = r.get("kind", "build")
+        tag = f" [{kind}]" if kind != "build" else ""
         if done[i]:
             print(f" {green('✔')} {i + 1:>2}  {r['title']:<{pad}}{dim(f'{n_ok}/{n}')}")
         elif i == cur:
-            print(f" {yellow('▶')} {bold(f'{i + 1:>2}  ' + r['title'].ljust(pad))}{n_ok}/{n}   {yellow('← you are here')}")
+            print(f" {yellow('▶')} {bold(f'{i + 1:>2}  ' + r['title'].ljust(pad))}{n_ok}/{n}   {yellow('← you are here')}{dim(tag)}")
             print()
             if r.get("story"):
                 print(wrap(r["story"], "       "))
                 print()
             if r.get("build"):
-                print("       " + bold("Build: ") + r["build"])
+                label = "Debug: " if kind == "debug" else "Build: "
+                target = r["build"].removeprefix("Debug ").removeprefix("debug ") if kind == "debug" else r["build"]
+                print("       " + bold(label) + target)
             if r.get("read") and page.exists():
                 print("       " + dim("Scene: ") + f"file://{page}{r['read']}")
             failing = [t for t in r["tests"] if not t["ok"]]
@@ -282,7 +288,7 @@ def show(root: Path, ep: dict, rungs: list[dict], fresh: list[int], hints: int, 
             print()
         else:
             mark = green("✔") if n and n_ok == n else dim("·")
-            print(f" {mark} {dim(f'{i + 1:>2}  ' + r['title'])}")
+            print(f" {mark} {dim(f'{i + 1:>2}  ' + r['title'] + tag)}")
 
     if cur is None:
         print()

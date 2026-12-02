@@ -1,23 +1,36 @@
-# Low-level design: {{TITLE}}
+# Low-level & component design: {{TITLE}}
 
-## Clarify
-- Actors and use cases:
-- Constraints (concurrency? persistence? scale?):
+## Clarify & bound the contract
+- Callers, actors, and core use cases:
+- Hard constraints (concurrency/thread-safety, memory/allocation budget, persistence, error contract):
+- Explicit non-goals for v1:
 
-## Core entities and responsibilities
-| Class | Responsibility | Collaborators |
+## Core types & responsibilities
+| Type / Package | Responsibility | Collaborators |
 |---|---|---|
 | | | |
 
-## Key interfaces
-```python
-class ...:
-    def ...(self) -> ...: ...
+## Key Go interfaces & structs
+Keep interfaces small and defined by the consumer.
+```go
+type ... interface {
+	...(ctx context.Context, ...) (..., error)
+}
+
+type ... struct {
+	...
+}
 ```
 
-## Extension points
-What will the interviewer add next, and where does it plug in?
+## Concurrency & failure invariants
+- Lock ordering / channel ownership (no lock held across slow I/O):
+- Cancellation, timeouts, and backpressure behavior:
 
-## Patterns used (and why not overkill)
+## Extension points (the Level 2–4 requirements)
+What will the interviewer add next (TTL, quotas, transactions, retries, persistence), and where does it plug in without rewriting v1?
 
-## Tests I would write first
+## Trade-offs & why not overkill
+What pattern did I deliberately reject to keep the design simple?
+
+## Tests I would write first (including `-race` and edge cases)
+-

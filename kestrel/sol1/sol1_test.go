@@ -205,10 +205,15 @@ func TestVentSteps_RefusesNonsense(t *testing.T) {
 			{-1, 20, "a negative pressure is a broken gauge"},
 			{100, 0, "a step of 0 never gets anywhere"},
 			{100, -20, "a negative step would raise the pressure"},
+			{0, 0, "a step of 0 is invalid even when pressure is already 0"},
+			{0, -5, "a negative step is invalid even when pressure is 0"},
 		}
 		for _, c := range cases {
-			if _, err := VentSteps(c.pressure, c.step); err == nil {
-				t.Errorf("VentSteps(%d, %d) returned no error, want one: %s", c.pressure, c.step, c.why)
+			got, err := VentSteps(c.pressure, c.step)
+			if err == nil {
+				t.Errorf("VentSteps(%d, %d) = %v, nil; want nil, error (%s)", c.pressure, c.step, got, c.why)
+			} else if got != nil {
+				t.Errorf("VentSteps(%d, %d) = %v, %v; when returning an error, return nil for the slice", c.pressure, c.step, got, err)
 			}
 		}
 	})
@@ -220,16 +225,19 @@ func TestFindLeak_FirstInWalkingOrder(t *testing.T) {
 	judge.Run(t, func() {
 		cases := []struct {
 			panels   [][]int
+			limit    int
 			row, pos int
 		}{
-			{[][]int{{1, 2}, {0, 9, 7}}, 1, 1},
-			{[][]int{{1, 8}, {9, 1}}, 0, 1},
-			{[][]int{{7}}, 0, 0},
+			{[][]int{{1, 2}, {0, 9, 7}}, 5, 1, 1},
+			{[][]int{{1, 8}, {9, 1}}, 5, 0, 1},
+			{[][]int{{7}}, 5, 0, 0},
+			{[][]int{{1, 3}, {4, 2}}, 2, 0, 1},
+			{[][]int{{10, 11}, {15, 20}}, 12, 1, 0},
 		}
 		for _, c := range cases {
-			row, pos, found := FindLeak(c.panels, 5)
+			row, pos, found := FindLeak(c.panels, c.limit)
 			if !found || row != c.row || pos != c.pos {
-				t.Errorf("FindLeak(%v, 5) = %d, %d, %v, want %d, %d, true (stop at the FIRST leak: a break only leaves the inner loop)", c.panels, row, pos, found, c.row, c.pos)
+				t.Errorf("FindLeak(%v, %d) = %d, %d, %v, want %d, %d, true (stop at the FIRST leak above limit: break only leaves the inner loop)", c.panels, c.limit, row, pos, found, c.row, c.pos)
 			}
 		}
 	})
@@ -245,6 +253,10 @@ func TestFindLeak_RowsOfDifferentLengths(t *testing.T) {
 		if row, pos, found := FindLeak(gaps, 5); !found || row != 3 || pos != 2 {
 			t.Errorf("FindLeak(%v, 5) = %d, %d, %v, want 3, 2, true", gaps, row, pos, found)
 		}
+		shorterLater := [][]int{{1, 2, 3}, {4}, {0, 9}}
+		if row, pos, found := FindLeak(shorterLater, 8); !found || row != 2 || pos != 1 {
+			t.Errorf("FindLeak(%v, 8) = %d, %d, %v, want 2, 1, true (each row has its own length)", shorterLater, row, pos, found)
+		}
 	})
 }
 
@@ -252,15 +264,17 @@ func TestFindLeak_WhenNothingLeaks(t *testing.T) {
 	judge.Run(t, func() {
 		cases := []struct {
 			panels [][]int
+			limit  int
 			why    string
 		}{
-			{nil, "no dome at all"},
-			{[][]int{{}, {}, {}}, "three empty rows"},
-			{[][]int{{1, 2, 3}, {4, 5}}, "a reading exactly at the limit is not a leak"},
+			{nil, 5, "no dome at all"},
+			{[][]int{{}, {}, {}}, 5, "three empty rows"},
+			{[][]int{{1, 2, 3}, {4, 5}}, 5, "a reading exactly at the limit is not a leak"},
+			{[][]int{{6, 7, 8}, {9}}, 10, "limit is a parameter, not hardcoded to 5"},
 		}
 		for _, c := range cases {
-			if row, pos, found := FindLeak(c.panels, 5); found {
-				t.Errorf("FindLeak(%v, 5) = %d, %d, true, want found to be false (%s)", c.panels, row, pos, c.why)
+			if row, pos, found := FindLeak(c.panels, c.limit); found {
+				t.Errorf("FindLeak(%v, %d) = %d, %d, true, want found to be false (%s)", c.panels, c.limit, row, pos, c.why)
 			}
 		}
 	})
@@ -276,6 +290,7 @@ func TestParseReading_GoodPackets(t *testing.T) {
 		}{
 			{"20.9", 20.9},
 			{" 20.9 \n", 20.9},
+			{"\t20.9\r\n", 20.9},
 			{"21", 21},
 			{"0", 0},
 		}

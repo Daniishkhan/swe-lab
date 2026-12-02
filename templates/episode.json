@@ -11,6 +11,7 @@
  "checkpoints": [
   {
    "title": "The system",
+   "kind": "build",
    "match": "TestThing",
    "build": "Thing(input int) int",
    "read": "#s1",

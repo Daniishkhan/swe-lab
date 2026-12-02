@@ -66,15 +66,24 @@ minutes, most of it typing.
 ## Rules
 
 - **At most about 450 words between two "your move" blocks.** If a scene needs
-  more, it is two scenes.
+  more, tighten it or split it into two scenes.
 - **A visual in every scene, or every second scene**: inline SVG, a
   `pre.diagram`, or a `V.player` stepper. Tables and code do not count.
-- **Every trap is an event in the story**, with a name, recorded as an
-  incident in the episode's JSON and in the bible's ledger.
-- **Tests stay context-free in what they check.** Function names are
-  pattern-shaped (`FindLeak`, `ParseReading`); the specification is the doc
-  comment on the stub; failure messages say what was called, what came back
-  and what was wanted, and name the trap when a test exists to catch one.
+- **Every trap is a named event in the story**, named explicitly in the scene
+  prose (not only in JSON), and recorded in the episode's JSON and bible ledger.
+- **Neighbour examples must have a different shape from the checkpoint** — never
+  a copy-paste template with renamed variables.
+- **Mix checkpoint archetypes (`kind`)** as seasons advance: `"build"` (default,
+  `panic("not started")`), `"debug"` (broken recovered code that compiles,
+  never hangs/OOMs unmodified, and fails real tests), `"open"` (behavior-tested
+  interface/CLI from S2), `"perf"` (step/alloc/race/fault-injection budgets from
+  S2–S5), and `"review"` (PR/RFC/postmortem defense from S3–S6).
+- **Tests stay context-free and vary their parameters.** Never hardcode one
+  constant across every test for a parameterized function (e.g., always passing
+  `limit = 5`). Verify nil/zero values on error paths. Failure messages say what
+  was called, what came back, what was wanted, and name the trap when relevant.
+- **"Now without the story" must have zero story coupling.** Never mention Mars,
+  rovers, tanks, or episode function names in `#boss`.
 - **Prove the tests** with `python3 tools/check_episode.py <pkg> --pass ref.go
   --fail <one file per trap>`, with every solution kept outside the repo.
   Solutions never enter the repo or the chat.
@@ -87,9 +96,8 @@ minutes, most of it typing.
   theme. `shell.js` colours Go in `pre > code`; give any
   other `<pre>` `class="plain"` (commands, output) or `class="diagram"`.
 - **First-day readers.** Until the syllabus says a Go feature has been taught,
-  do not make a stub depend on it. Sol 1 avoided named results for that
-  reason: `usable := …` inside a function with a result named `usable` does
-  not compile, and the message would have meant nothing yet.
+  do not make a stub depend on it, and explain every Go syntax form (including
+  1-variable `range` or `import`) before using it in a snippet.
 
 ## `episodes/<id>.json`
 
@@ -104,6 +112,7 @@ minutes, most of it typing.
   "checkpoints": [
     {
       "title": "The system, as on the status board",
+      "kind": "build",
       "match": "TestWhoIsOutside",
       "build": "WhoIsOutside(roster, pings []string) []string",
       "read": "#s1",
@@ -114,10 +123,12 @@ minutes, most of it typing.
       "hints": ["A question that points at the idea.", "The property that unlocks it.", "The shape, in words, never in Go."]
     }
   ],
-  "boss": ["Bare, timed prompts for after the last checkpoint."]
+  "boss": ["Truly bare, timed prompts with zero Mars references for after the last checkpoint."]
 }
 ```
 
+- `kind` is optional (defaults to `"build"`): `"build"`, `"debug"`, `"open"`,
+  `"perf"`, or `"review"`.
 - `match` is a substring (or list of substrings) of the test function names
   the checkpoint owns. Every test must belong to exactly one checkpoint.
 - `teaches` and `uses` are concept ids from `story/syllabus.json`.

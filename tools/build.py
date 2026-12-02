@@ -73,7 +73,11 @@ def main() -> int:
             for tf in sorted(pkg.glob("*_test.go")):
                 tests += TEST_FUNC.findall(tf.read_text(encoding="utf-8"))
         claimed = set()
+        valid_kinds = {"build", "debug", "open", "perf", "review"}
         for i, cp in enumerate(cps, 1):
+            kind = cp.get("kind", "build")
+            if kind not in valid_kinds:
+                errors.append(f"{eid} checkpoint {i}: unknown kind {kind!r} (expected one of {sorted(valid_kinds)})")
             pats = cp.get("match", [])
             pats = [pats] if isinstance(pats, str) else pats
             mine = [t for t in tests if t not in claimed and any(p in t for p in pats)]
@@ -101,12 +105,13 @@ def main() -> int:
         episodes.append({
             "id": eid, "season": ep["season"], "no": per_season[ep["season"]], "sol": ep.get("sol"),
             "title": ep.get("title", eid), "file": f"episodes/{page.name}", "package": ep.get("package"),
-            "checkpoints": [{"title": cp.get("title", ""), "build": cp.get("build", ""), "anchor": cp.get("read", ""),
+            "checkpoints": [{"title": cp.get("title", ""), "kind": cp.get("kind", "build"), "build": cp.get("build", ""), "anchor": cp.get("read", ""),
                              "incidents": cp.get("incidents", [])} for cp in cps],
         })
 
     out = {
         "title": syllabus["title"], "premise": syllabus["premise"],
+        "parallel_track": syllabus.get("parallel_track", []),
         "seasons": [{"id": s["id"], "no": k, "title": s["title"], "sols": s["sols"], "language": s["language"],
                      "world": s["world"], "forces": s["forces"], "gates": s.get("gates", []),
                      "concepts": len(s["concepts"]),

@@ -94,22 +94,28 @@
         h("h3", {}, locked.length ? `${locked.length} more on file` : "Nothing on file yet"),
         h("p", {}, "A note is pinned here when you bring the system it happened to back online.")) : null);
 
-    // ---- Without the story
+    // ---- Without the story (Parallel L6 Weekly Track + current season gate)
     const season = S.season(focus);
-    const gates = h("div", { class: "grid gates" }, (season.gates || []).map((g) => h("div", { class: "card gate" },
-      h("div", { class: "top" }, h("span", { class: "num" }, `Season ${season.no} gate`)),
-      h("h3", {}, g.title), h("p", {}, g.bar),
-      h("p", { class: "forces" }, "Ask Claude: ", h("q", {}, g.ask)))));
+    const parallel = (window.STORY.parallel_track || []).map((p) => h("div", { class: "card gate" },
+      h("div", { class: "top" }, h("span", { class: "num" }, `Parallel L6 Track · ${p.cadence}`)),
+      h("h3", {}, p.title), h("p", {}, p.bar),
+      h("p", { class: "forces" }, "Ask Claude: ", h("q", {}, p.ask))));
+    const gates = h("div", { class: "grid gates" },
+      ...parallel,
+      ...(season.gates || []).map((g) => h("div", { class: "card gate" },
+        h("div", { class: "top" }, h("span", { class: "num" }, `Season ${season.no} gate`)),
+        h("h3", {}, g.title), h("p", {}, g.bar),
+        h("p", { class: "forces" }, "Ask Claude: ", h("q", {}, g.ask)))));
 
     app.replaceChildren(top,
       h("div", { class: "section-head" }, h("h2", {}, "The story"), h("span", { class: "aside-note" }, "The colony grows as the problems grow. Episodes are written one ahead.")),
       seasons,
       h("div", { class: "section-head" }, h("h2", {}, "Incident log"), h("span", { class: "aside-note" }, "One named incident per rule: your edge-case checklist.")),
       log,
-      h("div", { class: "section-head" }, h("h2", {}, "Without the story"), h("span", { class: "aside-note" }, "Interviews arrive bare. These rounds never get a story.")),
+      h("div", { class: "section-head", id: "without-the-story" }, h("h2", {}, "Without the story · Parallel L6 Track"), h("span", { class: "aside-note" }, "Active from Week 1 alongside Mars: L6 design & real-career Staff stories never wait for Season 6.")),
       gates,
-      h("p", { class: "home-foot" }, "Every episode ends with a short story-free round in the ", h("a", { href: "practice.html" }, "practice hub"),
-        ": blank editor, timer, no compiler. The gates above are full mock interviews."));
+      h("p", { class: "home-foot" }, "Every episode ends with a truly bare round in the ", h("a", { href: "practice.html" }, "practice hub"),
+        ": blank editor, L6 phase timers, mock log, and real-career Staff STAR matrix."));
   }
 
   render();
