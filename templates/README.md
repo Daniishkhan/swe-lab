@@ -81,7 +81,10 @@ minutes, most of it typing.
 - **Go only, standard library only.** Nothing can be downloaded on Mars.
   Pages work offline from `file://`: no CDNs, no `fetch()`.
 - **Colours only through the theme tokens** at the top of `assets/style.css`,
-  so all four themes work. `shell.js` colours Go in `pre > code`; give any
+  so all five themes work. Martian Dusk is the default. The sky, the base and
+  the paper notes are illustrations: they use the shared art tokens
+  (`--sky-*`, `--iso-*`, `--paper-*`, `--art-*`) and look the same in every
+  theme. `shell.js` colours Go in `pre > code`; give any
   other `<pre>` `class="plain"` (commands, output) or `class="diagram"`.
 - **First-day readers.** Until the syllabus says a Go feature has been taught,
   do not make a stub depend on it. Sol 1 avoided named results for that
@@ -128,7 +131,15 @@ minutes, most of it typing.
 
 - `<body data-root=".." data-page="episode" data-episode="s1e02">`, with
   `<meta name="episode" content="s1e02">` in the head, and the scripts
-  `story.js`, `progress.js`, `viz.js`, `shell.js`, `book.js` in that order.
+  `story.js`, `progress.js`, `viz.js`, `iso.js`, `shell.js`, `book.js` in
+  that order.
+- `header.sky.sky-hero`: the episode's title over a Martian dusk sky, with the
+  base drawn in it (`svg[data-iso]`) and a progress ring (`svg[data-cp-ring]`).
+  `book.js` paints the sky, draws the base, lights each structure as its
+  checkpoint passes, and scrolls to a scene when its structure is clicked.
+- `p.dropcap` on the cold open's first paragraph.
+- `div.paper-note` with a `small` signature: a note taped into the story
+  (Vega's notes, logs, letters).
 - `p.stamp`: the scene's time and place.
 - `div.mission` + `div.sysboard` + `a.sys[data-cp-light="N"]` with a
   `span.sys-state`; `p[data-cp-count]`.
@@ -145,6 +156,16 @@ minutes, most of it typing.
 - `details.aside.deeper`: optional depth (a second spelling, a language
   detail), closed by default, never needed for the checkpoint.
 - `div.figure` with a `.cap` that says what to look at.
+
+## The base (`assets/iso.js`)
+
+Kestrel Base is drawn as an isometric diorama. Its structures are numbered by
+the checkpoints of the episode that builds them, so the base lights up as the
+reader works. When an episode builds something new (a rover bay, a second
+dome, an outpost), add it to `SYSTEMS` in `iso.js` and draw it there with the
+`box`, `cyl` and `dome` helpers; give each lit-able part a class that
+`style.css` already colours (`win`, `screen`, `door`, `lvl`, `glass`,
+`beacon`, `ring`). The base should grow across the series, never be redrawn.
 
 ## Visualizations (`assets/viz.js`, no libraries)
 

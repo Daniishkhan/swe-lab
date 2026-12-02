@@ -80,13 +80,13 @@
   }, 2500);
 
   // ---- Preferences: applied right away (this script runs in <head>) so there's no flash ----
-  const THEMES = [["dark", "Ayu Dark"], ["mirage", "Ayu Mirage"], ["gruvbox", "Gruvbox Dark Hard"], ["light", "Ayu Light"]];
+  const THEMES = [["dusk", "Martian Dusk"], ["dark", "Ayu Dark"], ["mirage", "Ayu Mirage"], ["gruvbox", "Gruvbox Dark Hard"], ["light", "Ayu Light"]];
   const THEME_IDS = THEMES.map((t) => t[0]);
   const SIZES = [15, 16, 17, 18, 19.5, 21];
-  const DEFAULTS = { font: "sans", size: 2, width: "normal", code: "jetbrains" };
+  const DEFAULTS = { font: "serif", size: 2, width: "normal", code: "jetbrains" };
   const prefs = Object.assign({}, DEFAULTS, store.get("prefs", {}));
   const html = document.documentElement;
-  let theme = THEME_IDS.includes(store.get("theme", "dark")) ? store.get("theme", "dark") : "dark";
+  let theme = THEME_IDS.includes(store.get("theme", "dusk")) ? store.get("theme", "dusk") : "dusk";
   function applyPrefs() {
     prefs.size = Math.max(0, Math.min(SIZES.length - 1, prefs.size | 0));
     html.dataset.theme = theme;
@@ -235,7 +235,7 @@
     }
     return h("header", { class: "topbar" },
       sideBtn,
-      h("a", { class: "brand", href: `${ROOT}/index.html` }, h("span", { class: "mark", "aria-hidden": "true" }, "k/"), h("span", {}, "kestrel", h("span", { class: "slash" }, "/"), "lab")),
+      h("a", { class: "brand", href: `${ROOT}/index.html` }, h("span", { class: "planet", "aria-hidden": "true" }), h("span", { class: "word" }, "Kestrel")),
       crumbs,
       h("div", { class: "spacer" }),
       search, themeBtn, aaBtn,
@@ -423,7 +423,7 @@
           h("button", { class: "btn", type: "button", style: "justify-content:center", onclick: exportProgress }, "Export JSON"),
           h("button", { class: "btn", type: "button", style: "justify-content:center", onclick: () => importInput.click() }, "Import JSON")),
         importInput),
-      h("div", { class: "group" }, h("button", { class: "btn reset", type: "button", onclick: () => { Object.assign(prefs, DEFAULTS); savePrefs(); setTheme("dark"); paintPop(); } }, "Reset appearance")));
+      h("div", { class: "group" }, h("button", { class: "btn reset", type: "button", onclick: () => { Object.assign(prefs, DEFAULTS); savePrefs(); setTheme("dusk"); paintPop(); } }, "Reset appearance")));
     pop._paint = () => {
       pop.querySelectorAll(".theme-opt").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.v === theme)));
       pop.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-checked", String(prefs[b.dataset.k] === b.dataset.v)));
@@ -529,7 +529,7 @@
             row(["/"], "Jump to an episode, a scene or an idea (also ⌘K)"),
             row(["["], "Show or hide the story sidebar"),
             row(["]"], "Show or hide the contents rail (wide screens)"),
-            row(["t"], "Next theme: Ayu Dark, Ayu Mirage, Gruvbox Dark Hard, Ayu Light"),
+            row(["t"], "Next theme: Martian Dusk, Ayu Dark, Ayu Mirage, Gruvbox Dark Hard, Ayu Light"),
             row(["a"], "Appearance: theme, font, text size, line width"),
             row(["+", "−"], "Larger or smaller text"),
             row(["e", "c"], "Open or close every aside on the page"),

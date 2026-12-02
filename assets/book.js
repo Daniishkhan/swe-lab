@@ -28,6 +28,11 @@
  *                                 a tile on the status board; a child
  *                                 .sys-state reads "online"
  *      [data-cp-count]            "3 of 7 online"
+ *      [data-cp-ring]             an svg.ring-meter: its arc and "3/7"
+ *      .sky                       gets the sky drawn behind it (assets/iso.js)
+ *      svg[data-iso]              the base, drawn by assets/iso.js; each
+ *                                 structure lights up with its checkpoint, and
+ *                                 a click scrolls to the scene that builds it
  *
  * Markup for a check:
  *   <div class="check" id="check-growth">
@@ -114,7 +119,13 @@
       const st = el.querySelector(".sys-state");
       if (st) st.textContent = ok ? "online" : "offline";
     });
+    document.querySelectorAll("[data-iso-cp]").forEach((el) => el.classList.toggle("cleared", cleared(Number(el.dataset.isoCp) - 1)));
     const n = cps.filter((_, i) => cleared(i)).length;
+    document.querySelectorAll("[data-cp-ring]").forEach((svg) => {
+      const fg = svg.querySelector(".fg"), txt = svg.querySelector("text"), len = 2 * Math.PI * 22;
+      if (fg) { fg.style.strokeDasharray = len; fg.style.strokeDashoffset = len * (1 - (cps.length ? n / cps.length : 0)); }
+      if (txt) txt.textContent = `${n}/${cps.length}`;
+    });
     document.querySelectorAll("[data-cp-count]").forEach((el) => {
       el.textContent = n === cps.length && n ? `All ${n} online.` : `${n} of ${cps.length} online. Tiles turn green by themselves as your tests pass.`;
     });
@@ -155,6 +166,13 @@
   document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(".check").forEach(wire);
     document.querySelectorAll(".predict").forEach(wirePredict);
+    if (window.KestrelIso) {
+      document.querySelectorAll(".sky").forEach((el) => window.KestrelIso.sky(el));
+      document.querySelectorAll("svg[data-iso]").forEach((svg) => {
+        window.KestrelIso.draw(svg, { online: [] });
+        svg.addEventListener("system", (e) => document.getElementById("s" + e.detail.n)?.scrollIntoView({ behavior: "smooth" }));
+      });
+    }
     paintEpisode();
     if (window.SWEProgress) window.SWEProgress.watch(paintEpisode);
     // Restore earlier answers as a light hint (doesn't reveal which option was right).

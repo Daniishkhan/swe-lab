@@ -1,6 +1,7 @@
 /*
- * The home page: where you are in the story, the seasons, the incident log,
- * and the story-free rounds that gate each season.
+ * The home page: the sky with the base on it (lit by your progress), where you
+ * are in the story, the seasons, the incident log, and the story-free rounds
+ * that gate each season.
  * Reads window.STORY (assets/story.js) and window.PROGRESS (assets/progress.js)
  * through window.SWEStory, and repaints when progress changes.
  */
@@ -12,6 +13,21 @@
   const bar = (p) => h("div", { class: "bar" }, h("span", { style: `width:${p}%` }));
   const byId = Object.fromEntries(S.episodes.map((e) => [e.id, e]));
 
+  // The base in the sky. Its structures are numbered like Season 1's first
+  // episode; as the story builds more of the base, iso.js grows with it.
+  const baseEp = S.episodes[0];
+  const svg = document.getElementById("home-base");
+  const base = svg && window.KestrelIso ? window.KestrelIso.draw(svg, { online: [] }) : null;
+  if (window.KestrelIso) document.querySelectorAll(".sky").forEach((el) => window.KestrelIso.sky(el));
+  if (svg && baseEp) svg.addEventListener("system", (e) => { location.href = `${baseEp.file}#s${e.detail.n}`; });
+  const ring = (n, total) => {   // SVG needs its own namespace, so build it from markup
+    const len = 2 * Math.PI * 22, wrap = document.createElement("span");
+    wrap.innerHTML = `<svg class="ring-meter" viewBox="0 0 52 52" aria-hidden="true"><circle class="bgc" cx="26" cy="26" r="22"/>` +
+      `<circle class="fg" cx="26" cy="26" r="22" style="stroke-dasharray:${len};stroke-dashoffset:${len * (1 - (total ? n / total : 0))}"/>` +
+      `<text x="26" y="27">${n}/${total}</text></svg>`;
+    return wrap.firstChild;
+  };
+
   function render() {
     const eps = S.episodes, next = S.next();
     const finished = eps.filter((e) => S.done(e)).length;
@@ -20,6 +36,16 @@
     const allIdeas = S.seasons.reduce((n, s) => n + s.concepts, 0);
     const incidents = [], locked = [];
     for (const ep of eps) ep.checkpoints.forEach((cp, i) => (cp.incidents || []).forEach((inc) => (S.cleared(ep, i) ? incidents : locked).push({ inc, ep, cp })));
+
+    // ---- The sky: light the base, and say where to go next
+    if (base && baseEp) window.KestrelIso.systems.forEach((sys) => base.set(sys.n, S.cleared(baseEp, sys.n - 1)));
+    const cta = document.getElementById("hero-cta");
+    if (cta) {
+      const ep = next || eps[eps.length - 1];
+      cta.replaceChildren(ep ? h("div", { class: "hero-cta" },
+        h("a", { class: "btn-sun", href: ep.file }, next ? (S.online(ep) ? "Continue " : "Start ") + S.label(ep) : "Read " + S.label(ep), h("span", {}, " · " + ep.title)),
+        h("div", { class: "sky-count" }, ring(S.online(ep), ep.checkpoints.length), h("div", {}, h("b", {}, "Systems online"), "Keep ", h("code", {}, "make play"), " running beside the page"))) : null);
+    }
 
     // ---- Where you are
     const cont = next
@@ -35,7 +61,7 @@
             h("div", { class: "t" }, "The next episode has not been written yet"),
             h("div", { class: "s" }, "Episodes are written one ahead, using how the last one went. Ask Claude: ", h("q", {}, "write the next episode"), ".")));
     const stat = (v, of, label) => h("div", { class: "stat" }, h("div", { class: "v" }, String(v), of != null ? h("small", {}, ` / ${of}`) : null), h("div", { class: "l" }, label));
-    const top = h("div", { class: "home-top" }, cont,
+    const top = h("div", { class: "home-top" },
       h("div", { class: "stats" },
         stat(finished, eps.length, "episodes finished"), stat(online, systems, "systems online"),
         stat(met.length, allIdeas, "ideas met on the map"), stat(incidents.length, null, "incidents on file")));
@@ -45,7 +71,8 @@
     const seasons = h("div", { class: "grid seasons" }, S.seasons.map((s) => {
       const mine = S.inSeason(s.id);
       const metHere = met.filter((c) => byId[c.episode].season === s.id).length;
-      return h("div", { class: "card season" + (mine.length ? "" : " dim"), id: "season-" + s.id },
+      return h("div", { class: "card season" + (mine.length ? "" : " dim") + (s.id === focus ? " cur" : ""), id: "season-" + s.id },
+        h("div", { class: "season-art", style: `background:var(--art-${s.id})` }),
         h("div", { class: "top" }, h("span", { class: "num" }, `Season ${s.no} · Sols ${s.sols}`), h("span", { class: "pill" + (mine.length ? "" : " soon") }, s.language)),
         h("h3", {}, s.title),
         h("p", {}, s.world),
@@ -59,13 +86,13 @@
 
     // ---- The incident log
     const log = h("div", { class: "grid incidents" },
-      incidents.map(({ inc, ep, cp }) => h("a", { class: "card incident", href: ep.file + (cp.anchor || "") },
-        h("div", { class: "top" }, h("span", { class: "num" }, `${S.label(ep)} · ${cp.title}`)),
+      incidents.map(({ inc, ep, cp }) => h("a", { class: "fieldnote", href: ep.file + (cp.anchor || "") },
+        h("div", { class: "n" }, `${S.label(ep)} · ${cp.title}`),
         h("h3", {}, inc.name), h("p", {}, inc.rule))),
-      locked.length || !incidents.length ? h("div", { class: "card incident dim" },
-        h("div", { class: "top" }, h("span", { class: "num" }, "Sealed")),
+      locked.length || !incidents.length ? h("div", { class: "fieldnote sealed" },
+        h("div", { class: "n" }, "Sealed"),
         h("h3", {}, locked.length ? `${locked.length} more on file` : "Nothing on file yet"),
-        h("p", {}, "An incident is filed here when you bring the system it happened to back online.")) : null);
+        h("p", {}, "A note is pinned here when you bring the system it happened to back online.")) : null);
 
     // ---- Without the story
     const season = S.season(focus);

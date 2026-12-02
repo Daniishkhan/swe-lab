@@ -18,7 +18,12 @@ step, a before and after, a broken state, two things pulling apart, or a
 shape that is hard to hold in the head. If a sentence says it as clearly,
 don't force one.
 
-Pick the lightest kind that works:
+Two visuals come with every episode and need no planning: the sky hero at
+the top, and the isometric base inside it, which lights up as checkpoints pass
+(`assets/iso.js`). If the episode builds a new structure, add it to the base
+(see "The base" in `templates/README.md`) instead of drawing it separately.
+
+Pick the lightest kind that works for everything else:
 
 - **Static diagram** (inline SVG, `pre.diagram`, or `.cols` side by side): the
   scene's data, a pipeline, a before and after.
@@ -43,8 +48,9 @@ tool that answers it.
 - Wrap each in `<div class="figure">` with a `.cap` that says what to look at
   and what to try.
 - Small inputs (5 to 30 items). The story's real numbers where they fit.
-- Colours only through the theme tokens (`var(--accent)` and friends), so Ayu
-  Dark, Ayu Mirage, Gruvbox Dark Hard and Ayu Light all work.
+- Colours only through the theme tokens (`var(--accent)` and friends), so
+  Martian Dusk and the four Ayu and Gruvbox themes all work. Illustrations
+  use the shared art tokens (`--sky-*`, `--iso-*`, `--paper-*`).
 - Text inside an SVG is small on a phone. Prefer HTML (`V.cells`, a grid of
   tiles) when labels must be read; keep SVG for shapes.
 - One IIFE per figure in the script at the bottom of the page.

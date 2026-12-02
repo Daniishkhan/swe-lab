@@ -1,30 +1,39 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dusk">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="episode" content="s1e01">
   <title>Sol 1 at Kestrel Base</title>
-  <script>try { document.documentElement.dataset.theme = JSON.parse(localStorage.getItem("swe-prep:theme")) || "dark"; } catch (e) {}</script>
+  <script>try { document.documentElement.dataset.theme = JSON.parse(localStorage.getItem("swe-prep:theme")) || "dusk"; } catch (e) {}</script>
   <link rel="stylesheet" href="../assets/style.css">
   <script src="../assets/story.js"></script>
   <script src="../assets/progress.js"></script>
   <script src="../assets/viz.js"></script>
+  <script src="../assets/iso.js"></script>
   <script src="../assets/shell.js"></script>
   <script src="../assets/book.js"></script>
 </head>
 <body data-root=".." data-page="episode" data-episode="s1e01">
 <main class="content book">
 
-<header class="chapter-head">
-  <div class="eyebrow">Season 1 · The Blank Prompt · Episode 1</div>
-  <h1>Sol 1 at Kestrel Base</h1>
-  <div class="meta"><span>about 90 minutes, most of it typing</span><span>7 systems to build</span><span>6 predictions</span></div>
+<header class="sky sky-hero">
+  <div class="title">
+    <div class="kicker">Season 1 · The Blank Prompt · Episode 1</div>
+    <h1>Sol 1 at <em>Kestrel Base</em></h1>
+    <p class="lede">Seven systems are dark, twelve people are breathing, and you are the only one on Mars who writes software.</p>
+    <div class="meta"><span>about 90 minutes, most of it typing</span><span>7 systems to build</span><span>6 predictions</span></div>
+  </div>
+  <div class="diorama"><svg data-iso role="img" aria-label="Kestrel Base: the seven systems of this episode, each lit when its checkpoint passes. Click one to jump to its scene."></svg></div>
+  <div class="sky-count">
+    <svg class="ring-meter" data-cp-ring viewBox="0 0 52 52" aria-hidden="true"><circle class="bgc" cx="26" cy="26" r="22"/><circle class="fg" cx="26" cy="26" r="22"/><text x="26" y="27">0/7</text></svg>
+    <div><b>Systems online</b>Each lights up on the base as its tests pass</div>
+  </div>
 </header>
 
 <p class="stamp">Sol 1 · 05:52 · Kestrel Base, Mars</p>
 
-<p>The dust storm ended an hour ago. So did the base computer.</p>
+<p class="dropcap">The dust storm ended an hour ago. So did the base computer.</p>
 
 <p>A static discharge through the radio mast wiped its storage. The machine still boots, but only to an empty prompt. The programs that watched the air, counted the oxygen, ran the airlock, and planned the supplies are gone. The backups were on the same disk.</p>
 
@@ -209,7 +218,9 @@ ready := ReadyPacks(packs, SuitMinimum) // the loop above, wrapped up as a machi
 
 <p>So the lock vents in <b>holds</b>. Drop 20, wait. Drop 20, wait. 100, 80, 60, 40, 20, 0. Only at 0 does the outer door unlock.</p>
 
-<p>Taped inside the lock is a yellowed incident note from last year: <i>"Vent program's last hold was 20 kPa. Door released. Two cracked visors."</i></p>
+<p>Taped inside the lock is a yellowed incident note from last year:</p>
+
+<div class="paper-note">"Vent program's last hold was 20 kPa. Door released. Two cracked visors."<small>K. Vega · incident note</small></div>
 
 <p><b>The tool: a loop that counts.</b> The same word, <code>for</code>, also counts. Three parts sit between <code>for</code> and the brace: where the counter starts, a question asked <b>before every turn</b>, and what happens to the counter after each turn.</p>
 

@@ -84,8 +84,9 @@ first principles:
    Pages work offline from `file://`: no CDNs, frameworks or `fetch()`; visuals
    use `assets/viz.js`.
 7. **No hard-coded colours.** Use the theme tokens at the top of
-   `assets/style.css` so all four themes work (Ayu Dark, Ayu Mirage, Gruvbox
-   Dark Hard, Ayu Light). Fonts are bundled: `var(--read)`, `var(--ui)`,
+   `assets/style.css` so all five themes work (Martian Dusk, the default;
+   Ayu Dark, Ayu Mirage, Gruvbox Dark Hard, Ayu Light). Illustrations (the
+   sky, the isometric base, paper notes) use the shared art tokens. Fonts are bundled: `var(--read)`, `var(--ui)`,
    `var(--mono)`. `shell.js` colours Go in `pre > code`; give any other `<pre>`
    `class="plain"` or `class="diagram"`.
 8. After adding or changing an episode, run `python3 tools/build.py` and commit
@@ -135,7 +136,8 @@ Go is pinned in `.tool-versions` (mise). The tools need only Python 3.
   `<pkg>_test.go` the judge's tests, `kestrel/cmd/<pkg>/` the finale program,
   `kestrel/judge/` shared test helpers.
 - `assets/`: `style.css`, `shell.js` (top bar, story sidebar, search, live
-  progress), `book.js` (predictions, checks, checkpoints), `viz.js`, `home.js`,
+  progress), `book.js` (predictions, checks, checkpoints), `viz.js`, `iso.js`
+  (the isometric base and the sky; the base grows as episodes build it), `home.js`,
   `practice.js`, `story.js` (generated), `progress.js` (written by
   `tools/play.py` as checkpoints pass).
 - `index.html`: where the reader is, the seasons, the incident log, the gates.
