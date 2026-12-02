@@ -1,6 +1,6 @@
 # {{TITLE}}
 
-Written {{DATE}}. Chapter: `sections/14-behavioral-leadership/concepts/project-deep-dive.html`.
+Written {{DATE}}.
 
 ## The 60-second version
 Say it out loud with a timer. One sentence each:

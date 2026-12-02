@@ -13,6 +13,10 @@ The real goal is a staff-level engineer who interviews well at large
 companies. The story is the delivery. If a scene is good fiction and teaches
 nothing the reader then has to produce, cut it.
 
+It exists because chapters arranged by topic were thorough and hard to stay
+inside. The measure of an episode is whether the reader stays in it for an
+hour and leaves able to do something new without the page.
+
 ## The contract with the reader
 
 1. **Need before tool.** A scene opens with a job on the base. The Go and the

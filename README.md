@@ -15,6 +15,45 @@ show it in interviews at large companies: Go, data structures and algorithms,
 how the machine really runs your code, concurrency, networking, storage,
 distributed systems, system design, and leading other engineers.
 
+**Status:** early. Season 1, Episode 1 exists. Its tests are proven against a
+reference solution and eighteen deliberately wrong ones, and the rest of the
+six seasons is mapped but not yet written.
+
+## Why this exists
+
+This began as an ordinary study lab: chapters by topic, a quiz in each,
+exercises at the end, and a ten-week plan toward senior interviews. It was
+thorough, and it was hard to stay inside. Forty minutes of reading about loops
+followed by an unrelated exercise is not how anyone gets into flow.
+
+The rewrite rests on four ideas.
+
+- **A story decides the order.** A chapter tells you which tool to use before
+  you start: you are in the loops chapter, so the answer is a loop. A story
+  never does. You have to work out what the job needs, and that decision is
+  what interviews and real engineering both test.
+- **You build in every scene.** You type within minutes, a test answers within
+  seconds, and the thing you just built changes what happens next. Reading and
+  practice stop being separate activities.
+- **Your own code is the curriculum.** What you wrote on Sol 1 is still running
+  on Sol 100. When the base grows, that early code is the slow version you
+  have to beat, so "brute force first, then better" is something the plot does
+  to you instead of advice you are given.
+- **The story is scaffolding, and it comes off.** Every idea gets its real name
+  and its cost before the scene ends. Every episode finishes with a bare, timed
+  round, and every season with mock interviews that never mention Mars.
+
+The aim widened along the way, from passing interviews to the depth described
+above. Go was chosen because concurrency and networked systems are first-class
+in it, and because learning a language from nothing makes every scene a real
+first contact.
+
+The world's rules are the lab's rules. Nothing can be downloaded on Mars, so
+there are no dependencies: any structure the base needs, you build. The base
+computer is slow, so counting steps is survival. Earth is light-minutes away,
+so delay and lost messages are physical facts by the time the story reaches
+networks.
+
 ## Play
 
 You need Go (pinned in `.tool-versions`; with mise, `mise install`) and Python 3
@@ -58,3 +97,37 @@ you). Reference solutions never enter the repo.
 
 Interviews arrive without a story, so every episode ends with a short
 story-free round, and each season ends with full mock interviews.
+
+## Where this can go
+
+Today this is one reader, one world and one episode. The parts were built to
+carry more. Nothing below exists yet unless it says so.
+
+- **The rest of the story.** Six seasons are mapped in `story/syllabus.json`:
+  about sixty episodes, from a first function to a small colony's distributed
+  systems, covering 166 ideas. Each idea must be taught once and then return at
+  least twice without being announced. `tools/build.py` already keeps count.
+- **An author that adapts.** Episodes are written one ahead, from how the last
+  one went: the minutes, runs and hints each checkpoint took are already
+  recorded. The same record could schedule cold re-solves of old functions,
+  widen or narrow the steps, and add harder side jobs for a reader who is
+  coasting.
+- **Other readers.** Each episode is written against one reader's code and
+  timings, so a fork is a different run of the same series. The other route is
+  a frozen edition that anyone can play with no author in the loop.
+- **Other stories.** The format does not depend on Kestrel. It is a page arc, a
+  checkpoint list, a judge that turns a test suite into one next step, and the
+  skills that write and review episodes. Swap the bible and the syllabus, and
+  the same engine could carry another world, another language, or another
+  subject: databases, security, operating systems.
+- **Simulated readers.** The review skill already reads each scene as someone
+  who knows only what has been taught so far. Run automatically, with a model
+  limited to the ideas the syllabus says it has met, that becomes a playtest:
+  it finds a tool used before it is taught, or a hint that gives nothing,
+  before a person does.
+- **One toolchain.** The judge is a small Python program around `go test`. By
+  Season 3 the reader can write it in Go, and the story has a place for that:
+  the base needs its own test harness.
+- **No setup.** The pages already work from `file://`, but the judge needs a
+  terminal. A Go interpreter compiled to WebAssembly could move the editor and
+  the judge onto the page.

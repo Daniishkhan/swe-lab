@@ -16,6 +16,23 @@ Plain HTML, CSS and JS opened straight from disk (`file://`), a Go module the
 reader fills in, and a few small Python tools. No build step except
 `tools/build.py`.
 
+## Why this exists
+
+This replaced an ordinary study lab (chapters by topic, exercises at the end)
+that was thorough and hard to stay inside. Four ideas carry the rewrite. Check
+every decision against them:
+
+- A story decides the order, so the reader practises choosing the tool, which
+  is what interviews and real work both test.
+- The reader builds in every scene. Reading and practice are one activity.
+- The reader's own code accumulates, and becomes the slow version to beat.
+- The story is scaffolding and comes off: real names, costs, bare timed
+  rounds, mock interviews with no story.
+
+The measure of an episode is whether Danish stays in it for an hour and leaves
+able to do something new without the page. `README.md` has the longer version
+and the directions the project can grow in.
+
 ## The contract (full version in `story/bible.md`)
 
 1. **Need before tool.** A scene opens with a job on the base. The Go and the
